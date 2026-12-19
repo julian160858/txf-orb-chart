@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:56:43+08:00",
+ "updated": "2026-12-19T14:25:28+08:00",
  "date": "2026-12-18",
  "note": "乾跑驗證(Yahoo現股代理)",
  "pool": [
@@ -308,7 +308,13 @@
    "status": "stop",
    "exit_time": "12:45",
    "exit_price": 45.01,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 7.5,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "HSF",
@@ -325,7 +331,13 @@
    "status": "stop",
    "exit_time": "12:51",
    "exit_price": 44.95,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 7.5,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "CLF",
@@ -342,7 +354,12 @@
    "status": "stop",
    "exit_time": "11:00",
    "exit_price": 45.63,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 6.2,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "CLF",
@@ -359,7 +376,12 @@
    "status": "stop",
    "exit_time": "11:40",
    "exit_price": 45.73,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 6.2,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "QGF",
@@ -376,7 +398,13 @@
    "status": "target",
    "exit_time": "10:15",
    "exit_price": 738.83,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 7.2,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "QGF",
@@ -393,7 +421,13 @@
    "status": "target",
    "exit_time": "09:59",
    "exit_price": 718.8,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 7.2,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "DPF",
@@ -410,7 +444,12 @@
    "status": "target",
    "exit_time": "13:00",
    "exit_price": 34.01,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 6.1,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "DPF",
@@ -427,7 +466,12 @@
    "status": "stop",
    "exit_time": "10:01",
    "exit_price": 34.67,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 6.1,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "QMF",
@@ -444,7 +488,15 @@
    "status": "stop",
    "exit_time": "10:15",
    "exit_price": 342.71,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 8.1,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
   },
   {
    "code": "QMF",
@@ -461,7 +513,15 @@
    "status": "stop",
    "exit_time": "10:26",
    "exit_price": 342.15,
-   "r": -1.0
+   "r": -1.0,
+   "atr_tick": 8.1,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
   },
   {
    "code": "QRF",
@@ -478,7 +538,13 @@
    "status": "target",
    "exit_time": "09:45",
    "exit_price": 790.71,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 7.6,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "QRF",
@@ -495,7 +561,13 @@
    "status": "target",
    "exit_time": "09:47",
    "exit_price": 788.78,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 7.6,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "KGF",
@@ -512,7 +584,12 @@
    "status": "target",
    "exit_time": "10:00",
    "exit_price": 263.69,
-   "r": 1.8
+   "r": 1.8,
+   "atr_tick": 6.2,
+   "groups": [
+    "OBS"
+   ],
+   "market_aligned": null
   }
  ],
  "history": [
@@ -534,7 +611,13 @@
      "status": "stop",
      "exit_time": "12:45",
      "exit_price": 45.01,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 7.5,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "HSF",
@@ -551,7 +634,13 @@
      "status": "stop",
      "exit_time": "12:51",
      "exit_price": 44.95,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 7.5,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "CLF",
@@ -568,7 +657,12 @@
      "status": "stop",
      "exit_time": "11:00",
      "exit_price": 45.63,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 6.2,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "CLF",
@@ -585,7 +679,12 @@
      "status": "stop",
      "exit_time": "11:40",
      "exit_price": 45.73,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 6.2,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "QGF",
@@ -602,7 +701,13 @@
      "status": "target",
      "exit_time": "10:15",
      "exit_price": 738.83,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 7.2,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "QGF",
@@ -619,7 +724,13 @@
      "status": "target",
      "exit_time": "09:59",
      "exit_price": 718.8,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 7.2,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "DPF",
@@ -636,7 +747,12 @@
      "status": "target",
      "exit_time": "13:00",
      "exit_price": 34.01,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 6.1,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "DPF",
@@ -653,7 +769,12 @@
      "status": "stop",
      "exit_time": "10:01",
      "exit_price": 34.67,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 6.1,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "QMF",
@@ -670,7 +791,15 @@
      "status": "stop",
      "exit_time": "10:15",
      "exit_price": 342.71,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 8.1,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
     },
     {
      "code": "QMF",
@@ -687,7 +816,15 @@
      "status": "stop",
      "exit_time": "10:26",
      "exit_price": 342.15,
-     "r": -1.0
+     "r": -1.0,
+     "atr_tick": 8.1,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
     },
     {
      "code": "QRF",
@@ -704,7 +841,13 @@
      "status": "target",
      "exit_time": "09:45",
      "exit_price": 790.71,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 7.6,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "QRF",
@@ -721,7 +864,13 @@
      "status": "target",
      "exit_time": "09:47",
      "exit_price": 788.78,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 7.6,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "KGF",
@@ -738,29 +887,76 @@
      "status": "target",
      "exit_time": "10:00",
      "exit_price": 263.69,
-     "r": 1.8
+     "r": 1.8,
+     "atr_tick": 6.2,
+     "groups": [
+      "OBS"
+     ],
+     "market_aligned": null
     }
    ]
   }
  ],
  "stats": {
   "ORB": {
-   "trades": 6,
-   "wins": 3,
-   "total_r": 2.4,
-   "avg_r": 0.4
-  },
-  "MOM": {
-   "trades": 1,
-   "wins": 1,
-   "total_r": 1.8,
-   "avg_r": 1.8
+   "BASE": {
+    "trades": 6,
+    "wins": 3,
+    "total_r": 2.4,
+    "avg_r": 0.4
+   },
+   "A": {
+    "trades": 1,
+    "wins": 0,
+    "total_r": -1.0,
+    "avg_r": -1.0
+   },
+   "B": {
+    "trades": 4,
+    "wins": 2,
+    "total_r": 1.6,
+    "avg_r": 0.4
+   },
+   "AB": {
+    "trades": 1,
+    "wins": 0,
+    "total_r": -1.0,
+    "avg_r": -1.0
+   }
   },
   "HYB": {
-   "trades": 6,
-   "wins": 2,
-   "total_r": -0.4,
-   "avg_r": -0.067
+   "BASE": {
+    "trades": 6,
+    "wins": 2,
+    "total_r": -0.4,
+    "avg_r": -0.067
+   },
+   "A": {
+    "trades": 1,
+    "wins": 0,
+    "total_r": -1.0,
+    "avg_r": -1.0
+   },
+   "B": {
+    "trades": 4,
+    "wins": 2,
+    "total_r": 1.6,
+    "avg_r": 0.4
+   },
+   "AB": {
+    "trades": 1,
+    "wins": 0,
+    "total_r": -1.0,
+    "avg_r": -1.0
+   }
+  },
+  "MOM": {
+   "OBS": {
+    "trades": 1,
+    "wins": 1,
+    "total_r": 1.8,
+    "avg_r": 1.8
+   }
   }
  }
 }
