@@ -248,7 +248,30 @@
 </header>
 <div id="scrToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#243354;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px"></div>
 <main>
-  <section><h2>累計統計（策略 × 組別並行記錄）</h2><div class="stats" id="scrStats"></div></section>
+  <section><h2>前向測試累計統計（策略 × 組別並行記錄）</h2><div class="stats" id="scrStats"></div></section>
+  <section><h2>回測統計（歷史回測，非前向測試紀錄）</h2>
+  <p class="sub" style="margin:0 0 10px">54 交易日現股代理回測（2026-10-01～12-18，候選池每日滾動重算；混合版為 5 分 K 近似 HYB5）。成本：手續費 NT$40/邊、稅 0.002%/邊。A＝ATR/tick ≥8、B＝大盤 EMA 同向。</p>
+  <div class="wrap"><table>
+  <tr><th>策略 × 組別</th><th>筆數</th><th>勝率</th><th>PF</th><th>R 期望值（滑價 0.5 tick）</th><th>R 期望值（滑價 1 tick）</th></tr>
+  <tr><td>ORB 基準</td><td>559</td><td>45.6%</td><td>1.39</td><td>+0.024</td><td>-0.083</td></tr>
+  <tr><td>ORB A</td><td>275</td><td>49.1%</td><td>1.60</td><td>+0.144</td><td>+0.052</td></tr>
+  <tr><td>ORB B</td><td>446</td><td>48.0%</td><td>1.46</td><td>+0.096</td><td>-0.011</td></tr>
+  <tr><td>ORB A+B</td><td>226</td><td>50.9%</td><td>1.57</td><td>+0.193</td><td>+0.101</td></tr>
+  <tr><td>混合 HYB5 基準</td><td>558</td><td>48.2%</td><td>1.32</td><td>+0.066</td><td>-0.043</td></tr>
+  <tr><td>混合 HYB5 A</td><td>273</td><td>51.3%</td><td>1.54</td><td>+0.163</td><td>+0.069</td></tr>
+  <tr><td>混合 HYB5 B</td><td>437</td><td>50.8%</td><td>1.47</td><td>+0.162</td><td>+0.053</td></tr>
+  <tr><td><b>混合 HYB5 A+B（主推）</b></td><td>220</td><td>52.7%</td><td>1.59</td><td><b>+0.232</b></td><td>+0.138</td></tr>
+  <tr><td>動能（純觀察）</td><td>13</td><td>30.8%</td><td>1.99</td><td>-0.199</td><td>-0.294</td></tr>
+  </table></div>
+  <p class="sub" style="margin:12px 0 10px">24 交易日股期逐筆回測（2026-11-17～12-18，篩選後 12 檔，期交所逐筆資料）：</p>
+  <div class="wrap"><table>
+  <tr><th>策略</th><th>筆數</th><th>勝率</th><th>PF</th><th>R 期望值（滑價 0.5 tick）</th><th>R 期望值（滑價 1 tick）</th></tr>
+  <tr><td>ORB 15 分 K</td><td>122</td><td>46.7%</td><td>1.15</td><td>+0.050</td><td>-0.054</td></tr>
+  <tr><td>混合 HYB（1 分 K 訊號）</td><td>131</td><td>54.2%</td><td>1.43</td><td>+0.210</td><td>+0.101</td></tr>
+  <tr><td>動能（寬池）</td><td>50</td><td>56.0%</td><td>3.02</td><td>+0.340</td><td>+0.186</td></tr>
+  </table></div>
+  <p class="sub" style="margin:10px 0 0">回測為歷史模擬、非未來績效保證；現股代理未計基差與股期實際滑價，動能 24 日結果利潤集中單日、54 日轉負，已降純觀察。改善組合是在同一批 54 日資料上挑出的，增幅可能高估，以前向測試驗證為準。</p>
+  </section>
   <section><h2>今日訊號</h2>
   <div id="scrFilter" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
   <div class="wrap" id="scrSignals"></div></section>
