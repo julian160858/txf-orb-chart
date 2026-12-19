@@ -20,6 +20,7 @@
   .long{color:#ff6b6b}.short{color:#3ddc97}
   .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;background:#243354}
   .mom{background:#4a2c5a}
+  .hyb{background:#14532d}
   .pos{color:#ff6b6b}.neg{color:#3ddc97}
   .stats{display:flex;gap:12px;flex-wrap:wrap}
   .card{background:#1c2740;border-radius:8px;padding:10px 14px;min-width:150px}
@@ -34,11 +35,12 @@
   <div class="sub">紙上前向測試，只通知記錄、不下單。訊號以現股價格代理計算（股期有基差，下單前看券商報價）。<br>
   <span id="meta">載入中…</span><br>
   <button id="notifyBtn" style="margin-top:8px;padding:6px 14px;border-radius:8px;border:1px solid #2a3550;background:#243354;color:#e8ecf4;cursor:pointer">開啟瀏覽器通知</button>
-  <span id="notifyState" style="font-size:13px;color:#93a1bd"></span></div>
+  <span id="notifyState" style="font-size:13px;color:#93a1bd"></span>
+  <button id="testBtn" style="margin-top:8px;margin-left:8px;padding:6px 14px;border-radius:8px;border:1px solid #2a3550;background:#1c2740;color:#e8ecf4;cursor:pointer">訊號測試</button></div>
 </header>
 <div id="toast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#243354;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px"></div>
 <main>
-  <section><h2>累計統計（兩套分開）</h2><div class="stats" id="stats"></div></section>
+  <section><h2>累計統計（三套分開）</h2><div class="stats" id="stats"></div></section>
   <section><h2>今日訊號</h2><div class="wrap" id="signals"></div></section>
   <section><h2>今日候選池</h2><div class="wrap" id="pool"></div></section>
   <section><h2>歷史紀錄</h2><div class="wrap" id="history"></div></section>
@@ -46,6 +48,7 @@
 <footer>
   候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
   ORB：09:00–09:30 區間、窗口至 11:00、15 分 K 收盤突破＋EMA20/60＋VWAP 同向，停損 1×ATR、停利 1.8R、13:15 時間出場，同根雙觸先停損。<br>
+  混合版 HYB：1 分 K 收盤突破區間＋EMA300/900＋VWAP 同向觸發、停損 1×15 分 ATR、停利 1.8R，與 ORB 並行記錄不取代。注意檢查點每 15 分鐘一次，前向記錄的是「檢查點版混合」，通知延遲可能吃掉回測的進場時機優勢，與回測即時版不同。<br>
   動能：近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多，停損/停利同上。<br>
   資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
 </footer>
@@ -58,7 +61,7 @@ function sigTable(sigs){
   for(const s of sigs){
     const dir=s.direction==='long'?'<span class="long">做多</span>':'<span class="short">做空</span>';
     const r=s.r==null?'—':`<span class="${s.r>0?'pos':'neg'}">${s.r>0?'+':''}${fmt(s.r)}</span>`;
-    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':''}">${s.strategy==='MOM'?'動能':'ORB'}</span></td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.target)}</td><td>${statusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.target)}</td><td>${statusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
   }
   return h+'</table>';
 }
@@ -66,9 +69,9 @@ async function load(){
   try{
     const d=await (await fetch('data.json?t='+Date.now())).json();
     document.getElementById('meta').textContent=`日期 ${d.date}｜${d.note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
-    document.getElementById('stats').innerHTML=['ORB','MOM'].map(k=>{
+    document.getElementById('stats').innerHTML=['ORB','MOM','HYB'].map(k=>{
       const s=d.stats[k];
-      return `<div class="card">${k==='ORB'?'ORB 趨勢版':'動能篩法'}<b>${s.total_r>0?'+':''}${fmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':fmt(s.avg_r,3)}R</div>`;
+      return `<div class="card">${{ORB:'ORB 趨勢版',MOM:'動能篩法',HYB:'混合版(1分K進場)'}[k]}<b>${s.total_r>0?'+':''}${fmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':fmt(s.avg_r,3)}R</div>`;
     }).join('');
     document.getElementById('signals').innerHTML=sigTable(d.signals);
     checkNotify(d);
@@ -98,7 +101,7 @@ function checkNotify(d){
     const prev=seen.get(key);
     if(prev===undefined){
       seen.set(key,s.status);
-      if(!firstLoad) notify(`新訊號：${s.name} ${s.strategy==='MOM'?'動能':'ORB'} ${s.direction==='long'?'做多':'做空'}`,
+      if(!firstLoad) notify(`新訊號：${s.name} ${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy} ${s.direction==='long'?'做多':'做空'}`,
         `進場參考 ${fmt(s.entry)}｜停損 ${fmt(s.stop)}｜停利 ${fmt(s.target)}（現股代理價）`);
     }else if(prev!==s.status){
       seen.set(key,s.status);
@@ -119,6 +122,12 @@ btn.onclick=async()=>{
   if(Notification.permission!=='granted') await Notification.requestPermission();
   refreshNotifyState();
   if(Notification.permission==='granted') notify('股期篩選器通知已開啟','新訊號與停損/停利會跳通知');
+};
+document.getElementById('testBtn').onclick=async()=>{
+  if('Notification' in window && Notification.permission==='default') await Notification.requestPermission();
+  refreshNotifyState();
+  notify('測試訊號：聯電（CCF）ORB 做多','進場參考 86.50｜停損 85.90｜停利 87.58（測試，非真實訊號）');
+  setTimeout(()=>notify('測試：聯電 已停利','+1.8R｜出場 10:45（測試，非真實訊號）'),3000);
 };
 refreshNotifyState();
 load(); setInterval(load,60000);
