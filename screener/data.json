@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:47:23+08:00",
+ "updated": "2026-12-19T13:56:43+08:00",
  "date": "2026-12-18",
  "note": "乾跑驗證(Yahoo現股代理)",
  "pool": [
@@ -311,6 +311,23 @@
    "r": -1.0
   },
   {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:31",
+   "entry_time": "10:32",
+   "entry": 45.35,
+   "stop": 44.95,
+   "target": 46.06,
+   "atr": 0.4,
+   "status": "stop",
+   "exit_time": "12:51",
+   "exit_price": 44.95,
+   "r": -1.0
+  },
+  {
    "code": "CLF",
    "name": "兆豐金期貨",
    "sym": "2886",
@@ -325,6 +342,23 @@
    "status": "stop",
    "exit_time": "11:00",
    "exit_price": 45.63,
+   "r": -1.0
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:32",
+   "entry_time": "09:33",
+   "entry": 45.35,
+   "stop": 45.73,
+   "target": 44.66,
+   "atr": 0.38,
+   "status": "stop",
+   "exit_time": "11:40",
+   "exit_price": 45.73,
    "r": -1.0
   },
   {
@@ -345,6 +379,23 @@
    "r": 1.8
   },
   {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:47",
+   "entry_time": "09:48",
+   "entry": 704.0,
+   "stop": 695.78,
+   "target": 718.8,
+   "atr": 8.22,
+   "status": "target",
+   "exit_time": "09:59",
+   "exit_price": 718.8,
+   "r": 1.8
+  },
+  {
    "code": "DPF",
    "name": "第一金期貨",
    "sym": "2892",
@@ -360,6 +411,23 @@
    "exit_time": "13:00",
    "exit_price": 34.01,
    "r": 1.8
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "entry_time": "09:31",
+   "entry": 34.4,
+   "stop": 34.67,
+   "target": 33.91,
+   "atr": 0.27,
+   "status": "stop",
+   "exit_time": "10:01",
+   "exit_price": 34.67,
+   "r": -1.0
   },
   {
    "code": "QMF",
@@ -379,6 +447,23 @@
    "r": -1.0
   },
   {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:39",
+   "entry_time": "09:40",
+   "entry": 346.0,
+   "stop": 342.15,
+   "target": 352.93,
+   "atr": 3.85,
+   "status": "stop",
+   "exit_time": "10:26",
+   "exit_price": 342.15,
+   "r": -1.0
+  },
+  {
    "code": "QRF",
    "name": "小型華碩期貨",
    "sym": "2357",
@@ -393,6 +478,23 @@
    "status": "target",
    "exit_time": "09:45",
    "exit_price": 790.71,
+   "r": 1.8
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:32",
+   "entry_time": "09:33",
+   "entry": 777.0,
+   "stop": 770.45,
+   "target": 788.78,
+   "atr": 6.55,
+   "status": "target",
+   "exit_time": "09:47",
+   "exit_price": 788.78,
    "r": 1.8
   },
   {
@@ -435,6 +537,23 @@
      "r": -1.0
     },
     {
+     "code": "HSF",
+     "name": "長榮航期貨",
+     "sym": "2618",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:31",
+     "entry_time": "10:32",
+     "entry": 45.35,
+     "stop": 44.95,
+     "target": 46.06,
+     "atr": 0.4,
+     "status": "stop",
+     "exit_time": "12:51",
+     "exit_price": 44.95,
+     "r": -1.0
+    },
+    {
      "code": "CLF",
      "name": "兆豐金期貨",
      "sym": "2886",
@@ -449,6 +568,23 @@
      "status": "stop",
      "exit_time": "11:00",
      "exit_price": 45.63,
+     "r": -1.0
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:32",
+     "entry_time": "09:33",
+     "entry": 45.35,
+     "stop": 45.73,
+     "target": 44.66,
+     "atr": 0.38,
+     "status": "stop",
+     "exit_time": "11:40",
+     "exit_price": 45.73,
      "r": -1.0
     },
     {
@@ -469,6 +605,23 @@
      "r": 1.8
     },
     {
+     "code": "QGF",
+     "name": "小型瑞昱期貨",
+     "sym": "2379",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:47",
+     "entry_time": "09:48",
+     "entry": 704.0,
+     "stop": 695.78,
+     "target": 718.8,
+     "atr": 8.22,
+     "status": "target",
+     "exit_time": "09:59",
+     "exit_price": 718.8,
+     "r": 1.8
+    },
+    {
      "code": "DPF",
      "name": "第一金期貨",
      "sym": "2892",
@@ -484,6 +637,23 @@
      "exit_time": "13:00",
      "exit_price": 34.01,
      "r": 1.8
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "entry_time": "09:31",
+     "entry": 34.4,
+     "stop": 34.67,
+     "target": 33.91,
+     "atr": 0.27,
+     "status": "stop",
+     "exit_time": "10:01",
+     "exit_price": 34.67,
+     "r": -1.0
     },
     {
      "code": "QMF",
@@ -503,6 +673,23 @@
      "r": -1.0
     },
     {
+     "code": "QMF",
+     "name": "小型上銀期貨",
+     "sym": "2049",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:39",
+     "entry_time": "09:40",
+     "entry": 346.0,
+     "stop": 342.15,
+     "target": 352.93,
+     "atr": 3.85,
+     "status": "stop",
+     "exit_time": "10:26",
+     "exit_price": 342.15,
+     "r": -1.0
+    },
+    {
      "code": "QRF",
      "name": "小型華碩期貨",
      "sym": "2357",
@@ -517,6 +704,23 @@
      "status": "target",
      "exit_time": "09:45",
      "exit_price": 790.71,
+     "r": 1.8
+    },
+    {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:32",
+     "entry_time": "09:33",
+     "entry": 777.0,
+     "stop": 770.45,
+     "target": 788.78,
+     "atr": 6.55,
+     "status": "target",
+     "exit_time": "09:47",
+     "exit_price": 788.78,
      "r": 1.8
     },
     {
@@ -551,6 +755,12 @@
    "wins": 1,
    "total_r": 1.8,
    "avg_r": 1.8
+  },
+  "HYB": {
+   "trades": 6,
+   "wins": 2,
+   "total_r": -0.4,
+   "avg_r": -0.067
   }
  }
 }
