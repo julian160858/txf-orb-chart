@@ -248,35 +248,18 @@
 </header>
 <div id="scrToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#243354;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px"></div>
 <main>
-  <section><h2>前向測試累計統計（策略 × 組別並行記錄）</h2><div class="stats" id="scrStats"></div></section>
-  <section><h2>回測統計（歷史回測，非前向測試紀錄）</h2>
-  <p class="sub" style="margin:0 0 10px">54 交易日現股代理回測（2026-10-01～12-18，候選池每日滾動重算；混合版為 5 分 K 近似 HYB5）。成本：手續費 NT$40/邊、稅 0.002%/邊。A＝ATR/tick ≥8、B＝大盤 EMA 同向。</p>
-  <div class="wrap"><table>
-  <tr><th>策略 × 組別</th><th>筆數</th><th>勝率</th><th>PF</th><th>R 期望值（滑價 0.5 tick）</th><th>R 期望值（滑價 1 tick）</th></tr>
-  <tr><td>ORB 基準</td><td>559</td><td>45.6%</td><td>1.39</td><td>+0.024</td><td>-0.083</td></tr>
-  <tr><td>ORB A</td><td>275</td><td>49.1%</td><td>1.60</td><td>+0.144</td><td>+0.052</td></tr>
-  <tr><td>ORB B</td><td>446</td><td>48.0%</td><td>1.46</td><td>+0.096</td><td>-0.011</td></tr>
-  <tr><td>ORB A+B</td><td>226</td><td>50.9%</td><td>1.57</td><td>+0.193</td><td>+0.101</td></tr>
-  <tr><td>混合 HYB5 基準</td><td>558</td><td>48.2%</td><td>1.32</td><td>+0.066</td><td>-0.043</td></tr>
-  <tr><td>混合 HYB5 A</td><td>273</td><td>51.3%</td><td>1.54</td><td>+0.163</td><td>+0.069</td></tr>
-  <tr><td>混合 HYB5 B</td><td>437</td><td>50.8%</td><td>1.47</td><td>+0.162</td><td>+0.053</td></tr>
-  <tr><td><b>混合 HYB5 A+B（主推）</b></td><td>220</td><td>52.7%</td><td>1.59</td><td><b>+0.232</b></td><td>+0.138</td></tr>
-  <tr><td>動能（純觀察）</td><td>13</td><td>30.8%</td><td>1.99</td><td>-0.199</td><td>-0.294</td></tr>
-  </table></div>
-  <p class="sub" style="margin:12px 0 10px">24 交易日股期逐筆回測（2026-11-17～12-18，篩選後 12 檔，期交所逐筆資料）：</p>
-  <div class="wrap"><table>
-  <tr><th>策略</th><th>筆數</th><th>勝率</th><th>PF</th><th>R 期望值（滑價 0.5 tick）</th><th>R 期望值（滑價 1 tick）</th></tr>
-  <tr><td>ORB 15 分 K</td><td>122</td><td>46.7%</td><td>1.15</td><td>+0.050</td><td>-0.054</td></tr>
-  <tr><td>混合 HYB（1 分 K 訊號）</td><td>131</td><td>54.2%</td><td>1.43</td><td>+0.210</td><td>+0.101</td></tr>
-  <tr><td>動能（寬池）</td><td>50</td><td>56.0%</td><td>3.02</td><td>+0.340</td><td>+0.186</td></tr>
-  </table></div>
-  <p class="sub" style="margin:10px 0 0">回測為歷史模擬、非未來績效保證；現股代理未計基差與股期實際滑價，動能 24 日結果利潤集中單日、54 日轉負，已降純觀察。改善組合是在同一批 54 日資料上挑出的，增幅可能高估，以前向測試驗證為準。</p>
+  <section><h2>累計統計（策略 × 組別）</h2>
+  <div id="scrStatsMode" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="stats" id="scrStats"></div>
+  <p class="sub" style="margin:10px 0 0">回測＝54 交易日現股代理（2026-10-01～12-18，混合版 HYB5 近似，R 含成本、滑價 0.5 tick/邊；滑價 1 tick 時 A+B 混合 R +0.138、ORB A+B +0.101，基準皆轉負）。前向＝紙上前向測試實盤紀錄。合併模式為兩者相加，卡片標明組成筆數。回測非未來績效保證，改善組合是在同一批資料上挑出的、增幅可能高估。24 日股期逐筆參考：ORB 122 筆 R +0.050、混合 HYB 131 筆 +0.210、動能寬池 50 筆 +0.340（利潤集中單日，已降純觀察）。</p>
   </section>
   <section><h2>今日訊號</h2>
   <div id="scrFilter" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
   <div class="wrap" id="scrSignals"></div></section>
   <section><h2>今日候選池</h2><div class="wrap" id="scrPool"></div></section>
-  <section><h2>歷史紀錄</h2><div class="wrap" id="scrHistory"></div></section>
+  <section><h2>歷史紀錄</h2>
+  <div id="scrHistMode" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="wrap" id="scrHistory"></div></section>
 </main>
 <footer>
   候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
@@ -1453,16 +1436,63 @@ function scrRenderSignals(d){
   document.getElementById('scrSignals').innerHTML=list.length?scrSigTable(list)
     :'<p class="empty">此組別今日尚無訊號（可切換上方組別查看其他訊號）</p>';
 }
+const scrBtStats={HYB:{AB:[220,116,51.04],A:[273,140,44.46],B:[437,222,70.94],BASE:[558,269,36.86]},
+ORB:{AB:[226,115,43.59],A:[275,135,39.54],B:[446,214,42.99],BASE:[559,255,13.20]},
+MOM:{OBS:[13,4,-2.58]}};
+let scrStatsMode='MERGED', scrHistMode='MERGED', scrBtHist=null, scrHistShowAll=false;
+const scrBtnStyle=on=>`padding:5px 12px;border-radius:99px;cursor:pointer;border:1px solid #2a3550;background:${on?'#14532d':'#243354'};color:#e8ecf4`;
+function scrRenderStats(d){
+  const modes=[['MERGED','合併（回測＋前向）'],['BT','回測'],['FWD','前向測試']];
+  document.getElementById('scrStatsMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" style="${scrBtnStyle(scrStatsMode===k)}">${l}</button>`).join('');
+  document.querySelectorAll('#scrStatsMode button').forEach(b=>b.onclick=()=>{scrStatsMode=b.dataset.m;scrRenderStats(d);});
+  const gName={BASE:'基準',A:'A(ATR≥8)',B:'B(大盤同向)',AB:'A+B組合',OBS:'純觀察'};
+  const card=(k,g)=>{
+    const bt=scrBtStats[k][g], fw=d.stats[k][g];
+    let trades,wins,total,comp='';
+    if(scrStatsMode==='BT'){[trades,wins,total]=bt;comp='回測';}
+    else if(scrStatsMode==='FWD'){trades=fw.trades;wins=fw.wins;total=fw.total_r;comp='前向';}
+    else{trades=bt[0]+fw.trades;wins=bt[1]+fw.wins;total=bt[2]+fw.total_r;comp=`回測 ${bt[0]}＋前向 ${fw.trades}`;}
+    const avg=trades?total/trades:null;
+    return `<div class="card" ${g==='AB'?'style="border:2px solid #3ddc97"':''}>${k==='HYB'?'混合':k==='ORB'?'ORB':'動能'}・${gName[g]}<b>${total>0?'+':''}${scrFmt(total)}R</b>${trades} 筆（${comp}）｜勝 ${wins}｜平均 ${avg==null?'—':scrFmt(avg,3)}R</div>`;
+  };
+  document.getElementById('scrStats').innerHTML=
+    ['HYB','ORB'].flatMap(k=>['AB','A','B','BASE'].map(g=>card(k,g))).concat([card('MOM','OBS')]).join('');
+}
+async function scrEnsureBtHist(){
+  if(scrBtHist) return scrBtHist;
+  const d=await (await fetch('backtest_history.json')).json();
+  scrBtHist=d.signals; return scrBtHist;
+}
+function scrHistByDate(sigs){
+  const by={};
+  for(const s of sigs){(by[s.date]=by[s.date]||[]).push(s);}
+  return Object.keys(by).sort().reverse().map(date=>({date,signals:by[date]}));
+}
+async function scrRenderHistory(d){
+  const modes=[['MERGED','合併歷史'],['FWD','前向'],['BT','回測']];
+  document.getElementById('scrHistMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" style="${scrBtnStyle(scrHistMode===k)}">${l}</button>`).join('');
+  document.querySelectorAll('#scrHistMode button').forEach(b=>b.onclick=()=>{scrHistMode=b.dataset.m;scrHistShowAll=false;scrRenderHistory(d);});
+  const el=document.getElementById('scrHistory');
+  let days=[];
+  if(scrHistMode!=='BT') days=days.concat(d.history.map(x=>({date:x.date,signals:x.signals,src:'前向'})));
+  if(scrHistMode!=='FWD'){
+    el.innerHTML='<p class="empty">回測歷史載入中…</p>';
+    try{ days=days.concat(scrHistByDate(await scrEnsureBtHist()).map(x=>({...x,src:'回測'}))); }
+    catch(e){ el.innerHTML='<p class="empty">backtest_history.json 載入失敗</p>'; return; }
+  }
+  days.sort((a,b)=>b.date.localeCompare(a.date));
+  const shown=scrHistShowAll?days:days.slice(0,10);
+  el.innerHTML=(shown.map(x=>`<h3 style="font-size:14px;margin:12px 0 6px">${x.date}（${x.src}，${x.signals.length} 筆）</h3>`+scrSigTable(x.signals)).join('')
+    || '<p class="empty">尚無紀錄</p>')
+    +(!scrHistShowAll&&days.length>10?`<button id="scrHistMore" style="${scrBtnStyle(false)};margin-top:12px">展開全部 ${days.length} 天</button>`:'');
+  const more=document.getElementById('scrHistMore');
+  if(more) more.onclick=()=>{scrHistShowAll=true;scrRenderHistory(d);};
+}
 async function scrLoad(){
   try{
     const d=await (await fetch('data.json?t='+Date.now())).json();
     document.getElementById('scrMeta').textContent=`日期 ${d.date}｜${d.note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
-    const gName={BASE:'基準',A:'A(ATR≥8)',B:'B(大盤同向)',AB:'A+B組合',OBS:'純觀察'};
-    document.getElementById('scrStats').innerHTML=['HYB','ORB'].flatMap(k=>
-      ['AB','A','B','BASE'].map(g=>{const s=d.stats[k][g];
-        return `<div class="card" ${g==='AB'?'style="border:2px solid #3ddc97"':''}>${k==='HYB'?'混合':'ORB'}・${gName[g]}<b>${s.total_r>0?'+':''}${scrFmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':scrFmt(s.avg_r,3)}R</div>`;}))
-      .concat([(()=>{const s=d.stats.MOM.OBS;
-        return `<div class="card">動能・純觀察<b>${s.total_r>0?'+':''}${scrFmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':scrFmt(s.avg_r,3)}R</div>`;})()]).join('');
+    scrRenderStats(d);
     scrRenderSignals(d);
     scrCheckNotify(d);
     let h='<table><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr>';
@@ -1470,9 +1500,7 @@ async function scrLoad(){
       h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
     }
     document.getElementById('scrPool').innerHTML=h+'</table>';
-    document.getElementById('scrHistory').innerHTML=d.history.slice().reverse()
-      .map(x=>`<h3 style="font-size:14px;margin:12px 0 6px">${x.date}</h3>`+scrSigTable(x.signals)).join('')
-      || '<p class="empty">尚無紀錄</p>';
+    scrRenderHistory(d);
   }catch(e){
     document.getElementById('scrMeta').textContent='data.json 載入失敗（本機開啟請用 http 伺服器，不要用 file://）';
   }
