@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股期當沖篩選器（紙上前向測試）</title>
+<style>
+  body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+  header{padding:16px 20px;background:#161e30;border-bottom:1px solid #2a3550}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:#93a1bd;font-size:13px;line-height:1.6}
+  main{max-width:980px;margin:0 auto;padding:16px}
+  section{background:#161e30;border:1px solid #2a3550;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  h2{font-size:16px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:6px 8px;border-bottom:1px solid #232e47;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#93a1bd;font-weight:600}
+  .wrap{overflow-x:auto}
+  .long{color:#ff6b6b}.short{color:#3ddc97}
+  .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;background:#243354}
+  .mom{background:#4a2c5a}
+  .pos{color:#ff6b6b}.neg{color:#3ddc97}
+  .stats{display:flex;gap:12px;flex-wrap:wrap}
+  .card{background:#1c2740;border-radius:8px;padding:10px 14px;min-width:150px}
+  .card b{font-size:20px;display:block}
+  .empty{color:#93a1bd}
+  footer{color:#6b7a99;font-size:12px;padding:0 20px 24px;max-width:980px;margin:0 auto;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>股期當沖篩選器</h1>
+  <div class="sub">紙上前向測試，只通知記錄、不下單。訊號以現股價格代理計算（股期有基差，下單前看券商報價）。<br>
+  <span id="meta">載入中…</span></div>
+</header>
+<main>
+  <section><h2>累計統計（兩套分開）</h2><div class="stats" id="stats"></div></section>
+  <section><h2>今日訊號</h2><div class="wrap" id="signals"></div></section>
+  <section><h2>今日候選池</h2><div class="wrap" id="pool"></div></section>
+  <section><h2>歷史紀錄</h2><div class="wrap" id="history"></div></section>
+</main>
+<footer>
+  候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
+  ORB：09:00–09:30 區間、窗口至 11:00、15 分 K 收盤突破＋EMA20/60＋VWAP 同向，停損 1×ATR、停利 1.8R、13:15 時間出場，同根雙觸先停損。<br>
+  動能：近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多，停損/停利同上。<br>
+  資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
+</footer>
+<script>
+const fmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const statusTxt={stop:'已停損',target:'已停利',time:'時間出場',open:'持倉中',no_entry_bar:'無進場K'};
+function sigTable(sigs){
+  if(!sigs.length) return '<p class="empty">目前無訊號</p>';
+  let h='<table><tr><th>商品</th><th>策略</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R</th></tr>';
+  for(const s of sigs){
+    const dir=s.direction==='long'?'<span class="long">做多</span>':'<span class="short">做空</span>';
+    const r=s.r==null?'—':`<span class="${s.r>0?'pos':'neg'}">${s.r>0?'+':''}${fmt(s.r)}</span>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':''}">${s.strategy==='MOM'?'動能':'ORB'}</span></td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.target)}</td><td>${statusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+  }
+  return h+'</table>';
+}
+async function load(){
+  try{
+    const d=await (await fetch('data.json?t='+Date.now())).json();
+    document.getElementById('meta').textContent=`日期 ${d.date}｜${d.note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
+    document.getElementById('stats').innerHTML=['ORB','MOM'].map(k=>{
+      const s=d.stats[k];
+      return `<div class="card">${k==='ORB'?'ORB 趨勢版':'動能篩法'}<b>${s.total_r>0?'+':''}${fmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':fmt(s.avg_r,3)}R</div>`;
+    }).join('');
+    document.getElementById('signals').innerHTML=sigTable(d.signals);
+    let h='<table><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr>';
+    for(const p of d.pool){
+      h+=`<tr><td>${p.name}（${p.code}）</td><td>${fmt(p.medvol,0)}</td><td>${fmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${fmt(p.prev_vol_lots,0)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
+    }
+    document.getElementById('pool').innerHTML=h+'</table>';
+    document.getElementById('history').innerHTML=d.history.slice().reverse()
+      .map(x=>`<h3 style="font-size:14px;margin:12px 0 6px">${x.date}</h3>`+sigTable(x.signals)).join('')
+      || '<p class="empty">尚無紀錄</p>';
+  }catch(e){
+    document.getElementById('meta').textContent='data.json 載入失敗（本機開啟請用 http 伺服器，不要用 file://）';
+  }
+}
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>
