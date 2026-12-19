@@ -14,7 +14,7 @@
         --surface: #ffffff;
         --surface-alt: #f4f6fa;
         --text: #14181f;
-        --dim: #5d6675;
+        --dim: #46536a;
         --border: #d9dee7;
         --accent: #b7791f;
         --on-accent: #ffffff;
@@ -34,7 +34,7 @@
           --surface: #12161f;
           --surface-alt: #171c28;
           --text: #e6e9f0;
-          --dim: #8a93a6;
+          --dim: #aab4c8;
           --border: #232a3a;
           --accent: #f0b90b;
           --on-accent: #14181f;
@@ -57,14 +57,14 @@
         font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      button { min-height: 2.25rem; font: inherit; cursor: pointer; color: inherit; }
+      button { min-height: 2.75rem; font: inherit; cursor: pointer; color: inherit; }
       .num { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-      main { max-width: 64rem; margin: 0 auto; padding: 0.75rem 0.75rem 2.5rem; }
+      main { max-width: 72rem; margin: 0 auto; padding: 1rem 0.75rem 3rem; font-size: 16px; line-height: 1.6; }
       @media (min-width: 640px) { main { padding-left: 1.25rem; padding-right: 1.25rem; } }
       .head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-      h1 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; margin: 0; }
+      h1 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; margin: 0; }
       h1 .sub { margin-left: 0.5rem; white-space: nowrap; font-size: 0.875rem; font-weight: 500; color: var(--dim); }
-      .head p { margin: 0; font-size: 0.75rem; color: var(--dim); }
+      .head p { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
       .refresh-btn {
         flex-shrink: 0; border-radius: 0.5rem; border: 1px solid var(--border);
         background: var(--surface); padding: 0.5rem 0.875rem; font-size: 0.875rem; font-weight: 500;
@@ -81,7 +81,7 @@
       .notify-state.denied { color: var(--up); }
       .notify-state.denied .dot { background: var(--up); }
       .notify-hint { flex: 1 1 16rem; margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); }
-      .card { margin-top: 0.75rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--surface); padding: 0.75rem 1rem; }
+      .card { margin-top: 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--surface); padding: 1rem 1.125rem; }
       .loading { padding: 4rem 0; text-align: center; font-size: 0.875rem; color: var(--dim); }
       .error-box { margin-top: 1.5rem; border-radius: 0.75rem; border: 1px solid var(--border); background: var(--surface); padding: 1.25rem; text-align: center; }
       .error-box .t { font-weight: 500; margin: 0; }
@@ -90,12 +90,12 @@
       .price-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.25rem 1rem; }
       .last-price { font-size: 2.25rem; font-weight: 700; line-height: 1; }
       .change { font-size: 1rem; font-weight: 600; }
-      .data-time { margin-left: auto; text-align: right; font-size: 0.75rem; line-height: 1.6; color: var(--dim); }
+      .data-time { margin-left: auto; text-align: right; font-size: 0.8125rem; line-height: 1.6; color: var(--dim); }
       .ohlc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.75rem 0 0; text-align: center; font-size: 0.875rem; }
       .ohlc div { border-radius: 0.5rem; background: var(--surface-alt); padding: 0.375rem 0.25rem; }
-      .ohlc dt { font-size: 0.75rem; color: var(--dim); }
+      .ohlc dt { font-size: 0.8125rem; color: var(--dim); }
       .ohlc dd { margin: 0; font-weight: 600; }
-      .source-line { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.75rem; color: var(--dim); }
+      .source-line { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.8125rem; color: var(--dim); }
       .warn { margin: 0.5rem 0 0; border-radius: 0.5rem; border: 1px solid var(--range); padding: 0.5rem 0.75rem; font-size: 0.875rem; }
       .entry-banner { margin-top: 0.75rem; border-radius: 1rem; border: 2px solid; padding: 0.875rem 1rem; }
       .entry-banner.long { border-color: var(--up); background: var(--up-bg); }
@@ -154,20 +154,20 @@
       .tab.active { border-color: var(--accent); background: var(--surface); }
       .tab .t1 { display: flex; align-items: center; gap: 0.375rem; font-weight: 600; }
       .tab .dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; flex-shrink: 0; }
-      .tab .date { font-size: 0.75rem; font-weight: 400; color: var(--dim); }
-      .tab .t2 { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--dim); }
+      .tab .date { font-size: 0.8125rem; font-weight: 400; color: var(--dim); }
+      .tab .t2 { display: block; margin-top: 0.125rem; font-size: 0.8125rem; color: var(--dim); }
       .chart-card { padding: 0.75rem 0.5rem; }
       @media (min-width: 640px) { .chart-card { padding-left: 0.75rem; padding-right: 0.75rem; } }
-      .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0 0.25rem 0.5rem; font-size: 0.75rem; color: var(--dim); }
+      .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--dim); }
       .legend i { display: inline-block; width: 1rem; height: 2px; vertical-align: middle; margin-right: 0.25rem; }
       .legend .hint { margin-left: auto; }
-      .sel-line { display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; padding: 0 0.25rem 0.25rem; font-size: 0.75rem; color: var(--dim); }
-      .signal-card h2 { font-size: 1rem; font-weight: 700; margin: 0; }
+      .sel-line { display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; padding: 0 0.25rem 0.25rem; font-size: 0.8125rem; color: var(--dim); }
+      .signal-card h2 { font-size: 1.125rem; font-weight: 700; margin: 0; }
       .signal-card .note { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
       .signal-nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0.75rem 0 0; text-align: center; }
       @media (min-width: 640px) { .signal-nums { grid-template-columns: repeat(4, 1fr); } }
       .signal-nums div { border-radius: 0.5rem; background: var(--surface-alt); padding: 0.5rem 0.25rem; }
-      .signal-nums dt { font-size: 0.75rem; color: var(--dim); }
+      .signal-nums dt { font-size: 0.8125rem; color: var(--dim); }
       .signal-nums dd { margin: 0; font-size: 1.125rem; font-weight: 700; }
       ul.checks { list-style: none; margin: 0.5rem 0 0; padding: 0; }
       ul.checks li { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.375rem 0; border-top: 1px solid var(--border); }
@@ -177,39 +177,61 @@
       .check-detail { display: block; font-size: 0.875rem; color: var(--dim); }
       .stats-line { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--dim); }
       .stats-line b { color: var(--text); }
-      footer { margin-top: 1rem; padding: 0 0.25rem; font-size: 0.75rem; line-height: 1.7; color: var(--dim); }
+      footer { margin-top: 1.25rem; padding: 0 0.25rem; font-size: 0.8125rem; line-height: 1.8; color: var(--dim); }
       footer p { margin: 0 0 0.5rem; }
       svg text { font-family: inherit; }
       svg text.num { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
 
       .tab-bar { display:flex; gap:0.5rem; margin-bottom:0.75rem; }
-      .tab-btn { flex:1; padding:0.7rem 0.5rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--surface); font-size:1rem; font-weight:700; }
+       .tab-btn { flex:1; min-height:3.25rem; padding:0.7rem 0.5rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--surface); font-size:1.0625rem; font-weight:700; }
       .tab-btn.active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-      #tab-screener { background:#0f1420; color:#e8ecf4; border-radius:1rem; padding:0 0 8px; overflow:hidden; }
-      #tab-screener main { max-width:980px; }
-#tab-screener header{padding:16px 20px;background:#161e30;border-bottom:1px solid #2a3550}
-#tab-screener h1{font-size:20px;margin:0 0 4px}
-#tab-screener .sub{color:#93a1bd;font-size:13px;line-height:1.6}
-#tab-screener main{max-width:980px;margin:0 auto;padding:16px}
-#tab-screener section{background:#161e30;border:1px solid #2a3550;border-radius:10px;padding:14px 16px;margin-bottom:14px}
-#tab-screener h2{font-size:16px;margin:0 0 10px}
-#tab-screener table{width:100%;border-collapse:collapse;font-size:14px}
-#tab-screener th, #tab-screener td{padding:6px 8px;border-bottom:1px solid #232e47;text-align:right;white-space:nowrap}
-#tab-screener th:first-child, #tab-screener td:first-child{text-align:left}
-#tab-screener th{color:#93a1bd;font-weight:600}
-#tab-screener .wrap{overflow-x:auto}
-#tab-screener .long{color:#ff6b6b}
-#tab-screener .short{color:#3ddc97}
-#tab-screener .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;background:#243354}
-#tab-screener .mom{background:#4a2c5a}
-#tab-screener .hyb{background:#14532d}
-#tab-screener .pos{color:#ff6b6b}
-#tab-screener .neg{color:#3ddc97}
-#tab-screener .stats{display:flex;gap:12px;flex-wrap:wrap}
-#tab-screener .card{background:#1c2740;border-radius:8px;padding:10px 14px;min-width:150px}
-#tab-screener .card b{font-size:20px;display:block}
-#tab-screener .empty{color:#93a1bd}
-#tab-screener footer{color:#6b7a99;font-size:12px;padding:0 20px 24px;max-width:980px;margin:0 auto;line-height:1.7}
+      #tab-screener { color:var(--text); }
+      #tab-screener header{padding:1.25rem 0.25rem 0.5rem}
+      #tab-screener h1{font-size:1.375rem;margin:0 0 0.375rem}
+      #tab-screener .sub{color:var(--dim);font-size:0.875rem;line-height:1.7}
+      #tab-screener main{max-width:none;margin:0;padding:0}
+      #tab-screener section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem;margin:1rem 0 0}
+      #tab-screener h2{font-size:1.125rem;font-weight:700;margin:0 0 0.75rem}
+      #tab-screener h3{font-size:0.9375rem;font-weight:700;margin:1.25rem 0 0.5rem;padding-top:0.75rem;border-top:1px solid var(--border)}
+      #tab-screener h3:first-child{margin-top:0;padding-top:0;border-top:0}
+      #tab-screener details>summary{font-size:1.125rem;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:0.5rem;min-height:2.75rem}
+      #tab-screener details>summary::-webkit-details-marker{display:none}
+      #tab-screener details>summary::after{content:"展開 ▾";margin-left:auto;font-size:0.8125rem;font-weight:600;color:var(--dim)}
+      #tab-screener details[open]>summary::after{content:"收合 ▴"}
+      #tab-screener .chip-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.875rem}
+      #tab-screener .chip{min-height:2.5rem;padding:0.5rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:0.9375rem;font-weight:600}
+      #tab-screener .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+      #tab-screener .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:0.75rem}
+      #tab-screener .wrap.scrollbox{max-height:72vh;overflow:auto}
+      #tab-screener table{width:100%;border-collapse:collapse;font-size:0.9375rem;font-variant-numeric:tabular-nums}
+      #tab-screener th,#tab-screener td{padding:0.625rem 0.75rem;text-align:right;white-space:nowrap;line-height:1.45}
+      #tab-screener th:first-child,#tab-screener td:first-child{text-align:left;font-weight:600}
+      #tab-screener thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-weight:700;font-size:0.8125rem;border-bottom:2px solid var(--border);z-index:1}
+      #tab-screener tbody tr{border-bottom:1px solid var(--border)}
+      #tab-screener tbody tr:nth-child(even){background:var(--surface-alt)}
+      #tab-screener tbody tr:last-child{border-bottom:0}
+      #tab-screener .long{color:var(--up);font-weight:700}
+      #tab-screener .short{color:var(--down);font-weight:700}
+      #tab-screener .tag{display:inline-block;padding:0.125rem 0.5rem;border-radius:999px;font-size:0.8125rem;font-weight:600;background:var(--surface-alt);border:1px solid var(--border)}
+      #tab-screener .tag.ab{background:var(--down-bg);border-color:var(--down);color:var(--down)}
+      #tab-screener .pos{color:var(--up)}
+      #tab-screener .neg{color:var(--down)}
+      #tab-screener .r-cell{font-size:1.0625rem;font-weight:800}
+      #tab-screener .status{font-weight:700}
+      #tab-screener .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:0.75rem}
+      #tab-screener .card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.875rem 1rem;margin:0;font-size:0.875rem;line-height:1.6;color:var(--dim)}
+      #tab-screener .card .card-title{color:var(--text);font-weight:700;font-size:0.9375rem}
+      #tab-screener .card b{font-size:1.625rem;line-height:1.2;display:block;color:var(--text)}
+      #tab-screener .card.hl{border:2px solid var(--down)}
+      #tab-screener .empty{color:var(--dim);font-size:0.9375rem;padding:0.75rem 0.25rem;margin:0}
+      #tab-screener footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
+      @media (max-width:640px){
+        #tab-screener section{padding:1rem 0.875rem}
+        #tab-screener table{font-size:0.875rem}
+        #tab-screener th,#tab-screener td{padding:0.5625rem 0.625rem}
+        #tab-screener .stats{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+        #tab-screener .chip{font-size:0.875rem;padding:0.5rem 0.75rem}
+      }
     </style>
   </head>
   <body>
@@ -248,18 +270,18 @@
 </header>
 <div id="scrToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#243354;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px"></div>
 <main>
+  <section><h2>今日訊號</h2>
+  <div id="scrFilter" class="chip-row"></div>
+  <div class="wrap" id="scrSignals"></div></section>
   <section><h2>累計統計（策略 × 組別）</h2>
-  <div id="scrStatsMode" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div id="scrStatsMode" class="chip-row"></div>
   <div class="stats" id="scrStats"></div>
   <p class="sub" style="margin:10px 0 0">回測＝54 交易日現股代理（2026-10-01～12-18，混合版 HYB5 近似，R 含成本、滑價 0.5 tick/邊；滑價 1 tick 時 A+B 混合 R +0.138、ORB A+B +0.101，基準皆轉負）。前向＝紙上前向測試實盤紀錄。合併模式為兩者相加，卡片標明組成筆數。回測非未來績效保證，改善組合是在同一批資料上挑出的、增幅可能高估。24 日股期逐筆參考：ORB 122 筆 R +0.050、混合 HYB 131 筆 +0.210、動能寬池 50 筆 +0.340（利潤集中單日，已降純觀察）。</p>
   </section>
-  <section><h2>今日訊號</h2>
-  <div id="scrFilter" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
-  <div class="wrap" id="scrSignals"></div></section>
-  <section><h2>今日候選池</h2><div class="wrap" id="scrPool"></div></section>
-  <section><h2>歷史紀錄</h2>
-  <div id="scrHistMode" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
-  <div class="wrap" id="scrHistory"></div></section>
+  <section><details><summary>今日候選池</summary><div class="wrap scrollbox" id="scrPool" style="margin-top:0.75rem"></div></details></section>
+  <section><details><summary>歷史紀錄</summary>
+  <div id="scrHistMode" class="chip-row" style="margin-top:0.75rem"></div>
+  <div class="wrap scrollbox" id="scrHistory" style="margin-top:0.75rem"></div></details></section>
 </main>
 <footer>
   候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
@@ -1409,13 +1431,13 @@ const scrFmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFra
 const scrStatusTxt={stop:'已停損',target:'已停利',time:'時間出場',open:'持倉中',no_entry_bar:'無進場K'};
 function scrSigTable(sigs){
   if(!sigs.length) return '<p class="empty">目前無訊號</p>';
-  let h='<table><tr><th>商品</th><th>策略</th><th>組別</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R</th></tr>';
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>組別</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R</th></tr></thead><tbody>';
   for(const s of sigs){
-    const dir=s.direction==='long'?'<span class="long">做多</span>':'<span class="short">做空</span>';
-    const r=s.r==null?'—':`<span class="${s.r>0?'pos':'neg'}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
-    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${(s.groups||[]).map(g=>`<span class="tag" ${g==='AB'?'style="background:#14532d"':''}>${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}</td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td>${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+    const dir=s.direction==='long'?'<span class="long">▲ 做多</span>':'<span class="short">▼ 做空</span>';
+    const r=s.r==null?'—':`<span class="r-cell ${s.r>0?'pos':s.r<0?'neg':''}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}</td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
   }
-  return h+'</table>';
+  return h+'</tbody></table>';
 }
 let scrFilterMode='AB_HYB'; let scrLastData=null;
 const scrFilters=[['AB_HYB','A+B 混合版（主推）'],['AB','A+B 全部'],['A','A 組'],['B','B 組'],['BASE','基準全部'],['OBS','動能觀察']];
@@ -1430,7 +1452,7 @@ function scrFiltered(d){
 function scrRenderSignals(d){
   scrLastData=d;
   document.getElementById('scrFilter').innerHTML=scrFilters.map(([k,label])=>
-    `<button data-f="${k}" style="padding:5px 12px;border-radius:99px;cursor:pointer;border:1px solid #2a3550;background:${scrFilterMode===k?'#14532d':'#243354'};color:#e8ecf4">${label}</button>`).join('');
+    `<button data-f="${k}" class="chip${scrFilterMode===k?' on':''}">${label}</button>`).join('');
   document.querySelectorAll('#scrFilter button').forEach(b=>b.onclick=()=>{scrFilterMode=b.dataset.f;scrRenderSignals(scrLastData);});
   const list=scrFiltered(d);
   document.getElementById('scrSignals').innerHTML=list.length?scrSigTable(list)
@@ -1440,10 +1462,10 @@ const scrBtStats={HYB:{AB:[220,116,51.04],A:[273,140,44.46],B:[437,222,70.94],BA
 ORB:{AB:[226,115,43.59],A:[275,135,39.54],B:[446,214,42.99],BASE:[559,255,13.20]},
 MOM:{OBS:[13,4,-2.58]}};
 let scrStatsMode='MERGED', scrHistMode='MERGED', scrBtHist=null, scrHistShowAll=false;
-const scrBtnStyle=on=>`padding:5px 12px;border-radius:99px;cursor:pointer;border:1px solid #2a3550;background:${on?'#14532d':'#243354'};color:#e8ecf4`;
+const scrChipCls=on=>`chip${on?' on':''}`;
 function scrRenderStats(d){
   const modes=[['MERGED','合併（回測＋前向）'],['BT','回測'],['FWD','前向測試']];
-  document.getElementById('scrStatsMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" style="${scrBtnStyle(scrStatsMode===k)}">${l}</button>`).join('');
+  document.getElementById('scrStatsMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="${scrChipCls(scrStatsMode===k)}">${l}</button>`).join('');
   document.querySelectorAll('#scrStatsMode button').forEach(b=>b.onclick=()=>{scrStatsMode=b.dataset.m;scrRenderStats(d);});
   const gName={BASE:'基準',A:'A(ATR≥8)',B:'B(大盤同向)',AB:'A+B組合',OBS:'純觀察'};
   const card=(k,g)=>{
@@ -1453,7 +1475,7 @@ function scrRenderStats(d){
     else if(scrStatsMode==='FWD'){trades=fw.trades;wins=fw.wins;total=fw.total_r;comp='前向';}
     else{trades=bt[0]+fw.trades;wins=bt[1]+fw.wins;total=bt[2]+fw.total_r;comp=`回測 ${bt[0]}＋前向 ${fw.trades}`;}
     const avg=trades?total/trades:null;
-    return `<div class="card" ${g==='AB'?'style="border:2px solid #3ddc97"':''}>${k==='HYB'?'混合':k==='ORB'?'ORB':'動能'}・${gName[g]}<b>${total>0?'+':''}${scrFmt(total)}R</b>${trades} 筆（${comp}）｜勝 ${wins}｜平均 ${avg==null?'—':scrFmt(avg,3)}R</div>`;
+    return `<div class="card${g==='AB'?' hl':''}"><span class="card-title">${k==='HYB'?'混合':k==='ORB'?'ORB':'動能'}・${gName[g]}</span><b class="${total>0?'pos':total<0?'neg':''}">${total>0?'+':''}${scrFmt(total)}R</b>${trades} 筆（${comp}）<br>勝 ${wins}｜平均 ${avg==null?'—':scrFmt(avg,3)}R</div>`;
   };
   document.getElementById('scrStats').innerHTML=
     ['HYB','ORB'].flatMap(k=>['AB','A','B','BASE'].map(g=>card(k,g))).concat([card('MOM','OBS')]).join('');
@@ -1470,7 +1492,7 @@ function scrHistByDate(sigs){
 }
 async function scrRenderHistory(d){
   const modes=[['MERGED','合併歷史'],['FWD','前向'],['BT','回測']];
-  document.getElementById('scrHistMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" style="${scrBtnStyle(scrHistMode===k)}">${l}</button>`).join('');
+  document.getElementById('scrHistMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="${scrChipCls(scrHistMode===k)}">${l}</button>`).join('');
   document.querySelectorAll('#scrHistMode button').forEach(b=>b.onclick=()=>{scrHistMode=b.dataset.m;scrHistShowAll=false;scrRenderHistory(d);});
   const el=document.getElementById('scrHistory');
   let days=[];
@@ -1482,9 +1504,9 @@ async function scrRenderHistory(d){
   }
   days.sort((a,b)=>b.date.localeCompare(a.date));
   const shown=scrHistShowAll?days:days.slice(0,10);
-  el.innerHTML=(shown.map(x=>`<h3 style="font-size:14px;margin:12px 0 6px">${x.date}（${x.src}，${x.signals.length} 筆）</h3>`+scrSigTable(x.signals)).join('')
+  el.innerHTML=(shown.map(x=>`<h3>${x.date}（${x.src}，${x.signals.length} 筆）</h3>`+scrSigTable(x.signals)).join('')
     || '<p class="empty">尚無紀錄</p>')
-    +(!scrHistShowAll&&days.length>10?`<button id="scrHistMore" style="${scrBtnStyle(false)};margin-top:12px">展開全部 ${days.length} 天</button>`:'');
+    +(!scrHistShowAll&&days.length>10?`<button id="scrHistMore" class="chip" style="margin:0.875rem">展開全部 ${days.length} 天</button>`:'');
   const more=document.getElementById('scrHistMore');
   if(more) more.onclick=()=>{scrHistShowAll=true;scrRenderHistory(d);};
 }
@@ -1495,11 +1517,11 @@ async function scrLoad(){
     scrRenderStats(d);
     scrRenderSignals(d);
     scrCheckNotify(d);
-    let h='<table><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr>';
+    let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr></thead><tbody>';
     for(const p of d.pool){
       h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
     }
-    document.getElementById('scrPool').innerHTML=h+'</table>';
+    document.getElementById('scrPool').innerHTML=h+'</tbody></table>';
     scrRenderHistory(d);
   }catch(e){
     document.getElementById('scrMeta').textContent='data.json 載入失敗（本機開啟請用 http 伺服器，不要用 file://）';
