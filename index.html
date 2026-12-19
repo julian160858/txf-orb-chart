@@ -194,6 +194,7 @@
       </div>
       <div class="notify-bar">
         <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
+        <button type="button" class="notify-btn" id="signalTestBtn">訊號測試</button>
         <span class="notify-state" id="notifyState"><span class="dot" aria-hidden="true"></span><span id="notifyStateText">未開啟</span></span>
         <p class="notify-hint" id="notifyHint" role="status"></p>
       </div>
@@ -1285,6 +1286,25 @@
 
       document.getElementById("refreshBtn").addEventListener("click", refresh);
       document.getElementById("notifyBtn").addEventListener("click", requestNotifyPermission);
+      document.getElementById("signalTestBtn").addEventListener("click", function () {
+        var send = function () {
+          var ok = fireSystemNotification("▲ 測試訊號：做多進場通知（非真實訊號）",
+            "進場參考 39,500 · 停損 39,340 · 停利 39,788\n這是通知測試，確認系統通知是否正常跳出。",
+            "orb-signal-test-" + Date.now());
+          if (!ok) {
+            notifyNote = "測試通知未送出：請先點「開啟瀏覽器通知」並允許權限；若已封鎖，請到瀏覽器網站設定允許通知。";
+            updateNotifyUi();
+          } else {
+            setTimeout(function () {
+              fireSystemNotification("✓ 測試：已停利（非真實訊號）", "+288 點（+1.8R）· 通知測試完成。",
+                "orb-signal-test-exit-" + Date.now());
+            }, 3000);
+          }
+        };
+        if (notifyPermission() === "default" && notifySupported()) {
+          Notification.requestPermission().then(function () { updateNotifyUi(); send(); });
+        } else { send(); }
+      });
       document.addEventListener("visibilitychange", function () { if (!document.hidden) updateNotifyUi(); });
       window.addEventListener("focus", updateNotifyUi);
       updateNotifyUi();
