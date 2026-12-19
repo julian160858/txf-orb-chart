@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>台指期 ORB 即時K棒圖（公開版）</title>
+    <title>台指期貨／股期當沖 ORB 監控</title>
     <meta name="description" content="台指期近月 15 分 K 即時圖表，顯示 ORB 開盤區間、EMA20/EMA60、VWAP、訊號與持倉狀態（持倉中／已停損／已停利／時間出場）。行情由瀏覽器抓取鉅亨網公開資料，延遲約 1 分鐘。" />
     <style>
       :root {
@@ -181,10 +181,51 @@
       footer p { margin: 0 0 0.5rem; }
       svg text { font-family: inherit; }
       svg text.num { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .tab-bar { display:flex; gap:0.5rem; margin-bottom:0.75rem; }
+      .tab-btn { flex:1; padding:0.7rem 0.5rem; border-radius:0.75rem; border:1px solid var(--border); background:var(--surface); font-size:1rem; font-weight:700; }
+      .tab-btn.active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+      #tab-screener { background:#0f1420; color:#e8ecf4; border-radius:1rem; padding:0 0 8px; overflow:hidden; }
+      #tab-screener main { max-width:980px; }
+#tab-screener header{padding:16px 20px;background:#161e30;border-bottom:1px solid #2a3550}
+#tab-screener h1{font-size:20px;margin:0 0 4px}
+#tab-screener .sub{color:#93a1bd;font-size:13px;line-height:1.6}
+#tab-screener main{max-width:980px;margin:0 auto;padding:16px}
+#tab-screener section{background:#161e30;border:1px solid #2a3550;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#tab-screener h2{font-size:16px;margin:0 0 10px}
+#tab-screener table{width:100%;border-collapse:collapse;font-size:14px}
+#tab-screener th, #tab-screener td{padding:6px 8px;border-bottom:1px solid #232e47;text-align:right;white-space:nowrap}
+#tab-screener th:first-child, #tab-screener td:first-child{text-align:left}
+#tab-screener th{color:#93a1bd;font-weight:600}
+#tab-screener .wrap{overflow-x:auto}
+#tab-screener .long{color:#ff6b6b}
+#tab-screener .short{color:#3ddc97}
+#tab-screener .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;background:#243354}
+#tab-screener .mom{background:#4a2c5a}
+#tab-screener .hyb{background:#14532d}
+#tab-screener .pos{color:#ff6b6b}
+#tab-screener .neg{color:#3ddc97}
+#tab-screener .stats{display:flex;gap:12px;flex-wrap:wrap}
+#tab-screener .card{background:#1c2740;border-radius:8px;padding:10px 14px;min-width:150px}
+#tab-screener .card b{font-size:20px;display:block}
+#tab-screener .empty{color:#93a1bd}
+#tab-screener footer{color:#6b7a99;font-size:12px;padding:0 20px 24px;max-width:980px;margin:0 auto;line-height:1.7}
     </style>
   </head>
   <body>
     <main>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtnTxf" role="tab">台指期貨</button>
+        <button type="button" class="tab-btn" id="tabBtnScreener" role="tab">股期當沖</button>
+      </div>
+      <div class="notify-bar">
+        <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
+        <button type="button" class="notify-btn" id="signalTestBtn">台指訊號測試</button>
+        <button type="button" class="notify-btn" id="scrTestBtn">股期訊號測試</button>
+        <span class="notify-state" id="notifyState"><span class="dot" aria-hidden="true"></span><span id="notifyStateText">未開啟</span></span>
+        <p class="notify-hint" id="notifyHint" role="status"></p>
+      </div>
+      <div id="tab-txf">
       <div class="head">
         <div>
           <h1>台指期近月 <span class="num">TXF</span><span class="sub">15 分 K · ORB 趨勢版</span></h1>
@@ -192,14 +233,34 @@
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
-      <div class="notify-bar">
-        <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
-        <button type="button" class="notify-btn" id="signalTestBtn">訊號測試</button>
-        <span class="notify-state" id="notifyState"><span class="dot" aria-hidden="true"></span><span id="notifyStateText">未開啟</span></span>
-        <p class="notify-hint" id="notifyHint" role="status"></p>
-      </div>
       <div id="app"><p class="loading">載入行情中…</p></div>
       <div class="toast-wrap" id="toastWrap"></div>
+      </div>
+      <div id="tab-screener" hidden>
+
+<header>
+  <h1>股期當沖篩選器</h1>
+  <div class="sub">紙上前向測試，只通知記錄、不下單。訊號以現股價格代理計算（股期有基差，下單前看券商報價）。<br>
+  <span id="scrMeta">載入中…</span><br>
+  
+  
+  </div>
+</header>
+<div id="scrToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#243354;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px"></div>
+<main>
+  <section><h2>累計統計（三套分開）</h2><div class="stats" id="scrStats"></div></section>
+  <section><h2>今日訊號</h2><div class="wrap" id="scrSignals"></div></section>
+  <section><h2>今日候選池</h2><div class="wrap" id="scrPool"></div></section>
+  <section><h2>歷史紀錄</h2><div class="wrap" id="scrHistory"></div></section>
+</main>
+<footer>
+  候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
+  ORB：09:00–09:30 區間、窗口至 11:00、15 分 K 收盤突破＋EMA20/60＋VWAP 同向，停損 1×ATR、停利 1.8R、13:15 時間出場，同根雙觸先停損。<br>
+  混合版 HYB：1 分 K 收盤突破區間＋EMA300/900＋VWAP 同向觸發、停損 1×15 分 ATR、停利 1.8R，與 ORB 並行記錄不取代。注意檢查點每 15 分鐘一次，前向記錄的是「檢查點版混合」，通知延遲可能吃掉回測的進場時機優勢，與回測即時版不同。<br>
+  動能：近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多，停損/停利同上。<br>
+  資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
+</footer>
+      </div>
     </main>
     <script>
       "use strict";
@@ -1316,6 +1377,91 @@
       render();
       refresh();
       setInterval(refresh, 30000);
+    </script>
+    <script>
+
+      // ---------- 分頁切換（台指期貨／股期當沖，兩邊持續更新與通知） ----------
+      window.switchTab = function (which) {
+        var txf = which !== "screener";
+        document.getElementById("tab-txf").hidden = !txf;
+        document.getElementById("tab-screener").hidden = txf;
+        document.getElementById("tabBtnTxf").classList.toggle("active", txf);
+        document.getElementById("tabBtnScreener").classList.toggle("active", !txf);
+        try { history.replaceState(null, "", txf ? location.pathname : location.pathname + "#screener"); } catch (e) {}
+        if (txf && typeof render === "function") render();
+      };
+      document.getElementById("tabBtnTxf").addEventListener("click", function () { switchTab("txf"); });
+      document.getElementById("tabBtnScreener").addEventListener("click", function () { switchTab("screener"); });
+      if (location.hash === "#screener") switchTab("screener");
+
+(function(){
+
+const scrFmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const scrStatusTxt={stop:'已停損',target:'已停利',time:'時間出場',open:'持倉中',no_entry_bar:'無進場K'};
+function scrSigTable(sigs){
+  if(!sigs.length) return '<p class="empty">目前無訊號</p>';
+  let h='<table><tr><th>商品</th><th>策略</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R</th></tr>';
+  for(const s of sigs){
+    const dir=s.direction==='long'?'<span class="long">做多</span>':'<span class="short">做空</span>';
+    const r=s.r==null?'—':`<span class="${s.r>0?'pos':'neg'}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td>${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+  }
+  return h+'</table>';
+}
+async function scrLoad(){
+  try{
+    const d=await (await fetch('data.json?t='+Date.now())).json();
+    document.getElementById('scrMeta').textContent=`日期 ${d.date}｜${d.note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
+    document.getElementById('scrStats').innerHTML=['ORB','MOM','HYB'].map(k=>{
+      const s=d.stats[k];
+      return `<div class="card">${{ORB:'ORB 趨勢版',MOM:'動能篩法',HYB:'混合版(1分K進場)'}[k]}<b>${s.total_r>0?'+':''}${scrFmt(s.total_r)}R</b>${s.trades} 筆｜勝 ${s.wins}｜平均 ${s.avg_r==null?'—':scrFmt(s.avg_r,3)}R</div>`;
+    }).join('');
+    document.getElementById('scrSignals').innerHTML=scrSigTable(d.signals);
+    scrCheckNotify(d);
+    let h='<table><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr>';
+    for(const p of d.pool){
+      h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
+    }
+    document.getElementById('scrPool').innerHTML=h+'</table>';
+    document.getElementById('scrHistory').innerHTML=d.history.slice().reverse()
+      .map(x=>`<h3 style="font-size:14px;margin:12px 0 6px">${x.date}</h3>`+scrSigTable(x.signals)).join('')
+      || '<p class="empty">尚無紀錄</p>';
+  }catch(e){
+    document.getElementById('scrMeta').textContent='data.json 載入失敗（本機開啟請用 http 伺服器，不要用 file://）';
+  }
+}
+const scrSeen=new Map(); let scrFirstLoad=true;
+function scrToast(msg){const t=document.getElementById('scrToast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',8000);}
+function scrNotify(title,body){
+  scrToast(title+'｜'+body);
+  if('Notification' in window && Notification.permission==='granted'){
+    const n=new Notification(title,{body}); n.onclick=()=>{window.focus();if(window.switchTab)switchTab('screener');n.close();};
+  }
+}
+function scrCheckNotify(d){
+  for(const s of d.signals){
+    const key=d.date+'|'+s.code+'|'+s.strategy+'|'+s.signal_time;
+    const prev=scrSeen.get(key);
+    if(prev===undefined){
+      scrSeen.set(key,s.status);
+      if(!scrFirstLoad) scrNotify(`新訊號：${s.name} ${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy} ${s.direction==='long'?'做多':'做空'}`,
+        `進場參考 ${scrFmt(s.entry)}｜停損 ${scrFmt(s.stop)}｜停利 ${scrFmt(s.target)}（現股代理價）`);
+    }else if(prev!==s.status){
+      scrSeen.set(key,s.status);
+      if(!scrFirstLoad && (s.status==='stop'||s.status==='target'))
+        scrNotify(`${s.name} ${s.status==='stop'?'已停損':'已停利'}`,`${s.r>0?'+':''}${scrFmt(s.r)}R｜出場 ${s.exit_time||''}`);
+    }
+  }
+  scrFirstLoad=false;
+}
+document.getElementById('scrTestBtn').onclick=async()=>{
+  if('Notification' in window && Notification.permission==='default') await Notification.requestPermission();
+    scrNotify('測試訊號：聯電（CCF）ORB 做多','進場參考 86.50｜停損 85.90｜停利 87.58（測試，非真實訊號）');
+  setTimeout(()=>scrNotify('測試：聯電 已停利','+1.8R｜出場 10:45（測試，非真實訊號）'),3000);
+};
+scrLoad(); setInterval(scrLoad,60000);
+
+})();
     </script>
   </body>
 </html>
