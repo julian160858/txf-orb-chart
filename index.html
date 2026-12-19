@@ -223,6 +223,11 @@
       #tab-screener .card .card-title{color:var(--text);font-weight:700;font-size:0.9375rem}
       #tab-screener .card b{font-size:1.625rem;line-height:1.2;display:block;color:var(--text)}
       #tab-screener .card.hl{border:2px solid var(--down)}
+      #tab-screener .card.clickable{cursor:pointer}
+      #tab-screener .card.clickable:hover{border-color:var(--accent)}
+      #tab-screener .card.sel{border:2px solid var(--accent);background:var(--accent-bg,var(--surface));box-shadow:0 0 0 2px var(--accent) inset}
+      #tab-screener .card .sel-note{display:block;font-size:0.8125rem;font-weight:700;color:var(--accent)}
+      #tab-screener .filter-label{font-size:0.9375rem;font-weight:700;color:var(--dim);align-self:center}
       #tab-screener .empty{color:var(--dim);font-size:0.9375rem;padding:0.75rem 0.25rem;margin:0}
       #tab-screener footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media (max-width:640px){
@@ -275,12 +280,13 @@
   <div class="wrap" id="scrSignals"></div></section>
   <section><details open><summary>今日候選池</summary><div class="wrap scrollbox" id="scrPool" style="margin-top:0.75rem"></div></details></section>
   <section><h2>累計統計（策略 × 組別）</h2>
-  <div id="scrStatsMode" class="chip-row"></div>
+  <div class="chip-row"><span class="filter-label">統計與歷史紀錄篩選：</span><span id="scrMode" style="display:contents"></span></div>
+  <p class="sub" style="margin:0 0 10px">點選下方統計卡（例如混合・A+B組合），歷史紀錄會同步只顯示該策略 × 組別；再點一次或按「全部」取消。</p>
   <div class="stats" id="scrStats"></div>
   <p class="sub" style="margin:10px 0 0">回測＝54 交易日現股代理（2026-10-01～12-18，混合版 HYB5 近似，R 含成本、滑價 0.5 tick/邊；滑價 1 tick 時 A+B 混合 R +0.138、ORB A+B +0.101，基準皆轉負）。前向＝紙上前向測試實盤紀錄。合併模式為兩者相加，卡片標明組成筆數。回測非未來績效保證，改善組合是在同一批資料上挑出的、增幅可能高估。24 日股期逐筆參考：ORB 122 筆 R +0.050、混合 HYB 131 筆 +0.210、動能寬池 50 筆 +0.340（利潤集中單日，已降純觀察）。</p>
   </section>
-  <section><details><summary>歷史紀錄</summary>
-  <div id="scrHistMode" class="chip-row" style="margin-top:0.75rem"></div>
+  <section><details id="scrHistDetails"><summary id="scrHistTitle">歷史紀錄</summary>
+  <div class="chip-row" style="margin-top:0.75rem"><span class="filter-label" id="scrHistFilterNote"></span><button id="scrHistAll" class="chip" hidden>全部（取消篩選）</button></div>
   <div class="wrap scrollbox" id="scrHistory" style="margin-top:0.75rem"></div></details></section>
 </main>
 <footer>
@@ -1461,24 +1467,41 @@ function scrRenderSignals(d){
 const scrBtStats={HYB:{AB:[220,116,51.04],A:[273,140,44.46],B:[437,222,70.94],BASE:[558,269,36.86]},
 ORB:{AB:[226,115,43.59],A:[275,135,39.54],B:[446,214,42.99],BASE:[559,255,13.20]},
 MOM:{OBS:[13,4,-2.58]}};
-let scrStatsMode='MERGED', scrHistMode='MERGED', scrBtHist=null, scrHistShowAll=false;
+let scrMode='MERGED', scrBtHist=null, scrHistShowAll=false, scrSelCard=null;
 const scrChipCls=on=>`chip${on?' on':''}`;
-function scrRenderStats(d){
+const scrGName={BASE:'基準',A:'A(ATR≥8)',B:'B(大盤同向)',AB:'A+B組合',OBS:'純觀察'};
+const scrKName={HYB:'混合',ORB:'ORB',MOM:'動能'};
+function scrRenderMode(d){
   const modes=[['MERGED','合併（回測＋前向）'],['BT','回測'],['FWD','前向測試']];
-  document.getElementById('scrStatsMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="${scrChipCls(scrStatsMode===k)}">${l}</button>`).join('');
-  document.querySelectorAll('#scrStatsMode button').forEach(b=>b.onclick=()=>{scrStatsMode=b.dataset.m;scrRenderStats(d);});
-  const gName={BASE:'基準',A:'A(ATR≥8)',B:'B(大盤同向)',AB:'A+B組合',OBS:'純觀察'};
+  document.getElementById('scrMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="${scrChipCls(scrMode===k)}">${l}</button>`).join('');
+  document.querySelectorAll('#scrMode button').forEach(b=>b.onclick=()=>{
+    scrMode=b.dataset.m; scrHistShowAll=false;
+    scrRenderMode(d); scrRenderStats(d); scrRenderHistory(d);
+  });
+}
+function scrRenderStats(d){
   const card=(k,g)=>{
     const bt=scrBtStats[k][g], fw=d.stats[k][g];
     let trades,wins,total,comp='';
-    if(scrStatsMode==='BT'){[trades,wins,total]=bt;comp='回測';}
-    else if(scrStatsMode==='FWD'){trades=fw.trades;wins=fw.wins;total=fw.total_r;comp='前向';}
+    if(scrMode==='BT'){[trades,wins,total]=bt;comp='回測';}
+    else if(scrMode==='FWD'){trades=fw.trades;wins=fw.wins;total=fw.total_r;comp='前向';}
     else{trades=bt[0]+fw.trades;wins=bt[1]+fw.wins;total=bt[2]+fw.total_r;comp=`回測 ${bt[0]}＋前向 ${fw.trades}`;}
     const avg=trades?total/trades:null;
-    return `<div class="card${g==='AB'?' hl':''}"><span class="card-title">${k==='HYB'?'混合':k==='ORB'?'ORB':'動能'}・${gName[g]}</span><b class="${total>0?'pos':total<0?'neg':''}">${total>0?'+':''}${scrFmt(total)}R</b>${trades} 筆（${comp}）<br>勝 ${wins}｜平均 ${avg==null?'—':scrFmt(avg,3)}R</div>`;
+    const sel=scrSelCard===k+'|'+g;
+    return `<div class="card clickable${g==='AB'?' hl':''}${sel?' sel':''}" data-card="${k}|${g}" role="button" tabindex="0" aria-pressed="${sel}" title="點選後歷史紀錄只顯示此策略 × 組別"><span class="card-title">${scrKName[k]}・${scrGName[g]}</span><b class="${total>0?'pos':total<0?'neg':''}">${total>0?'+':''}${scrFmt(total)}R</b>${trades} 筆（${comp}）<br>勝 ${wins}｜平均 ${avg==null?'—':scrFmt(avg,3)}R${sel?'<span class="sel-note">歷史紀錄篩選中（再點取消）</span>':''}</div>`;
   };
   document.getElementById('scrStats').innerHTML=
     ['HYB','ORB'].flatMap(k=>['AB','A','B','BASE'].map(g=>card(k,g))).concat([card('MOM','OBS')]).join('');
+  document.querySelectorAll('#scrStats .card').forEach(c=>{
+    const pick=()=>{
+      scrSelCard=scrSelCard===c.dataset.card?null:c.dataset.card;
+      scrHistShowAll=false;
+      if(scrSelCard) document.getElementById('scrHistDetails').open=true;
+      scrRenderStats(d); scrRenderHistory(d);
+    };
+    c.onclick=pick;
+    c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}};
+  });
 }
 async function scrEnsureBtHist(){
   if(scrBtHist) return scrBtHist;
@@ -1491,21 +1514,32 @@ function scrHistByDate(sigs){
   return Object.keys(by).sort().reverse().map(date=>({date,signals:by[date]}));
 }
 async function scrRenderHistory(d){
-  const modes=[['MERGED','合併歷史'],['FWD','前向'],['BT','回測']];
-  document.getElementById('scrHistMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="${scrChipCls(scrHistMode===k)}">${l}</button>`).join('');
-  document.querySelectorAll('#scrHistMode button').forEach(b=>b.onclick=()=>{scrHistMode=b.dataset.m;scrHistShowAll=false;scrRenderHistory(d);});
   const el=document.getElementById('scrHistory');
+  const [selK,selG]=scrSelCard?scrSelCard.split('|'):[null,null];
+  const selLabel=scrSelCard?`${scrKName[selK]}・${scrGName[selG]}`:null;
+  const modeLabel={MERGED:'合併（回測＋前向）',BT:'回測',FWD:'前向測試'}[scrMode];
+  document.getElementById('scrHistTitle').textContent=
+    '歷史紀錄'+(selLabel?`：${selLabel}`:'')+`（${modeLabel}）`;
+  document.getElementById('scrHistFilterNote').textContent=
+    selLabel?`目前篩選：${selLabel}`:'目前篩選：全部策略 × 組別（點上方統計卡可篩選）';
+  const allBtn=document.getElementById('scrHistAll');
+  allBtn.hidden=!scrSelCard;
+  allBtn.onclick=()=>{scrSelCard=null;scrHistShowAll=false;scrRenderStats(d);scrRenderHistory(d);};
+  const match=s=>!scrSelCard||(s.strategy===selK&&(s.groups||[]).includes(selG));
   let days=[];
-  if(scrHistMode!=='BT') days=days.concat(d.history.map(x=>({date:x.date,signals:x.signals,src:'前向'})));
-  if(scrHistMode!=='FWD'){
-    el.innerHTML='<p class="empty">回測歷史載入中…</p>';
-    try{ days=days.concat(scrHistByDate(await scrEnsureBtHist()).map(x=>({...x,src:'回測'}))); }
+  if(scrMode!=='BT') days=days.concat(d.history.map(x=>({date:x.date,signals:x.signals.filter(match),src:'前向'})));
+  if(scrMode!=='FWD'){
+    if(!scrBtHist) el.innerHTML='<p class="empty">回測歷史載入中…</p>';
+    try{ days=days.concat(scrHistByDate((await scrEnsureBtHist()).filter(match)).map(x=>({...x,src:'回測'}))); }
     catch(e){ el.innerHTML='<p class="empty">backtest_history.json 載入失敗</p>'; return; }
   }
-  days.sort((a,b)=>b.date.localeCompare(a.date));
+  days=days.filter(x=>x.signals.length);
+  days.sort((a,b)=>b.date.localeCompare(a.date)||a.src.localeCompare(b.src));
+  const totalSigs=days.reduce((n,x)=>n+x.signals.length,0);
   const shown=scrHistShowAll?days:days.slice(0,10);
-  el.innerHTML=(shown.map(x=>`<h3>${x.date}（${x.src}，${x.signals.length} 筆）</h3>`+scrSigTable(x.signals)).join('')
-    || '<p class="empty">尚無紀錄</p>')
+  el.innerHTML=(days.length?`<p class="sub" style="margin:0 0 0.5rem">共 ${totalSigs} 筆、${days.length} 天${selLabel?`（${selLabel}）`:''}</p>`:'')
+    +(shown.map(x=>`<h3>${x.date}（${x.src}，${x.signals.length} 筆）</h3>`+scrSigTable(x.signals)).join('')
+    || '<p class="empty">此篩選下尚無紀錄</p>')
     +(!scrHistShowAll&&days.length>10?`<button id="scrHistMore" class="chip" style="margin:0.875rem">展開全部 ${days.length} 天</button>`:'');
   const more=document.getElementById('scrHistMore');
   if(more) more.onclick=()=>{scrHistShowAll=true;scrRenderHistory(d);};
@@ -1514,6 +1548,7 @@ async function scrLoad(){
   try{
     const d=await (await fetch('data.json?t='+Date.now())).json();
     document.getElementById('scrMeta').textContent=`日期 ${d.date}｜${d.note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
+    scrRenderMode(d);
     scrRenderStats(d);
     scrRenderSignals(d);
     scrCheckNotify(d);
