@@ -214,6 +214,7 @@
       #tab-screener .short{color:var(--down);font-weight:700}
       #tab-screener .tag{display:inline-block;padding:0.125rem 0.5rem;border-radius:999px;font-size:0.8125rem;font-weight:600;background:var(--surface-alt);border:1px solid var(--border)}
       #tab-screener .tag.ab{background:var(--down-bg);border-color:var(--down);color:var(--down)}
+      #tab-screener .tag.bigtf{background:var(--up-bg,var(--surface-alt));border-color:var(--up);color:var(--up)}
       #tab-screener .pos{color:var(--up)}
       #tab-screener .neg{color:var(--down)}
       #tab-screener .r-cell{font-size:1.0625rem;font-weight:800}
@@ -294,6 +295,7 @@
   ORB：09:00–09:30 區間、窗口至 11:00、15 分 K 收盤突破＋EMA20/60＋VWAP 同向，停損 1×ATR、停利 1.8R、13:15 時間出場，同根雙觸先停損。<br>
   混合版 HYB：1 分 K 收盤突破區間＋EMA300/900＋VWAP 同向觸發、停損 1×15 分 ATR、停利 1.8R，與 ORB 並行記錄不取代。注意檢查點每 15 分鐘一次，前向記錄的是「檢查點版混合」，通知延遲可能吃掉回測的進場時機優勢，與回測即時版不同。<br>
   改善組合並行記錄：A＝ATR/tick ≥8、B＝大盤（加權指數 15 分 K EMA20/60）同向、A+B 兩者組合；今日訊號預設呈現 A+B 混合版（回測期望值最高），通知也只推 A+B 混合版，其他組別不推播。<br>
+  大級別同向標記：進場已突破個股自身前週高（做多）/跌破前週低（做空）者加註，僅並行記錄累積樣本，不改主推與通知規則；候選池顯示每檔前週高/低。<br>
   動能：已降純觀察（不推播、仍記錄），近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多。<br>
   資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
 </footer>
@@ -1441,7 +1443,7 @@ function scrSigTable(sigs){
   for(const s of sigs){
     const dir=s.direction==='long'?'<span class="long">▲ 做多</span>':'<span class="short">▼ 做空</span>';
     const r=s.r==null?'—':`<span class="r-cell ${s.r>0?'pos':s.r<0?'neg':''}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
-    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}</td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}${s.big_tf_aligned?' <span class="tag bigtf" title="進場已突破前週高/跌破前週低">大級別同向</span>':''}</td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
   }
   return h+'</tbody></table>';
 }
@@ -1552,9 +1554,9 @@ async function scrLoad(){
     scrRenderStats(d);
     scrRenderSignals(d);
     scrCheckNotify(d);
-    let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>動能池</th></tr></thead><tbody>';
+    let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>前週高/低</th><th>動能池</th></tr></thead><tbody>';
     for(const p of d.pool){
-      h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
+      h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${scrFmt(p.prev_week_high)} / ${scrFmt(p.prev_week_low)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
     }
     document.getElementById('scrPool').innerHTML=h+'</tbody></table>';
     scrRenderHistory(d);
