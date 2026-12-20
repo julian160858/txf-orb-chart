@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T10:46:56+08:00",
+ "updated": "2026-12-20T10:49:33+08:00",
  "date": "2026-12-18",
  "note": "乾跑驗證(Yahoo現股代理)",
  "pool": [
@@ -137,11 +137,11 @@
    "atr_tick": 9.8,
    "limdays": 9,
    "momentum": false,
-   "limitups10": null,
-   "prev_vol_lots": null,
-   "prev_week_high": null,
-   "prev_week_low": null,
-   "day_bars": 0
+   "limitups10": 0,
+   "prev_vol_lots": 8079,
+   "prev_week_high": 562.0,
+   "prev_week_low": 497.5,
+   "day_bars": 18
   },
   {
    "code": "PLF",
@@ -151,11 +151,11 @@
    "atr_tick": 10.5,
    "limdays": 7,
    "momentum": false,
-   "limitups10": null,
-   "prev_vol_lots": null,
-   "prev_week_high": null,
-   "prev_week_low": null,
-   "day_bars": 0
+   "limitups10": 0,
+   "prev_vol_lots": 10819,
+   "prev_week_high": 67.5,
+   "prev_week_low": 59.1,
+   "day_bars": 18
   },
   {
    "code": "OLF",
