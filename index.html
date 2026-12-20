@@ -238,6 +238,50 @@
         #tab-screener .stats{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
         #tab-screener .chip{font-size:0.875rem;padding:0.5rem 0.75rem}
       }
+      /* ---- 手機版閱讀改善（≤640px，不影響電腦版） ---- */
+      @media (max-width:640px){
+        html{-webkit-text-size-adjust:100%}
+        main{padding:0.75rem 0.625rem 2.5rem}
+        h1{font-size:1.25rem}
+        h1 .sub{display:block;margin:0.125rem 0 0}
+        .head{align-items:flex-start}
+        .refresh-btn{padding:0.5rem 0.625rem}
+        .notify-bar{padding:0.625rem 0.75rem;gap:0.5rem}
+        .notify-btn{flex:1 1 28%;padding:0.5rem 0.25rem;font-size:0.875rem}
+        .notify-state{flex:1 1 100%}
+        .notify-hint{flex:1 1 100%}
+        .card{padding:0.875rem 0.75rem;border-radius:0.875rem}
+        .last-price{font-size:2rem}
+        .data-time{margin-left:0;text-align:left;flex:1 1 100%}
+        .ohlc{font-size:0.9375rem;gap:0.375rem}
+        .ohlc dt{font-size:0.8125rem}
+        nav.tabs{gap:0.375rem}
+        .tab{padding:0.5rem 0.375rem}
+        .tab .t2{font-size:0.75rem}
+        .legend .hint{margin-left:0;flex:1 1 100%}
+        .entry-grid dd{font-size:1rem}
+        footer{font-size:0.875rem}
+        /* 股期：表格卡片化，免橫向捲動 */
+        #tab-screener header{padding:0.875rem 0.125rem 0.25rem}
+        #tab-screener section{padding:0.875rem 0.75rem;border-radius:0.875rem}
+        #tab-screener .sub{font-size:0.9375rem;line-height:1.65}
+        #tab-screener .chip{min-height:2.75rem;font-size:0.9375rem;padding:0.5rem 0.875rem}
+        #tab-screener .wrap{overflow:visible;border:0;border-radius:0}
+        #tab-screener .wrap.scrollbox{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+        #tab-screener table{font-size:0.9375rem}
+        #tab-screener thead{display:none}
+        #tab-screener tbody tr{display:block;border:1px solid var(--border);border-radius:0.75rem;padding:0.5rem 0.75rem;margin-bottom:0.625rem;background:var(--surface)}
+        #tab-screener tbody tr:nth-child(even){background:var(--surface-alt)}
+        #tab-screener td{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.3125rem 0;white-space:normal;text-align:right;border-bottom:1px dashed var(--border)}
+        #tab-screener td:last-child{border-bottom:0}
+        #tab-screener td::before{content:attr(data-label);color:var(--dim);font-size:0.8125rem;font-weight:600;text-align:left;flex-shrink:0}
+        #tab-screener td:first-child{display:block;font-size:1.0625rem;font-weight:700;text-align:left;padding:0.25rem 0 0.4375rem;border-bottom:1px solid var(--border)}
+        #tab-screener td:first-child::before{content:none}
+        #tab-screener .stats{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+        #tab-screener .card{padding:0.75rem;font-size:0.875rem}
+        #tab-screener .card b{font-size:1.375rem}
+        #tab-screener footer{font-size:0.875rem}
+      }
     </style>
   </head>
   <body>
@@ -1443,7 +1487,7 @@ function scrSigTable(sigs){
   for(const s of sigs){
     const dir=s.direction==='long'?'<span class="long">▲ 做多</span>':'<span class="short">▼ 做空</span>';
     const r=s.r==null?'—':`<span class="r-cell ${s.r>0?'pos':s.r<0?'neg':''}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
-    h+=`<tr><td>${s.name}（${s.code}）</td><td><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td>${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}${s.big_tf_aligned?' <span class="tag bigtf" title="進場已突破前週高/跌破前週低">大級別同向</span>':''}</td><td>${dir}</td><td>${s.signal_time}</td><td>${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td>${scrFmt(s.stop)}</td><td>${scrFmt(s.target)}</td><td class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td>${r}</td></tr>`;
+    h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td data-label="組別">${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}${s.big_tf_aligned?' <span class="tag bigtf" title="進場已突破前週高/跌破前週低">大級別同向</span>':''}</td><td data-label="方向">${dir}</td><td data-label="訊號">${s.signal_time}</td><td data-label="進場">${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td data-label="停損">${scrFmt(s.stop)}</td><td data-label="停利">${scrFmt(s.target)}</td><td data-label="狀態" class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td data-label="R">${r}</td></tr>`;
   }
   return h+'</tbody></table>';
 }
@@ -1556,7 +1600,7 @@ async function scrLoad(){
     scrCheckNotify(d);
     let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>前週高/低</th><th>動能池</th></tr></thead><tbody>';
     for(const p of d.pool){
-      h+=`<tr><td>${p.name}（${p.code}）</td><td>${scrFmt(p.medvol,0)}</td><td>${scrFmt(p.atr_tick,1)}</td><td>${p.limdays}</td><td>${p.limitups10??'—'}</td><td>${scrFmt(p.prev_vol_lots,0)}</td><td>${scrFmt(p.prev_week_high)} / ${scrFmt(p.prev_week_low)}</td><td>${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
+      h+=`<tr><td>${p.name}（${p.code}）</td><td data-label="日均量(口)">${scrFmt(p.medvol,0)}</td><td data-label="ATR/tick">${scrFmt(p.atr_tick,1)}</td><td data-label="漲跌停天">${p.limdays}</td><td data-label="近10日漲停">${p.limitups10??'—'}</td><td data-label="前日現貨量(張)">${scrFmt(p.prev_vol_lots,0)}</td><td data-label="前週高/低">${scrFmt(p.prev_week_high)} / ${scrFmt(p.prev_week_low)}</td><td data-label="動能池">${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
     }
     document.getElementById('scrPool').innerHTML=h+'</tbody></table>';
     scrRenderHistory(d);
