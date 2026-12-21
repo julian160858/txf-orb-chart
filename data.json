@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T09:48:34+08:00",
+ "updated": "2026-12-21T09:54:46+08:00",
  "date": "2026-12-21",
- "note": "盤中檢查(cnyes現股代理)",
+ "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
   {
    "code": "CCF",
@@ -401,26 +401,6 @@
    "code": "DQF",
    "name": "群創期貨",
    "sym": "3481",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "09:45",
-   "status": "no_entry_bar",
-   "atr_tick": 9.0,
-   "prev_week_high": 33.3,
-   "prev_week_low": 27.9,
-   "big_tf_aligned": null,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
-   "code": "DQF",
-   "name": "群創期貨",
-   "sym": "3481",
    "strategy": "HYB",
    "direction": "long",
    "signal_time": "09:45",
@@ -457,10 +437,10 @@
    "stop": 504.67,
    "target": 487.4,
    "atr": 6.17,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "09:45",
+   "exit_price": 504.67,
+   "r": -1.0,
    "atr_tick": 11.9,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
@@ -567,10 +547,10 @@
    "stop": 46.9,
    "target": 48.31,
    "atr": 0.5,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "09:45",
+   "exit_price": 48.31,
+   "r": 1.8,
    "atr_tick": 7.5,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
@@ -750,26 +730,6 @@
      "code": "DQF",
      "name": "群創期貨",
      "sym": "3481",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "09:45",
-     "status": "no_entry_bar",
-     "atr_tick": 9.0,
-     "prev_week_high": 33.3,
-     "prev_week_low": 27.9,
-     "big_tf_aligned": null,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ]
-    },
-    {
-     "code": "DQF",
-     "name": "群創期貨",
-     "sym": "3481",
      "strategy": "HYB",
      "direction": "long",
      "signal_time": "09:45",
@@ -806,10 +766,10 @@
      "stop": 504.67,
      "target": 487.4,
      "atr": 6.17,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "09:45",
+     "exit_price": 504.67,
+     "r": -1.0,
      "atr_tick": 11.9,
      "prev_week_high": 559.0,
      "prev_week_low": 435.5,
@@ -916,10 +876,10 @@
      "stop": 46.9,
      "target": 48.31,
      "atr": 0.5,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "09:45",
+     "exit_price": 48.31,
+     "r": 1.8,
      "atr_tick": 7.5,
      "prev_week_high": 46.4,
      "prev_week_low": 42.15,
@@ -1039,22 +999,22 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 0,
-    "wins": 0,
-    "total_r": 0,
-    "avg_r": null
+    "trades": 2,
+    "wins": 1,
+    "total_r": 0.8,
+    "avg_r": 0.4
    },
    "A": {
-    "trades": 0,
+    "trades": 1,
     "wins": 0,
-    "total_r": 0,
-    "avg_r": null
+    "total_r": -1.0,
+    "avg_r": -1.0
    },
    "B": {
-    "trades": 0,
-    "wins": 0,
-    "total_r": 0,
-    "avg_r": null
+    "trades": 1,
+    "wins": 1,
+    "total_r": 1.8,
+    "avg_r": 1.8
    },
    "AB": {
     "trades": 0,
@@ -1100,16 +1060,16 @@
   "BIG_TF": {
    "ORB": {
     "aligned": {
-     "trades": 0,
-     "wins": 0,
-     "total_r": 0,
-     "avg_r": null
+     "trades": 1,
+     "wins": 1,
+     "total_r": 1.8,
+     "avg_r": 1.8
     },
     "not_aligned": {
-     "trades": 0,
+     "trades": 1,
      "wins": 0,
-     "total_r": 0,
-     "avg_r": null
+     "total_r": -1.0,
+     "avg_r": -1.0
     }
    },
    "HYB": {
