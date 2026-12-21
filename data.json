@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:00:24+08:00",
+ "updated": "2026-12-21T10:01:24+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -43,7 +43,7 @@
    "prev_vol_lots": 38484,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DQF",
@@ -71,7 +71,7 @@
    "prev_vol_lots": 3613,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CHF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 76391,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DIF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 40283,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "PBF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 10327,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "PLF",
@@ -155,7 +155,7 @@
    "prev_vol_lots": 18026,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "OLF",
@@ -183,7 +183,7 @@
    "prev_vol_lots": 31112,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "UHF",
@@ -197,7 +197,7 @@
    "prev_vol_lots": 4000,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "HSF",
@@ -225,7 +225,7 @@
    "prev_vol_lots": 31296,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CLF",
@@ -239,7 +239,7 @@
    "prev_vol_lots": 137015,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QGF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 8505,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DPF",
@@ -267,7 +267,7 @@
    "prev_vol_lots": 38374,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QMF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 75695,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QRF",
@@ -323,7 +323,7 @@
    "prev_vol_lots": 3044,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "KGF",
@@ -341,6 +341,26 @@
   }
  ],
  "signals": [
+  {
+   "code": "CCF",
+   "name": "聯電期貨",
+   "sym": "2303",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:00",
+   "status": "no_entry_bar",
+   "atr_tick": 9.6,
+   "prev_week_high": 90.2,
+   "prev_week_low": 75.3,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
   {
    "code": "PUF",
    "name": "小型聯發科期貨",
@@ -594,11 +614,19 @@
    "strategy": "ORB",
    "direction": "short",
    "signal_time": "09:45",
-   "status": "no_entry_bar",
+   "entry_time": "10:00",
+   "entry": 34.35,
+   "stop": 34.72,
+   "target": 33.69,
+   "atr": 0.37,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.9,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -712,6 +740,26 @@
    "date": "2026-12-21",
    "kind": "forward",
    "signals": [
+    {
+     "code": "CCF",
+     "name": "聯電期貨",
+     "sym": "2303",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:00",
+     "status": "no_entry_bar",
+     "atr_tick": 9.6,
+     "prev_week_high": 90.2,
+     "prev_week_low": 75.3,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
     {
      "code": "PUF",
      "name": "小型聯發科期貨",
@@ -965,11 +1013,19 @@
      "strategy": "ORB",
      "direction": "short",
      "signal_time": "09:45",
-     "status": "no_entry_bar",
+     "entry_time": "10:00",
+     "entry": 34.35,
+     "stop": 34.72,
+     "target": 33.69,
+     "atr": 0.37,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.9,
      "prev_week_high": 37.45,
      "prev_week_low": 33.05,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
