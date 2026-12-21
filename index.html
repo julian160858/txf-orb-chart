@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>台指期貨／股期當沖 ORB 監控</title>
+    <title>台指期貨／股期當沖／股期波段監控</title>
     <meta name="description" content="台指期近月 15 分 K 即時圖表，顯示 ORB 開盤區間、EMA20/EMA60、VWAP、訊號與持倉狀態（持倉中／已停損／已停利／時間出場）。行情由瀏覽器抓取鉅亨網公開資料，延遲約 1 分鐘。" />
     <style>
       :root {
@@ -301,6 +301,97 @@
         #tab-screener .card b{font-size:1.375rem}
         #tab-screener footer{font-size:0.875rem}
       }
+
+      /* 股期波段分頁（沿用當沖樣式） */
+      #tab-swing { color:var(--text); }
+      #tab-swing header{padding:1.25rem 0.25rem 0.5rem}
+      #tab-swing h1{font-size:1.375rem;margin:0 0 0.375rem}
+      #tab-swing .sub{color:var(--dim);font-size:0.875rem;line-height:1.7}
+      #tab-swing main{max-width:none;margin:0;padding:0}
+      #tab-swing section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem;margin:1rem 0 0}
+      #tab-swing h2{font-size:1.125rem;font-weight:700;margin:0 0 0.75rem}
+      #tab-swing h3{font-size:0.9375rem;font-weight:700;margin:1.25rem 0 0.5rem;padding-top:0.75rem;border-top:1px solid var(--border)}
+      #tab-swing h3:first-child{margin-top:0;padding-top:0;border-top:0}
+      #tab-swing details>summary{font-size:1.125rem;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:0.5rem;min-height:2.75rem}
+      #tab-swing details>summary::-webkit-details-marker{display:none}
+      #tab-swing details>summary::after{content:"展開 ▾";margin-left:auto;font-size:0.8125rem;font-weight:600;color:var(--dim)}
+      #tab-swing details[open]>summary::after{content:"收合 ▴"}
+      #tab-swing .chip-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.875rem}
+      #tab-swing .chip{min-height:2.5rem;padding:0.5rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:0.9375rem;font-weight:600}
+      #tab-swing .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+      #tab-swing .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:0.75rem}
+      #tab-swing .wrap.scrollbox{max-height:72vh;overflow:auto}
+      #tab-swing table{width:100%;border-collapse:collapse;font-size:0.9375rem;font-variant-numeric:tabular-nums}
+      #tab-swing th,#tab-swing td{padding:0.625rem 0.75rem;text-align:right;white-space:nowrap;line-height:1.45}
+      #tab-swing th:first-child,#tab-swing td:first-child{text-align:left;font-weight:600}
+      #tab-swing thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-weight:700;font-size:0.8125rem;border-bottom:2px solid var(--border);z-index:1}
+      #tab-swing tbody tr{border-bottom:1px solid var(--border)}
+      #tab-swing tbody tr:nth-child(even){background:var(--surface-alt)}
+      #tab-swing tbody tr:last-child{border-bottom:0}
+      #tab-swing .long{color:var(--up);font-weight:700}
+      #tab-swing .short{color:var(--down);font-weight:700}
+      #tab-swing .tag{display:inline-block;padding:0.125rem 0.5rem;border-radius:999px;font-size:0.8125rem;font-weight:600;background:var(--surface-alt);border:1px solid var(--border)}
+      #tab-swing .tag.ab{background:var(--down-bg);border-color:var(--down);color:var(--down)}
+      #tab-swing .tag.bigtf{background:var(--up-bg,var(--surface-alt));border-color:var(--up);color:var(--up)}
+      #tab-swing .pos{color:var(--up)}
+      #tab-swing .neg{color:var(--down)}
+      #tab-swing .r-cell{font-size:1.0625rem;font-weight:800}
+      #tab-swing .status{font-weight:700}
+      #tab-swing .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:0.75rem}
+      #tab-swing .card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.875rem 1rem;margin:0;font-size:0.875rem;line-height:1.6;color:var(--dim)}
+      #tab-swing .card .card-title{color:var(--text);font-weight:700;font-size:0.9375rem}
+      #tab-swing .card b{font-size:1.625rem;line-height:1.2;display:block;color:var(--text)}
+      #tab-swing .card.hl{border:2px solid var(--down)}
+      #tab-swing .card.clickable{cursor:pointer}
+      #tab-swing .card.clickable:hover{border-color:var(--accent)}
+      #tab-swing .card.sel{border:2px solid var(--accent);background:var(--accent-bg,var(--surface));box-shadow:0 0 0 2px var(--accent) inset}
+      #tab-swing .card .sel-note{display:block;font-size:0.8125rem;font-weight:700;color:var(--accent)}
+      #tab-swing .filter-label{font-size:0.9375rem;font-weight:700;color:var(--dim);align-self:center}
+      #tab-swing .empty{color:var(--dim);font-size:0.9375rem;padding:0.75rem 0.25rem;margin:0}
+      #tab-swing .today-summary{margin-top:0.75rem;border:1px solid var(--border);border-radius:0.75rem;background:var(--surface-alt);padding:0.75rem 0.875rem}
+      #tab-swing .today-summary-title{font-weight:800;margin-bottom:0.5rem}
+      #tab-swing .today-summary-note{color:var(--dim);font-size:0.8125rem;font-weight:600;margin-left:0.5rem}
+      #tab-swing .today-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.625rem}
+      #tab-swing .today-summary-grid.single{grid-template-columns:1fr}
+      #tab-swing .today-summary-row{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border:1px solid var(--border);border-radius:0.625rem;background:var(--surface);padding:0.625rem 0.75rem;line-height:1.55;font-variant-numeric:tabular-nums}
+      #tab-swing .today-summary-row.hl{border-color:var(--down)}
+      #tab-swing .today-summary-label{font-weight:800;white-space:nowrap}
+      #tab-swing .today-summary-values{text-align:right;color:var(--dim)}
+      #tab-swing .today-summary-total{font-size:1.25rem;font-weight:800;white-space:nowrap}
+      #tab-swing footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
+        #tab-swing section{padding:1rem 0.875rem}
+        #tab-swing table{font-size:0.875rem}
+        #tab-swing th,#tab-swing td{padding:0.5625rem 0.625rem}
+        #tab-swing .stats{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+        #tab-swing .chip{font-size:0.875rem;padding:0.5rem 0.75rem}
+      @media (max-width:640px){
+        #tab-swing header{padding:0.875rem 0.125rem 0.25rem}
+        #tab-swing section{padding:0.875rem 0.75rem;border-radius:0.875rem}
+        #tab-swing .sub{font-size:0.9375rem;line-height:1.65}
+        #tab-swing .chip{min-height:2.75rem;font-size:0.9375rem;padding:0.5rem 0.875rem}
+        #tab-swing .wrap{overflow:visible;border:0;border-radius:0}
+        #tab-swing .wrap.scrollbox{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+        #tab-swing table{font-size:0.9375rem}
+        #tab-swing thead{display:none}
+        #tab-swing tbody tr{display:block;border:1px solid var(--border);border-radius:0.75rem;padding:0.5rem 0.75rem;margin-bottom:0.625rem;background:var(--surface)}
+        #tab-swing tbody tr:nth-child(even){background:var(--surface-alt)}
+        #tab-swing td{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.3125rem 0;white-space:normal;text-align:right;border-bottom:1px dashed var(--border)}
+        #tab-swing td:last-child{border-bottom:0}
+        #tab-swing td::before{content:attr(data-label);color:var(--dim);font-size:0.8125rem;font-weight:600;text-align:left;flex-shrink:0}
+        #tab-swing td:first-child{display:block;font-size:1.0625rem;font-weight:700;text-align:left;padding:0.25rem 0 0.4375rem;border-bottom:1px solid var(--border)}
+        #tab-swing td:first-child::before{content:none}
+        #tab-swing .tag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;word-break:keep-all;min-height:1.75rem;padding:0.1875rem 0.625rem;font-size:0.875rem;line-height:1.2}
+        #tab-swing td[data-label="組別"]{flex-wrap:wrap;justify-content:flex-end;row-gap:0.375rem;column-gap:0.375rem}
+        #tab-swing td[data-label="組別"]::before{margin-right:auto}
+        #tab-swing .stats{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+        #tab-swing .today-summary{padding:0.75rem}
+        #tab-swing .today-summary-note{display:block;margin:0.125rem 0 0}
+        #tab-swing .today-summary-grid{grid-template-columns:1fr}
+        #tab-swing .today-summary-row{align-items:flex-start}
+        #tab-swing .card{padding:0.75rem;font-size:0.875rem}
+        #tab-swing .card b{font-size:1.375rem}
+        #tab-swing footer{font-size:0.875rem}
+      }
     </style>
   </head>
   <body>
@@ -308,6 +399,7 @@
       <div class="tab-bar" role="tablist">
         <button type="button" class="tab-btn active" id="tabBtnTxf" role="tab">台指期貨</button>
         <button type="button" class="tab-btn" id="tabBtnScreener" role="tab">股期當沖</button>
+        <button type="button" class="tab-btn" id="tabBtnSwing" role="tab">股期波段</button>
       </div>
       <div class="notify-bar">
         <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
@@ -362,6 +454,25 @@
   大級別同向標記：進場已突破個股自身前週高（做多）/跌破前週低（做空）者加註，僅並行記錄累積樣本，不改主推與通知規則；候選池顯示每檔前週高/低。<br>
   動能：已降純觀察（不推播、仍記錄），近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多。<br>
   資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
+</footer>
+      </div>
+      <div id="tab-swing" hidden>
+<header>
+  <h1>股期波段</h1>
+  <div class="sub">紙上前向測試，只通知記錄、不下單。雙策略並行分開記錄：MA10回檔+大盤過濾、MA排列突破+大盤過濾，只做多，訊號隔日開盤進場參考，停損 2×日ATR、停利 3R、最長持有 10 交易日。現股日線代理計算（股期有基差）。<br>
+  <span id="swMeta">載入中…</span></div>
+</header>
+<main>
+  <section><h2>今日訊號（隔日開盤進場參考）</h2><div class="wrap" id="swPending"></div></section>
+  <section><h2>持倉中</h2><div class="wrap" id="swPositions"></div></section>
+  <section><h2>累計統計（前向測試）</h2><div class="stats" id="swStats"></div>
+  <p class="sub" style="margin:10px 0 0" id="swBtRef"></p></section>
+  <section><details open><summary>歷史紀錄</summary><div class="wrap scrollbox" id="swHistory" style="margin-top:0.75rem"></div></details></section>
+</main>
+<footer>
+  基準 MA10回檔：個股 MA20&gt;MA60、低點回測 MA10（+1%內）、收盤站上 MA10 且紅K；MA排列突破：MA5&gt;MA20&gt;MA60 且收盤站上 MA5（前日收盤在 MA5 下）。兩者皆需大盤加權 MA20&gt;MA60 才產生訊號。<br>
+  部位風險欄為 1 口停損距離（2×日ATR×每口股數）佔 NT$10 萬本金百分比；多數標準合約 1 口即超過單筆 1–2% 風險框架，紙上記錄不代表建議部位。<br>
+  資料：Yahoo 現股日線，交易日盤後 16:30 更新。研究用途，非投資建議。
 </footer>
       </div>
     </main>
@@ -1485,17 +1596,20 @@
 
       // ---------- 分頁切換（台指期貨／股期當沖，兩邊持續更新與通知） ----------
       window.switchTab = function (which) {
-        var txf = which !== "screener";
-        document.getElementById("tab-txf").hidden = !txf;
-        document.getElementById("tab-screener").hidden = txf;
-        document.getElementById("tabBtnTxf").classList.toggle("active", txf);
-        document.getElementById("tabBtnScreener").classList.toggle("active", !txf);
-        try { history.replaceState(null, "", txf ? location.pathname : location.pathname + "#screener"); } catch (e) {}
-        if (txf && typeof render === "function") render();
+        document.getElementById("tab-txf").hidden = which !== "txf";
+        document.getElementById("tab-screener").hidden = which !== "screener";
+        document.getElementById("tab-swing").hidden = which !== "swing";
+        document.getElementById("tabBtnTxf").classList.toggle("active", which === "txf");
+        document.getElementById("tabBtnScreener").classList.toggle("active", which === "screener");
+        document.getElementById("tabBtnSwing").classList.toggle("active", which === "swing");
+        try { history.replaceState(null, "", which === "txf" ? location.pathname : location.pathname + "#" + which); } catch (e) {}
+        if (which === "txf" && typeof render === "function") render();
       };
       document.getElementById("tabBtnTxf").addEventListener("click", function () { switchTab("txf"); });
       document.getElementById("tabBtnScreener").addEventListener("click", function () { switchTab("screener"); });
+      document.getElementById("tabBtnSwing").addEventListener("click", function () { switchTab("swing"); });
       if (location.hash === "#screener") switchTab("screener");
+      if (location.hash === "#swing") switchTab("swing");
 
 (function(){
 
@@ -1686,6 +1800,48 @@ document.getElementById('scrTestBtn').onclick=async()=>{
   setTimeout(()=>scrNotify('測試：聯電 已停利','+1.8R｜出場 10:45（測試，非真實訊號）'),3000);
 };
 scrLoad(); setInterval(scrLoad,60000);
+(function(){
+const swFmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const swR=v=>v==null?'—':`<span class="r-cell ${v>0?'pos':v<0?'neg':''}">${v>0?'+':''}${swFmt(v,3)}</span>`;
+const swReason={stop:'已停損',target:'已停利',time:'時間出場',gap_stop:'跳空停損',open:'持倉中'};
+function swPendingTable(rows){
+  if(!rows.length) return '<p class="empty">今日無新訊號</p>';
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>訊號日</th><th>訊號收盤</th><th>預估停損</th><th>預估停利</th><th>1口風險/10萬</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="訊號日">${s.signal_date}</td><td data-label="訊號收盤">${swFmt(s.signal_close)}</td><td data-label="預估停損">${swFmt(s.est_stop)}</td><td data-label="預估停利">${swFmt(s.est_target)}</td><td data-label="1口風險/10萬">${swFmt(s.risk_pct_100k,1)}%</td></tr>`;
+  return h+'</tbody></table><p class="sub" style="margin:0.5rem 0 0">預估停損/停利以訊號日收盤為進場價試算，實際以隔日開盤進場價重算。</p>';
+}
+function swPosTable(rows){
+  if(!rows.length) return '<p class="empty">目前空倉</p>';
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>停損</th><th>停利</th><th>持有天數</th><th>最新收盤</th><th>浮動R</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="停損">${swFmt(s.stop)}</td><td data-label="停利">${swFmt(s.target)}</td><td data-label="持有天數">${s.hold_days} / 10</td><td data-label="最新收盤">${swFmt(s.last_close)}</td><td data-label="浮動R">${swR(s.float_r)}</td></tr>`;
+  return h+'</tbody></table>';
+}
+function swHistTable(rows){
+  if(!rows.length) return '<p class="empty">尚無已平倉紀錄</p>';
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>出場</th><th>結果</th><th>R</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="出場">${s.exit_date} @ ${swFmt(s.exit_price)}</td><td data-label="結果" class="status">${swReason[s.status]||s.status}</td><td data-label="R">${swR(s.r)}</td></tr>`;
+  return h+'</tbody></table>';
+}
+async function swLoad(){
+  try{
+    const d=await (await fetch('swing_data.json?t='+Date.now())).json();
+    document.getElementById('swMeta').textContent=`資料日 ${d.date}｜${d.market_note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
+    document.getElementById('swPending').innerHTML=swPendingTable(d.pending||[]);
+    document.getElementById('swPositions').innerHTML=swPosTable(d.positions||[]);
+    const labels={SWING_BASE:'MA10回檔+大盤',SWING_ALIGN:'MA排列突破+大盤',ALL:'雙策略合併'};
+    document.getElementById('swStats').innerHTML=Object.keys(labels).map(k=>{
+      const s=(d.stats||{})[k]||{trades:0,wins:0,total_r:0,avg_r:null};
+      return `<div class="card${k==='ALL'?' hl':''}"><span class="card-title">${labels[k]}</span><b>${s.avg_r==null?'—':(s.avg_r>0?'+':'')+swFmt(s.avg_r,3)+'R'}</b>${s.trades} 筆｜勝 ${s.wins} 敗 ${s.trades-s.wins}｜總 ${s.total_r>0?'+':''}${swFmt(s.total_r)}R</div>`;
+    }).join('');
+    document.getElementById('swBtRef').textContent=(d.backtest_ref||{}).note||'';
+    document.getElementById('swHistory').innerHTML=swHistTable(d.history||[]);
+  }catch(e){
+    document.getElementById('swMeta').textContent='swing_data.json 載入失敗（本機開啟請用 http 伺服器）';
+  }
+}
+swLoad(); setInterval(swLoad,300000);
+})();
+
 
 })();
     </script>

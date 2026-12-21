@@ -1,0 +1,44 @@
+{
+ "updated": "2026-12-21T14:36:14+08:00",
+ "date": "2026-12-21",
+ "market_up": false,
+ "market_note": "加權 MA20 39105 <= MA60 43145（大盤趨勢未向上，今日不產生新訊號）",
+ "note": "股期波段紙上前向測試，只通知記錄、不下單。現股日線代理，股期有基差；訊號隔日開盤進場參考，停損2×日ATR、停利3R、最長持有10交易日。",
+ "pending": [],
+ "positions": [],
+ "history": [],
+ "stats": {
+  "SWING_BASE": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  },
+  "SWING_ALIGN": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  },
+  "ALL": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  }
+ },
+ "backtest_ref": {
+  "note": "回測參考（24檔4年日線、現股代理、含成本、倖存者偏差+大多頭，數字偏樂觀）：基準MA10回檔+大盤 405筆 R+0.178；MA排列突破+大盤 R+0.196；雙策略聯集 602筆 R+0.203（前半+0.132/後半+0.243）。期望值天花板約+0.15~0.20，紙上累積30筆再判讀。",
+  "base": {
+   "trades": 405,
+   "avg_r": 0.178
+  },
+  "align_market": {
+   "avg_r": 0.196
+  },
+  "union": {
+   "trades": 602,
+   "avg_r": 0.203
+  }
+ }
+}
