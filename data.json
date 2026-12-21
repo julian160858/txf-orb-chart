@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:55:29+08:00",
+ "updated": "2026-12-21T10:00:24+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -15,7 +15,7 @@
    "prev_vol_lots": 127788,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "PUF",
@@ -29,7 +29,7 @@
    "prev_vol_lots": 9648,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QEF",
@@ -57,7 +57,7 @@
    "prev_vol_lots": 98883,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QSF",
@@ -85,7 +85,7 @@
    "prev_vol_lots": 125488,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QZF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 71002,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CYF",
@@ -169,7 +169,7 @@
    "prev_vol_lots": 1936,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "LUF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 55231,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "OZF",
@@ -281,7 +281,7 @@
    "prev_vol_lots": 20976,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DEF",
@@ -309,7 +309,7 @@
    "prev_vol_lots": 5668,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QHF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 62112,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 4
+   "day_bars": 5
   }
  ],
  "signals": [
@@ -585,6 +585,23 @@
    "groups": [
     "BASE",
     "B"
+   ]
+  },
+  {
+   "code": "DEF",
+   "name": "永豐金期貨",
+   "sym": "2890",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:45",
+   "status": "no_entry_bar",
+   "atr_tick": 6.9,
+   "prev_week_high": 37.45,
+   "prev_week_low": 33.05,
+   "big_tf_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
    ]
   },
   {
@@ -939,6 +956,23 @@
      "groups": [
       "BASE",
       "B"
+     ]
+    },
+    {
+     "code": "DEF",
+     "name": "永豐金期貨",
+     "sym": "2890",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:45",
+     "status": "no_entry_bar",
+     "atr_tick": 6.9,
+     "prev_week_high": 37.45,
+     "prev_week_low": 33.05,
+     "big_tf_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
      ]
     },
     {
