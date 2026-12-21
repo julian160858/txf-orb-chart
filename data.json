@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:02:24+08:00",
+ "updated": "2026-12-21T10:04:23+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -718,6 +718,32 @@
    ]
   },
   {
+   "code": "QHF",
+   "name": "小型聯詠期貨",
+   "sym": "3034",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:03",
+   "entry_time": "10:04",
+   "entry": 457.0,
+   "stop": 453.23,
+   "target": 463.79,
+   "atr": 3.77,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.4,
+   "prev_week_high": 449.0,
+   "prev_week_low": 415.5,
+   "big_tf_aligned": true,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
    "code": "KGF",
    "name": "啟碁期貨",
    "sym": "6285",
@@ -1118,6 +1144,32 @@
      "prev_week_high": 805.0,
      "prev_week_low": 700.0,
      "big_tf_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "QHF",
+     "name": "小型聯詠期貨",
+     "sym": "3034",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:03",
+     "entry_time": "10:04",
+     "entry": 457.0,
+     "stop": 453.23,
+     "target": 463.79,
+     "atr": 3.77,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.4,
+     "prev_week_high": 449.0,
+     "prev_week_low": 415.5,
+     "big_tf_aligned": true,
      "market_aligned": true,
      "groups": [
       "BASE",
