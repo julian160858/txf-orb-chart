@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:51:33+08:00",
+ "updated": "2026-12-21T19:34:38+08:00",
  "date": "2026-12-21",
  "note": "盤後結算(cnyes現股代理)",
  "pool": [
@@ -395,7 +395,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": -1.0
   },
   {
    "code": "PUF",
@@ -451,7 +456,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": 1.8
   },
   {
    "code": "QEF",
@@ -479,7 +489,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": -0.21
   },
   {
    "code": "DQF",
@@ -535,7 +550,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": -0.23
   },
   {
    "code": "QSF",
@@ -617,7 +637,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": 1.8
   },
   {
    "code": "CYF",
@@ -645,7 +670,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": 0.21
   },
   {
    "code": "DIF",
@@ -701,7 +731,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": 0.49
   },
   {
    "code": "PBF",
@@ -757,7 +792,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": 1.8
   },
   {
    "code": "OLF",
@@ -813,7 +853,12 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": -1.0
   },
   {
    "code": "HSF",
@@ -1080,7 +1125,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": -1.0
     },
     {
      "code": "PUF",
@@ -1136,7 +1186,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": 1.8
     },
     {
      "code": "QEF",
@@ -1164,7 +1219,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": -0.21
     },
     {
      "code": "DQF",
@@ -1220,7 +1280,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": -0.23
     },
     {
      "code": "QSF",
@@ -1302,7 +1367,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": 1.8
     },
     {
      "code": "CYF",
@@ -1330,7 +1400,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": 0.21
     },
     {
      "code": "DIF",
@@ -1386,7 +1461,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": 0.49
     },
     {
      "code": "PBF",
@@ -1442,7 +1522,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": 1.8
     },
     {
      "code": "OLF",
@@ -1498,7 +1583,12 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": -1.0
     },
     {
      "code": "HSF",
@@ -1812,6 +1902,27 @@
      "avg_r": null
     }
    }
+  },
+  "DEVIATION": {
+   "start_date": "2026-12-22",
+   "threshold": 0.3,
+   "today": {
+    "recorded": 0,
+    "settled": 0,
+    "avg_deviation_atr": null,
+    "over_threshold": 0,
+    "total_r": 0,
+    "no_chase_total_r": 0
+   },
+   "cumulative": {
+    "recorded": 0,
+    "settled": 0,
+    "avg_deviation_atr": null,
+    "over_threshold": 0,
+    "total_r": 0,
+    "no_chase_total_r": 0
+   },
+   "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   }
  }
 }

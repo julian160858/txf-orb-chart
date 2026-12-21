@@ -1659,13 +1659,20 @@ function scrTodaySummaryRow(label,sigs,hl=false){
   const flat=a.flats?`／平 ${a.flats}`:'';
   return `<div class="today-summary-row${hl?' hl':''}"><span class="today-summary-label">${label}</span><span class="today-summary-values">已平倉 ${a.closed} 筆（勝 ${a.wins}／敗 ${a.losses}${flat}）<br>總 <span class="today-summary-total ${a.total>0?'pos':a.total<0?'neg':''}">${scrSignedR(a.total)}</span>｜平均 ${scrSignedR(a.avg,3)}｜持倉中 ${a.open} 筆</span></div>`;
 }
+function scrDeviationRow(label,v){
+  if(!v||!v.recorded) return `<div class="today-summary-row"><span class="today-summary-label">${label}</span><span class="today-summary-values">尚無記錄</span></div>`;
+  return `<div class="today-summary-row"><span class="today-summary-label">${label}</span><span class="today-summary-values">記錄 ${v.recorded} 筆｜平均偏離 ${v.avg_deviation_atr>0?'+':''}${scrFmt(v.avg_deviation_atr,3)}×ATR｜&gt;0.3 不追 ${v.over_threshold} 筆<br>原總 ${scrSignedR(v.total_r)}｜不追總 ${scrSignedR(v.no_chase_total_r)}</span></div>`;
+}
 function scrRenderTodaySummary(d){
   const label=(scrFilters.find(([k])=>k===scrFilterMode)||[])[1]||scrFilterMode;
+  const dev=(d.stats&&d.stats.DEVIATION)||null;
+  const devHtml=dev?('<div class="today-summary-title" style="margin-top:0.75rem">通知偏離（主推 A+B 混合）<span class="today-summary-note">'+dev.start_date+' 起記錄，偏離 &gt;'+dev.threshold+'×ATR 判定不追；之前主推無通知價不計入</span></div>'+
+    '<div class="today-summary-grid">'+scrDeviationRow('今日',dev.today)+scrDeviationRow('累計',dev.cumulative)+'</div>'):'';
   document.getElementById('scrTodaySummary').innerHTML=
     `<div class="today-summary-title">今日整體平倉績效<span class="today-summary-note">目前組別：${label}（隨上方篩選連動）</span></div>`+
     '<div class="today-summary-grid single">'+
     scrTodaySummaryRow(label,scrFiltered(d),scrFilterMode==='AB_HYB')+
-    '</div>';
+    '</div>'+devHtml;
 }
 function scrRenderSignals(d){
   scrLastData=d;
