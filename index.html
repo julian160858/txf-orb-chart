@@ -234,6 +234,7 @@
       #tab-screener .today-summary-title{font-weight:800;margin-bottom:0.5rem}
       #tab-screener .today-summary-note{color:var(--dim);font-size:0.8125rem;font-weight:600;margin-left:0.5rem}
       #tab-screener .today-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.625rem}
+      #tab-screener .today-summary-grid.single{grid-template-columns:1fr}
       #tab-screener .today-summary-row{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border:1px solid var(--border);border-radius:0.625rem;background:var(--surface);padding:0.625rem 0.75rem;line-height:1.55;font-variant-numeric:tabular-nums}
       #tab-screener .today-summary-row.hl{border-color:var(--down)}
       #tab-screener .today-summary-label{font-weight:800;white-space:nowrap}
@@ -1540,12 +1541,11 @@ function scrTodaySummaryRow(label,sigs,hl=false){
   return `<div class="today-summary-row${hl?' hl':''}"><span class="today-summary-label">${label}</span><span class="today-summary-values">已平倉 ${a.closed} 筆（勝 ${a.wins}／敗 ${a.losses}${flat}）<br>總 <span class="today-summary-total ${a.total>0?'pos':a.total<0?'neg':''}">${scrSignedR(a.total)}</span>｜平均 ${scrSignedR(a.avg,3)}｜持倉中 ${a.open} 筆</span></div>`;
 }
 function scrRenderTodaySummary(d){
-  const main=d.signals.filter(s=>s.strategy==='HYB'&&(s.groups||[]).includes('AB'));
+  const label=(scrFilters.find(([k])=>k===scrFilterMode)||[])[1]||scrFilterMode;
   document.getElementById('scrTodaySummary').innerHTML=
-    '<div class="today-summary-title">今日整體平倉績效<span class="today-summary-note">固定顯示，不隨上方篩選改變；全部為並行記錄加總</span></div>'+
-    '<div class="today-summary-grid">'+
-    scrTodaySummaryRow('主推（A+B 混合）',main,true)+
-    scrTodaySummaryRow('全部訊號',d.signals)+
+    `<div class="today-summary-title">今日整體平倉績效<span class="today-summary-note">目前組別：${label}（隨上方篩選連動）</span></div>`+
+    '<div class="today-summary-grid single">'+
+    scrTodaySummaryRow(label,scrFiltered(d),scrFilterMode==='AB_HYB')+
     '</div>';
 }
 function scrRenderSignals(d){
