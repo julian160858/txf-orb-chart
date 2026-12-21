@@ -465,9 +465,14 @@
 <main>
   <section><h2>今日訊號（隔日開盤進場參考）</h2><div class="wrap" id="swPending"></div></section>
   <section><h2>持倉中</h2><div class="wrap" id="swPositions"></div></section>
-  <section><h2>累計統計（前向測試）</h2><div class="stats" id="swStats"></div>
+  <section><h2>累計統計（策略）</h2>
+  <div class="chip-row"><span class="filter-label">統計與歷史紀錄篩選：</span><span id="swMode" style="display:contents"></span></div>
+  <p class="sub" style="margin:0 0 10px">點選下方統計卡，歷史紀錄會同步只顯示該策略；再點一次或按「全部」取消。回測＝雙策略聯集 602 筆（同檔同時一筆、先到為準，兩策略歸因有重疊，基準＋排列筆數大於聯集）；前向＝紙上前向測試實盤紀錄（雙策略分開記錄、MA排列另加大盤過濾）。合併模式為兩者相加，卡片標明組成筆數，口徑不完全一致僅供對照。</p>
+  <div class="stats" id="swStats"></div>
   <p class="sub" style="margin:10px 0 0" id="swBtRef"></p></section>
-  <section><details open><summary>歷史紀錄</summary><div class="wrap scrollbox" id="swHistory" style="margin-top:0.75rem"></div></details></section>
+  <section><details id="swHistDetails" open><summary id="swHistTitle">歷史紀錄</summary>
+  <div class="chip-row" style="margin-top:0.75rem"><span class="filter-label" id="swHistFilterNote"></span><button id="swHistAll" class="chip" hidden>全部（取消篩選）</button></div>
+  <div class="wrap scrollbox" id="swHistory" style="margin-top:0.75rem"></div></details></section>
 </main>
 <footer>
   基準 MA10回檔：個股 MA20&gt;MA60、低點回測 MA10（+1%內）、收盤站上 MA10 且紅K；MA排列突破：MA5&gt;MA20&gt;MA60 且收盤站上 MA5（前日收盤在 MA5 下）。兩者皆需大盤加權 MA20&gt;MA60 才產生訊號。<br>
@@ -1818,27 +1823,100 @@ function swPosTable(rows){
 }
 function swHistTable(rows){
   if(!rows.length) return '<p class="empty">尚無已平倉紀錄</p>';
-  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>出場</th><th>結果</th><th>R</th></tr></thead><tbody>';
-  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="出場">${s.exit_date} @ ${swFmt(s.exit_price)}</td><td data-label="結果" class="status">${swReason[s.status]||s.status}</td><td data-label="R">${swR(s.r)}</td></tr>`;
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>出場</th><th>持有</th><th>結果</th><th>R</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="出場">${s.exit_date} @ ${swFmt(s.exit_price)}</td><td data-label="持有">${s.hold_days??'—'} 天</td><td data-label="結果" class="status">${swReason[s.status]||s.status}</td><td data-label="R">${swR(s.r)}</td></tr>`;
   return h+'</tbody></table>';
+}
+// 回測統計（雙策略聯集 602 筆歸因，兩策略重疊 42 筆；核對 swing_strategy_search.md）
+const swBtStats={SWING_BASE:[283,137,45.16],SWING_ALIGN:[361,191,86.38],ALL:[602,306,122.45]};
+const swLabels={SWING_BASE:'MA10回檔+大盤',SWING_ALIGN:'MA排列突破+大盤',ALL:'雙策略合併'};
+let swMode='MERGED', swBtHist=null, swHistShowAll=false, swSelCard=null, swLastData=null;
+function swRenderMode(){
+  const modes=[['MERGED','合併（回測＋前向）'],['BT','回測'],['FWD','前向測試']];
+  document.getElementById('swMode').innerHTML=modes.map(([k,l])=>`<button data-m="${k}" class="chip${swMode===k?' on':''}">${l}</button>`).join('');
+  document.querySelectorAll('#swMode button').forEach(b=>b.onclick=()=>{
+    swMode=b.dataset.m; swHistShowAll=false;
+    swRenderMode(); if(swLastData){swRenderStats(swLastData); swRenderHistory(swLastData);}
+  });
+}
+function swRenderStats(d){
+  document.getElementById('swStats').innerHTML=Object.keys(swLabels).map(k=>{
+    const bt=swBtStats[k], fw=(d.stats||{})[k]||{trades:0,wins:0,total_r:0};
+    let trades,wins,total,comp='';
+    if(swMode==='BT'){[trades,wins,total]=bt;comp='回測';}
+    else if(swMode==='FWD'){trades=fw.trades;wins=fw.wins;total=fw.total_r;comp='前向';}
+    else{trades=bt[0]+fw.trades;wins=bt[1]+fw.wins;total=bt[2]+fw.total_r;comp=`回測 ${bt[0]}＋前向 ${fw.trades}`;}
+    const avg=trades?total/trades:null;
+    const sel=swSelCard===k;
+    return `<div class="card clickable${k==='ALL'?' hl':''}${sel?' sel':''}" data-card="${k}" role="button" tabindex="0" aria-pressed="${sel}" title="點選後歷史紀錄只顯示此策略"><span class="card-title">${swLabels[k]}</span><b class="${total>0?'pos':total<0?'neg':''}">${avg==null?'—':(avg>0?'+':'')+swFmt(avg,3)+'R'}</b>${trades} 筆（${comp}）<br>勝 ${wins} 敗 ${trades-wins}｜總 ${total>0?'+':''}${swFmt(total)}R${sel?'<span class="sel-note">歷史紀錄篩選中（再點取消）</span>':''}</div>`;
+  }).join('');
+  document.querySelectorAll('#swStats .card').forEach(c=>{
+    const pick=()=>{
+      swSelCard=swSelCard===c.dataset.card?null:c.dataset.card;
+      swHistShowAll=false;
+      if(swSelCard) document.getElementById('swHistDetails').open=true;
+      swRenderStats(d); swRenderHistory(d);
+    };
+    c.onclick=pick;
+    c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}};
+  });
+}
+async function swEnsureBtHist(){
+  if(swBtHist) return swBtHist;
+  const d=await (await fetch('swing_backtest_history.json')).json();
+  swBtHist=d.signals; return swBtHist;
+}
+async function swRenderHistory(d){
+  const el=document.getElementById('swHistory');
+  const modeLabel={MERGED:'合併（回測＋前向）',BT:'回測',FWD:'前向測試'}[swMode];
+  const selLabel=swSelCard?swLabels[swSelCard]:null;
+  document.getElementById('swHistTitle').textContent=
+    '歷史紀錄'+(selLabel?`：${selLabel}`:'')+`（${modeLabel}）`;
+  document.getElementById('swHistFilterNote').textContent=
+    selLabel?`目前篩選：${selLabel}`:'目前篩選：全部策略（點上方統計卡可篩選）';
+  const allBtn=document.getElementById('swHistAll');
+  allBtn.hidden=!swSelCard;
+  allBtn.onclick=()=>{swSelCard=null;swHistShowAll=false;swRenderStats(d);swRenderHistory(d);};
+  // 回測歷史按需載入：波段分頁未開啟時不抓檔，不拖慢首屏
+  if(swMode!=='FWD'&&!swBtHist&&document.getElementById('tab-swing').hidden){
+    el.innerHTML='<p class="empty">切換到股期波段分頁後載入回測歷史…</p>'; return;
+  }
+  const match=s=>!swSelCard||swSelCard==='ALL'||(s.strategies||[s.strategy]).includes(swSelCard);
+  let rows=[];
+  if(swMode!=='BT') rows=rows.concat((d.history||[]).filter(match).map(s=>({...s,src:'前向'})));
+  if(swMode!=='FWD'){
+    if(!swBtHist) el.innerHTML='<p class="empty">回測歷史載入中…</p>';
+    try{ rows=rows.concat((await swEnsureBtHist()).filter(match).map(s=>({...s,src:'回測'}))); }
+    catch(e){ el.innerHTML='<p class="empty">swing_backtest_history.json 載入失敗</p>'; return; }
+  }
+  rows.sort((a,b)=>b.entry_date.localeCompare(a.entry_date)||a.src.localeCompare(b.src));
+  const byMonth={};
+  for(const s of rows){const m=s.entry_date.slice(0,7);(byMonth[m]=byMonth[m]||[]).push(s);}
+  const months=Object.keys(byMonth).sort().reverse();
+  const shown=swHistShowAll?months:months.slice(0,6);
+  el.innerHTML=(rows.length?`<p class="sub" style="margin:0 0 0.5rem">共 ${rows.length} 筆${selLabel?`（${selLabel}）`:''}，依進場月份分組</p>`:'')
+    +(shown.map(m=>`<h3>${m}（${byMonth[m].length} 筆）</h3>`+swHistTable(byMonth[m])).join('')
+    || '<p class="empty">此篩選下尚無紀錄</p>')
+    +(!swHistShowAll&&months.length>6?`<button id="swHistMore" class="chip" style="margin:0.875rem">展開全部 ${months.length} 個月</button>`:'');
+  const more=document.getElementById('swHistMore');
+  if(more) more.onclick=()=>{swHistShowAll=true;swRenderHistory(d);};
 }
 async function swLoad(){
   try{
     const d=await (await fetch('swing_data.json?t='+Date.now())).json();
+    swLastData=d;
     document.getElementById('swMeta').textContent=`資料日 ${d.date}｜${d.market_note}｜更新 ${new Date(d.updated).toLocaleString('zh-TW')}`;
     document.getElementById('swPending').innerHTML=swPendingTable(d.pending||[]);
     document.getElementById('swPositions').innerHTML=swPosTable(d.positions||[]);
-    const labels={SWING_BASE:'MA10回檔+大盤',SWING_ALIGN:'MA排列突破+大盤',ALL:'雙策略合併'};
-    document.getElementById('swStats').innerHTML=Object.keys(labels).map(k=>{
-      const s=(d.stats||{})[k]||{trades:0,wins:0,total_r:0,avg_r:null};
-      return `<div class="card${k==='ALL'?' hl':''}"><span class="card-title">${labels[k]}</span><b>${s.avg_r==null?'—':(s.avg_r>0?'+':'')+swFmt(s.avg_r,3)+'R'}</b>${s.trades} 筆｜勝 ${s.wins} 敗 ${s.trades-s.wins}｜總 ${s.total_r>0?'+':''}${swFmt(s.total_r)}R</div>`;
-    }).join('');
+    swRenderMode();
+    swRenderStats(d);
     document.getElementById('swBtRef').textContent=(d.backtest_ref||{}).note||'';
-    document.getElementById('swHistory').innerHTML=swHistTable(d.history||[]);
+    swRenderHistory(d);
   }catch(e){
     document.getElementById('swMeta').textContent='swing_data.json 載入失敗（本機開啟請用 http 伺服器）';
   }
 }
+document.getElementById('tabBtnSwing').addEventListener('click',()=>{if(swLastData)setTimeout(()=>swRenderHistory(swLastData),0);});
 swLoad(); setInterval(swLoad,300000);
 })();
 
