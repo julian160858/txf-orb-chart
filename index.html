@@ -230,6 +230,15 @@
       #tab-screener .card .sel-note{display:block;font-size:0.8125rem;font-weight:700;color:var(--accent)}
       #tab-screener .filter-label{font-size:0.9375rem;font-weight:700;color:var(--dim);align-self:center}
       #tab-screener .empty{color:var(--dim);font-size:0.9375rem;padding:0.75rem 0.25rem;margin:0}
+      #tab-screener .today-summary{margin-top:0.75rem;border:1px solid var(--border);border-radius:0.75rem;background:var(--surface-alt);padding:0.75rem 0.875rem}
+      #tab-screener .today-summary-title{font-weight:800;margin-bottom:0.5rem}
+      #tab-screener .today-summary-note{color:var(--dim);font-size:0.8125rem;font-weight:600;margin-left:0.5rem}
+      #tab-screener .today-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.625rem}
+      #tab-screener .today-summary-row{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border:1px solid var(--border);border-radius:0.625rem;background:var(--surface);padding:0.625rem 0.75rem;line-height:1.55;font-variant-numeric:tabular-nums}
+      #tab-screener .today-summary-row.hl{border-color:var(--down)}
+      #tab-screener .today-summary-label{font-weight:800;white-space:nowrap}
+      #tab-screener .today-summary-values{text-align:right;color:var(--dim)}
+      #tab-screener .today-summary-total{font-size:1.25rem;font-weight:800;white-space:nowrap}
       #tab-screener footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media (max-width:640px){
         #tab-screener section{padding:1rem 0.875rem}
@@ -283,6 +292,10 @@
         #tab-screener td[data-label="組別"]{flex-wrap:wrap;justify-content:flex-end;row-gap:0.375rem;column-gap:0.375rem}
         #tab-screener td[data-label="組別"]::before{margin-right:auto}
         #tab-screener .stats{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+        #tab-screener .today-summary{padding:0.75rem}
+        #tab-screener .today-summary-note{display:block;margin:0.125rem 0 0}
+        #tab-screener .today-summary-grid{grid-template-columns:1fr}
+        #tab-screener .today-summary-row{align-items:flex-start}
         #tab-screener .card{padding:0.75rem;font-size:0.875rem}
         #tab-screener .card b{font-size:1.375rem}
         #tab-screener footer{font-size:0.875rem}
@@ -327,7 +340,8 @@
 <main>
   <section><h2>今日訊號</h2>
   <div id="scrFilter" class="chip-row"></div>
-  <div class="wrap" id="scrSignals"></div></section>
+  <div class="wrap" id="scrSignals"></div>
+  <div class="today-summary" id="scrTodaySummary" aria-live="polite"></div></section>
   <section><details open><summary>今日候選池</summary><div class="wrap scrollbox" id="scrPool" style="margin-top:0.75rem"></div></details></section>
   <section><h2>累計統計（策略 × 組別）</h2>
   <div class="chip-row"><span class="filter-label">統計與歷史紀錄篩選：</span><span id="scrMode" style="display:contents"></span></div>
@@ -1506,6 +1520,34 @@ function scrFiltered(d){
     return g.includes(scrFilterMode);
   });
 }
+function scrSignedR(v,d=2){return v==null?'—':`${v>0?'+':''}${scrFmt(v,d)}R`;}
+function scrTodayAgg(sigs){
+  const closed=sigs.filter(s=>['stop','target','time'].includes(s.status)&&typeof s.r==='number');
+  const total=closed.reduce((sum,s)=>sum+s.r,0);
+  return {
+    closed:closed.length,
+    wins:closed.filter(s=>s.r>0).length,
+    losses:closed.filter(s=>s.r<0).length,
+    flats:closed.filter(s=>s.r===0).length,
+    total,
+    avg:closed.length?total/closed.length:null,
+    open:sigs.filter(s=>s.status==='open').length
+  };
+}
+function scrTodaySummaryRow(label,sigs,hl=false){
+  const a=scrTodayAgg(sigs);
+  const flat=a.flats?`／平 ${a.flats}`:'';
+  return `<div class="today-summary-row${hl?' hl':''}"><span class="today-summary-label">${label}</span><span class="today-summary-values">已平倉 ${a.closed} 筆（勝 ${a.wins}／敗 ${a.losses}${flat}）<br>總 <span class="today-summary-total ${a.total>0?'pos':a.total<0?'neg':''}">${scrSignedR(a.total)}</span>｜平均 ${scrSignedR(a.avg,3)}｜持倉中 ${a.open} 筆</span></div>`;
+}
+function scrRenderTodaySummary(d){
+  const main=d.signals.filter(s=>s.strategy==='HYB'&&(s.groups||[]).includes('AB'));
+  document.getElementById('scrTodaySummary').innerHTML=
+    '<div class="today-summary-title">今日整體平倉績效<span class="today-summary-note">固定顯示，不隨上方篩選改變；全部為並行記錄加總</span></div>'+
+    '<div class="today-summary-grid">'+
+    scrTodaySummaryRow('主推（A+B 混合）',main,true)+
+    scrTodaySummaryRow('全部訊號',d.signals)+
+    '</div>';
+}
 function scrRenderSignals(d){
   scrLastData=d;
   document.getElementById('scrFilter').innerHTML=scrFilters.map(([k,label])=>
@@ -1514,6 +1556,7 @@ function scrRenderSignals(d){
   const list=scrFiltered(d);
   document.getElementById('scrSignals').innerHTML=list.length?scrSigTable(list)
     :'<p class="empty">此組別今日尚無訊號（可切換上方組別查看其他訊號）</p>';
+  scrRenderTodaySummary(d);
 }
 const scrBtStats={HYB:{AB:[220,116,51.04],A:[273,140,44.46],B:[437,222,70.94],BASE:[558,269,36.86]},
 ORB:{AB:[226,115,43.59],A:[275,135,39.54],B:[446,214,42.99],BASE:[559,255,13.20]},
