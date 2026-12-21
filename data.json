@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:15:24+08:00",
+ "updated": "2026-12-21T10:19:23+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -71,7 +71,7 @@
    "prev_vol_lots": 3613,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CHF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 10327,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "PLF",
@@ -155,7 +155,7 @@
    "prev_vol_lots": 18026,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "OLF",
@@ -169,7 +169,7 @@
    "prev_vol_lots": 1936,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "LUF",
@@ -197,7 +197,7 @@
    "prev_vol_lots": 4000,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "HSF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 8505,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DPF",
@@ -323,7 +323,7 @@
    "prev_vol_lots": 3044,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "KGF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 62112,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 5
+   "day_bars": 6
   }
  ],
  "signals": [
@@ -610,6 +610,34 @@
    "atr_tick": 8.1,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
+   "big_tf_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
+   "code": "PBF",
+   "name": "小型環球晶期貨",
+   "sym": "6488",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:17",
+   "entry_time": "10:18",
+   "entry": 537.0,
+   "stop": 529.03,
+   "target": 551.35,
+   "atr": 7.97,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 9.8,
+   "prev_week_high": 558.0,
+   "prev_week_low": 433.0,
    "big_tf_aligned": false,
    "market_aligned": true,
    "groups": [
@@ -1155,6 +1183,34 @@
      "atr_tick": 8.1,
      "prev_week_high": 50.8,
      "prev_week_low": 41.4,
+     "big_tf_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "PBF",
+     "name": "小型環球晶期貨",
+     "sym": "6488",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:17",
+     "entry_time": "10:18",
+     "entry": 537.0,
+     "stop": 529.03,
+     "target": 551.35,
+     "atr": 7.97,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 9.8,
+     "prev_week_high": 558.0,
+     "prev_week_low": 433.0,
      "big_tf_aligned": false,
      "market_aligned": true,
      "groups": [
