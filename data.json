@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:42:24+08:00",
+ "updated": "2026-12-21T10:43:23+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -771,10 +771,10 @@
    "stop": 4197.84,
    "target": 4371.9,
    "atr": 62.16,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:42",
+   "exit_price": 4197.84,
+   "r": -1.0,
    "atr_tick": 13.3,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
@@ -1428,10 +1428,10 @@
      "stop": 4197.84,
      "target": 4371.9,
      "atr": 62.16,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:42",
+     "exit_price": 4197.84,
+     "r": -1.0,
      "atr_tick": 13.3,
      "prev_week_high": 4455.0,
      "prev_week_low": 3650.0,
@@ -1681,28 +1681,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 4,
+    "trades": 5,
     "wins": 2,
-    "total_r": 1.6,
-    "avg_r": 0.4
+    "total_r": 0.6,
+    "avg_r": 0.12
    },
    "A": {
-    "trades": 2,
+    "trades": 3,
     "wins": 1,
-    "total_r": 0.8,
-    "avg_r": 0.4
+    "total_r": -0.2,
+    "avg_r": -0.067
    },
    "B": {
-    "trades": 4,
+    "trades": 5,
     "wins": 2,
-    "total_r": 1.6,
-    "avg_r": 0.4
+    "total_r": 0.6,
+    "avg_r": 0.12
    },
    "AB": {
-    "trades": 2,
+    "trades": 3,
     "wins": 1,
-    "total_r": 0.8,
-    "avg_r": 0.4
+    "total_r": -0.2,
+    "avg_r": -0.067
    }
   },
   "MOM": {
@@ -1736,10 +1736,10 @@
      "avg_r": -1.0
     },
     "not_aligned": {
-     "trades": 3,
+     "trades": 4,
      "wins": 2,
-     "total_r": 2.6,
-     "avg_r": 0.867
+     "total_r": 1.6,
+     "avg_r": 0.4
     }
    },
    "MOM": {
