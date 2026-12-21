@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:04:23+08:00",
+ "updated": "2026-12-21T10:10:23+08:00",
  "date": "2026-12-21",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -15,7 +15,7 @@
    "prev_vol_lots": 127788,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 5
+   "day_bars": 0
   },
   {
    "code": "PUF",
@@ -57,7 +57,7 @@
    "prev_vol_lots": 98883,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 5
+   "day_bars": 0
   },
   {
    "code": "QSF",
@@ -85,7 +85,7 @@
    "prev_vol_lots": 125488,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 5
+   "day_bars": 0
   },
   {
    "code": "QZF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 71002,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 5
+   "day_bars": 0
   },
   {
    "code": "CYF",
@@ -342,34 +342,6 @@
  ],
  "signals": [
   {
-   "code": "CCF",
-   "name": "聯電期貨",
-   "sym": "2303",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "10:00",
-   "entry_time": "10:01",
-   "entry": 88.1,
-   "stop": 87.27,
-   "target": 89.59,
-   "atr": 0.83,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 9.6,
-   "prev_week_high": 90.2,
-   "prev_week_low": 75.3,
-   "big_tf_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
    "code": "PUF",
    "name": "小型聯發科期貨",
    "sym": "2454",
@@ -426,24 +398,24 @@
    ]
   },
   {
-   "code": "DQF",
-   "name": "群創期貨",
-   "sym": "3481",
+   "code": "QEF",
+   "name": "小型國巨期貨",
+   "sym": "2327",
    "strategy": "HYB",
    "direction": "long",
-   "signal_time": "09:45",
-   "entry_time": "09:46",
-   "entry": 32.6,
-   "stop": 32.17,
-   "target": 33.37,
-   "atr": 0.43,
+   "signal_time": "10:09",
+   "entry_time": "10:10",
+   "entry": 355.0,
+   "stop": 350.18,
+   "target": 363.67,
+   "atr": 4.82,
    "status": "open",
    "exit_time": null,
    "exit_price": null,
    "r": null,
-   "atr_tick": 9.0,
-   "prev_week_high": 33.3,
-   "prev_week_low": 27.9,
+   "atr_tick": 11.7,
+   "prev_week_high": 363.0,
+   "prev_week_low": 301.0,
    "big_tf_aligned": false,
    "market_aligned": true,
    "groups": [
@@ -477,34 +449,6 @@
    "groups": [
     "BASE",
     "A"
-   ]
-  },
-  {
-   "code": "QZF",
-   "name": "力積電期貨",
-   "sym": "6770",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "09:45",
-   "entry_time": "09:46",
-   "entry": 47.9,
-   "stop": 47.39,
-   "target": 48.81,
-   "atr": 0.51,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 8.1,
-   "prev_week_high": 50.8,
-   "prev_week_low": 41.4,
-   "big_tf_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
    ]
   },
   {
@@ -775,34 +719,6 @@
    "kind": "forward",
    "signals": [
     {
-     "code": "CCF",
-     "name": "聯電期貨",
-     "sym": "2303",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "10:00",
-     "entry_time": "10:01",
-     "entry": 88.1,
-     "stop": 87.27,
-     "target": 89.59,
-     "atr": 0.83,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 9.6,
-     "prev_week_high": 90.2,
-     "prev_week_low": 75.3,
-     "big_tf_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ]
-    },
-    {
      "code": "PUF",
      "name": "小型聯發科期貨",
      "sym": "2454",
@@ -859,24 +775,24 @@
      ]
     },
     {
-     "code": "DQF",
-     "name": "群創期貨",
-     "sym": "3481",
+     "code": "QEF",
+     "name": "小型國巨期貨",
+     "sym": "2327",
      "strategy": "HYB",
      "direction": "long",
-     "signal_time": "09:45",
-     "entry_time": "09:46",
-     "entry": 32.6,
-     "stop": 32.17,
-     "target": 33.37,
-     "atr": 0.43,
+     "signal_time": "10:09",
+     "entry_time": "10:10",
+     "entry": 355.0,
+     "stop": 350.18,
+     "target": 363.67,
+     "atr": 4.82,
      "status": "open",
      "exit_time": null,
      "exit_price": null,
      "r": null,
-     "atr_tick": 9.0,
-     "prev_week_high": 33.3,
-     "prev_week_low": 27.9,
+     "atr_tick": 11.7,
+     "prev_week_high": 363.0,
+     "prev_week_low": 301.0,
      "big_tf_aligned": false,
      "market_aligned": true,
      "groups": [
@@ -910,34 +826,6 @@
      "groups": [
       "BASE",
       "A"
-     ]
-    },
-    {
-     "code": "QZF",
-     "name": "力積電期貨",
-     "sym": "6770",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "09:45",
-     "entry_time": "09:46",
-     "entry": 47.9,
-     "stop": 47.39,
-     "target": 48.81,
-     "atr": 0.51,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 8.1,
-     "prev_week_high": 50.8,
-     "prev_week_low": 41.4,
-     "big_tf_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
      ]
     },
     {
