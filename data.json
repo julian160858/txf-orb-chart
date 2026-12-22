@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T13:16:36+08:00",
+ "updated": "2026-12-22T13:51:32+08:00",
  "date": "2026-12-22",
- "note": "盤中逐分鐘檢查(cnyes現股代理)",
+ "note": "盤後結算(cnyes現股代理)",
  "pool": [
   {
    "code": "CCF",
@@ -71,7 +71,7 @@
    "prev_vol_lots": 3341,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "CHF",
@@ -1011,8 +1011,8 @@
    "atr": 0.42,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 42.9,
-   "r": 0.48,
+   "exit_price": 42.85,
+   "r": 0.6,
    "atr_tick": 6.2,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
@@ -2664,8 +2664,8 @@
      "atr": 0.42,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 42.9,
-     "r": 0.48,
+     "exit_price": 42.85,
+     "r": 0.6,
      "atr_tick": 6.2,
      "prev_week_high": 47.9,
      "prev_week_low": 44.75,
@@ -2919,8 +2919,8 @@
    "BASE": {
     "trades": 25,
     "wins": 10,
-    "total_r": -2.13,
-    "avg_r": -0.085
+    "total_r": -2.01,
+    "avg_r": -0.08
    },
    "A": {
     "trades": 17,
@@ -2980,8 +2980,8 @@
     "aligned": {
      "trades": 4,
      "wins": 4,
-     "total_r": 5.43,
-     "avg_r": 1.357
+     "total_r": 5.55,
+     "avg_r": 1.387
     },
     "not_aligned": {
      "trades": 21,
