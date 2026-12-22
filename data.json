@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:45:37+08:00",
+ "updated": "2026-12-22T09:46:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -15,7 +15,7 @@
    "prev_vol_lots": 85537,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "PUF",
@@ -29,7 +29,7 @@
    "prev_vol_lots": 8604,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QEF",
@@ -85,7 +85,7 @@
    "prev_vol_lots": 91586,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QZF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 43057,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DIF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 28371,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "PBF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 8590,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "PLF",
@@ -155,7 +155,7 @@
    "prev_vol_lots": 12659,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "OLF",
@@ -169,7 +169,7 @@
    "prev_vol_lots": 988,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "LUF",
@@ -197,7 +197,7 @@
    "prev_vol_lots": 2254,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "HSF",
@@ -225,7 +225,7 @@
    "prev_vol_lots": 17246,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CLF",
@@ -239,7 +239,7 @@
    "prev_vol_lots": 135056,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QGF",
@@ -267,7 +267,7 @@
    "prev_vol_lots": 28879,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QMF",
@@ -281,7 +281,7 @@
    "prev_vol_lots": 24367,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DEF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 73889,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QRF",
@@ -309,7 +309,7 @@
    "prev_vol_lots": 3420,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QHF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 47768,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 3
+   "day_bars": 4
   }
  ],
  "signals": [
@@ -460,11 +460,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 307.0,
+   "stop": 302.63,
+   "target": 314.87,
+   "atr": 4.37,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 10.6,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -573,17 +581,51 @@
    "no_chase_r": null
   },
   {
+   "code": "OZF",
+   "name": "日月光投控期貨",
+   "sym": "3711",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "09:46",
+   "entry": 551.0,
+   "stop": 545.14,
+   "target": 561.54,
+   "atr": 5.86,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.6,
+   "prev_week_high": 560.0,
+   "prev_week_low": 446.0,
+   "big_tf_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
    "code": "CLF",
    "name": "兆豐金期貨",
    "sym": "2886",
    "strategy": "ORB",
    "direction": "short",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 43.1,
+   "stop": 43.52,
+   "target": 42.35,
+   "atr": 0.42,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.2,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "big_tf_aligned": null,
+   "big_tf_aligned": true,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -621,11 +663,19 @@
    "strategy": "ORB",
    "direction": "short",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 33.55,
+   "stop": 33.81,
+   "target": 33.08,
+   "atr": 0.26,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.1,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -663,11 +713,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 400.5,
+   "stop": 394.56,
+   "target": 411.2,
+   "atr": 5.94,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 8.1,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "big_tf_aligned": null,
+   "big_tf_aligned": true,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -683,11 +741,19 @@
    "strategy": "MOM",
    "direction": "long",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 400.5,
+   "stop": 394.56,
+   "target": 411.2,
+   "atr": 5.94,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 8.1,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "big_tf_aligned": null,
+   "big_tf_aligned": true,
    "groups": [
     "OBS"
    ],
@@ -733,11 +799,19 @@
    "strategy": "ORB",
    "direction": "short",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 33.25,
+   "stop": 33.54,
+   "target": 32.73,
+   "atr": 0.29,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.9,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -775,11 +849,19 @@
    "strategy": "MOM",
    "direction": "long",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 285.5,
+   "stop": 281.08,
+   "target": 293.45,
+   "atr": 4.42,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.2,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "big_tf_aligned": null,
+   "big_tf_aligned": true,
    "groups": [
     "OBS"
    ],
@@ -1640,11 +1722,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 307.0,
+     "stop": 302.63,
+     "target": 314.87,
+     "atr": 4.37,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 10.6,
      "prev_week_high": 322.0,
      "prev_week_low": 260.0,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -1753,17 +1843,51 @@
      "no_chase_r": null
     },
     {
+     "code": "OZF",
+     "name": "日月光投控期貨",
+     "sym": "3711",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "09:46",
+     "entry": 551.0,
+     "stop": 545.14,
+     "target": 561.54,
+     "atr": 5.86,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.6,
+     "prev_week_high": 560.0,
+     "prev_week_low": 446.0,
+     "big_tf_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
      "code": "CLF",
      "name": "兆豐金期貨",
      "sym": "2886",
      "strategy": "ORB",
      "direction": "short",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 43.1,
+     "stop": 43.52,
+     "target": 42.35,
+     "atr": 0.42,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.2,
      "prev_week_high": 47.9,
      "prev_week_low": 44.75,
-     "big_tf_aligned": null,
+     "big_tf_aligned": true,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -1801,11 +1925,19 @@
      "strategy": "ORB",
      "direction": "short",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 33.55,
+     "stop": 33.81,
+     "target": 33.08,
+     "atr": 0.26,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.1,
      "prev_week_high": 36.45,
      "prev_week_low": 32.85,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -1843,11 +1975,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 400.5,
+     "stop": 394.56,
+     "target": 411.2,
+     "atr": 5.94,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 8.1,
      "prev_week_high": 352.5,
      "prev_week_low": 260.5,
-     "big_tf_aligned": null,
+     "big_tf_aligned": true,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -1863,11 +2003,19 @@
      "strategy": "MOM",
      "direction": "long",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 400.5,
+     "stop": 394.56,
+     "target": 411.2,
+     "atr": 5.94,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 8.1,
      "prev_week_high": 352.5,
      "prev_week_low": 260.5,
-     "big_tf_aligned": null,
+     "big_tf_aligned": true,
      "groups": [
       "OBS"
      ],
@@ -1913,11 +2061,19 @@
      "strategy": "ORB",
      "direction": "short",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 33.25,
+     "stop": 33.54,
+     "target": 32.73,
+     "atr": 0.29,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.9,
      "prev_week_high": 37.45,
      "prev_week_low": 33.05,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -1955,11 +2111,19 @@
      "strategy": "MOM",
      "direction": "long",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 285.5,
+     "stop": 281.08,
+     "target": 293.45,
+     "atr": 4.42,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.2,
      "prev_week_high": 265.0,
      "prev_week_low": 196.5,
-     "big_tf_aligned": null,
+     "big_tf_aligned": true,
      "groups": [
       "OBS"
      ],
