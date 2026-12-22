@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:11:37+08:00",
+ "updated": "2026-12-22T10:15:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -29,7 +29,7 @@
    "prev_vol_lots": 8604,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QEF",
@@ -43,7 +43,7 @@
    "prev_vol_lots": 20219,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DQF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 45889,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CYF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 43057,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DIF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 28371,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "PBF",
@@ -155,7 +155,7 @@
    "prev_vol_lots": 12659,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "OLF",
@@ -183,7 +183,7 @@
    "prev_vol_lots": 20124,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "UHF",
@@ -197,7 +197,7 @@
    "prev_vol_lots": 2254,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "HSF",
@@ -267,7 +267,7 @@
    "prev_vol_lots": 28879,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QMF",
@@ -584,6 +584,24 @@
    "no_chase": true,
    "notify_time": "10:08:33",
    "no_chase_r": null
+  },
+  {
+   "code": "CHF",
+   "name": "友達期貨",
+   "sym": "2409",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "10:00",
+   "status": "no_entry_bar",
+   "atr_tick": 6.4,
+   "prev_week_high": 23.8,
+   "prev_week_low": 19.65,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "CHF",
@@ -2185,6 +2203,24 @@
      "no_chase": true,
      "notify_time": "10:08:33",
      "no_chase_r": null
+    },
+    {
+     "code": "CHF",
+     "name": "友達期貨",
+     "sym": "2409",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "10:00",
+     "status": "no_entry_bar",
+     "atr_tick": 6.4,
+     "prev_week_high": 23.8,
+     "prev_week_low": 19.65,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "CHF",
