@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:30:37+08:00",
+ "updated": "2026-12-22T10:38:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -43,7 +43,7 @@
    "prev_vol_lots": 20219,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "DQF",
@@ -57,7 +57,7 @@
    "prev_vol_lots": 67594,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "QSF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 8590,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "PLF",
@@ -169,7 +169,7 @@
    "prev_vol_lots": 988,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "LUF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 9154,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "DPF",
@@ -931,10 +931,10 @@
    "stop": 2394.85,
    "target": 2297.28,
    "atr": 34.85,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:30",
+   "exit_price": 2394.85,
+   "r": -1.0,
    "atr_tick": 8.9,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
@@ -2584,10 +2584,10 @@
      "stop": 2394.85,
      "target": 2297.28,
      "atr": 34.85,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:30",
+     "exit_price": 2394.85,
+     "r": -1.0,
      "atr_tick": 8.9,
      "prev_week_high": 2695.0,
      "prev_week_low": 2040.0,
@@ -2917,16 +2917,16 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 20,
+    "trades": 21,
     "wins": 8,
-    "total_r": -1.41,
-    "avg_r": -0.07
+    "total_r": -2.41,
+    "avg_r": -0.115
    },
    "A": {
-    "trades": 15,
+    "trades": 16,
     "wins": 5,
-    "total_r": -2.35,
-    "avg_r": -0.157
+    "total_r": -3.35,
+    "avg_r": -0.209
    },
    "B": {
     "trades": 17,
@@ -2984,10 +2984,10 @@
      "avg_r": 1.65
     },
     "not_aligned": {
-     "trades": 17,
+     "trades": 18,
      "wins": 5,
-     "total_r": -6.36,
-     "avg_r": -0.374
+     "total_r": -7.36,
+     "avg_r": -0.409
     }
    },
    "HYB": {
