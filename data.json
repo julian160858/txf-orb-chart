@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:15:39+08:00",
+ "updated": "2026-12-22T13:16:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -57,7 +57,7 @@
    "prev_vol_lots": 67594,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "QSF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 45889,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "CYF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 43057,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "DIF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 28371,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "PBF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 8590,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "PLF",
@@ -155,7 +155,7 @@
    "prev_vol_lots": 12659,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "OLF",
@@ -169,7 +169,7 @@
    "prev_vol_lots": 988,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "LUF",
@@ -183,7 +183,7 @@
    "prev_vol_lots": 20124,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "UHF",
@@ -197,7 +197,7 @@
    "prev_vol_lots": 2254,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "HSF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 77884,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "OZF",
@@ -225,7 +225,7 @@
    "prev_vol_lots": 17246,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "CLF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 9154,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "DPF",
@@ -267,7 +267,7 @@
    "prev_vol_lots": 28879,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "QMF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 73889,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "QRF",
@@ -309,7 +309,7 @@
    "prev_vol_lots": 3420,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "QHF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 47768,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 17
+   "day_bars": 18
   }
  ],
  "signals": [
@@ -1036,8 +1036,8 @@
    "atr": 0.41,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 42.9,
-   "r": 0.98,
+   "exit_price": 42.85,
+   "r": 1.1,
    "atr_tick": 6.2,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
@@ -2689,8 +2689,8 @@
      "atr": 0.41,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 42.9,
-     "r": 0.98,
+     "exit_price": 42.85,
+     "r": 1.1,
      "atr_tick": 6.2,
      "prev_week_high": 47.9,
      "prev_week_low": 44.75,
@@ -2945,8 +2945,8 @@
    "BASE": {
     "trades": 29,
     "wins": 11,
-    "total_r": -2.69,
-    "avg_r": -0.093
+    "total_r": -2.57,
+    "avg_r": -0.089
    },
    "A": {
     "trades": 20,
@@ -2994,8 +2994,8 @@
     "aligned": {
      "trades": 3,
      "wins": 2,
-     "total_r": 1.78,
-     "avg_r": 0.593
+     "total_r": 1.9,
+     "avg_r": 0.633
     },
     "not_aligned": {
      "trades": 26,
