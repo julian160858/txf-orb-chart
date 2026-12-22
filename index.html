@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>台指期貨／股期當沖／股期波段監控</title>
+    <title>台指期貨／股期當沖／股期波段／大盤金流監控</title>
     <meta name="description" content="台指期近月 15 分 K 即時圖表，顯示 ORB 開盤區間、EMA20/EMA60、VWAP、訊號與持倉狀態（持倉中／已停損／已停利／時間出場）。行情由瀏覽器抓取鉅亨網公開資料，延遲約 1 分鐘。" />
     <style>
       :root {
@@ -392,6 +392,18 @@
         #tab-swing .card b{font-size:1.375rem}
         #tab-swing footer{font-size:0.875rem}
       }
+
+      #tab-flow header{padding:1.25rem 0.25rem 0.5rem}
+      #tab-flow h1{font-size:1.375rem;margin:0 0 0.375rem}
+      #tab-flow .sub{color:var(--dim);font-size:0.875rem;line-height:1.7}
+      #tab-flow section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem;margin:1rem 0 0}
+      #tab-flow canvas{width:100%;display:block}
+      #tab-flow .flow-big{font-size:1.75rem;font-weight:800}
+      #tab-flow .flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:0.75rem;margin-top:0.75rem}
+      #tab-flow .flow-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;color:var(--dim);line-height:1.6}
+      #tab-flow .flow-card b{display:block;font-size:1.25rem;color:var(--text)}
+      #tab-flow footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
+      @media (max-width:640px){#tab-flow section{padding:0.875rem 0.75rem}.tab-btn{font-size:0.9375rem;padding:0.6rem 0.25rem}}
     </style>
   </head>
   <body>
@@ -400,6 +412,7 @@
         <button type="button" class="tab-btn active" id="tabBtnTxf" role="tab">台指期貨</button>
         <button type="button" class="tab-btn" id="tabBtnScreener" role="tab">股期當沖</button>
         <button type="button" class="tab-btn" id="tabBtnSwing" role="tab">股期波段</button>
+        <button type="button" class="tab-btn" id="tabBtnFlow" role="tab">大盤金流</button>
       </div>
       <div class="notify-bar">
         <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
@@ -479,6 +492,18 @@
   部位風險欄為 1 口停損距離（2×日ATR×每口股數）佔 NT$10 萬本金百分比；多數標準合約 1 口即超過單筆 1–2% 風險框架，紙上記錄不代表建議部位。<br>
   資料：Yahoo 現股日線，交易日盤後 16:30 更新。研究用途，非投資建議。
 </footer>
+      </div>
+
+      <div id="tab-flow" hidden>
+<header><h1>大盤資金流向（近似版）</h1>
+<div class="sub">近似估計、非逐筆主動買賣：以加權指數 1 分 K 漲跌點數 × 0.2 億/點代理累計淨流，數字與付費 App 的全市場逐筆金流不同，僅看方向與轉折。同步指標，不比價格領先，當盤型地圖用、不要當訊號。<br><span id="flowMeta">載入中…</span></div></header>
+<main><section>
+<div class="flow-big" id="flowNow">—</div>
+<canvas id="flowChart" height="340"></canvas>
+<canvas id="flowSub" height="110"></canvas>
+<div class="flow-grid" id="flowCards"></div>
+</section></main>
+<footer>主圖：5 分 K 累計淨流估計（億，代理值）＋5/8/20MA；副圖：每根 5 分淨流。資料：鉅亨網加權指數／台指期 1 分 K，約延遲 1 分鐘，每 60 秒更新。櫃買指數與漲跌家數無穩定公開來源，本頁未提供。研究用途，非投資建議。</footer>
       </div>
     </main>
     <script>
@@ -1604,17 +1629,22 @@
         document.getElementById("tab-txf").hidden = which !== "txf";
         document.getElementById("tab-screener").hidden = which !== "screener";
         document.getElementById("tab-swing").hidden = which !== "swing";
+        document.getElementById("tab-flow").hidden = which !== "flow";
         document.getElementById("tabBtnTxf").classList.toggle("active", which === "txf");
         document.getElementById("tabBtnScreener").classList.toggle("active", which === "screener");
         document.getElementById("tabBtnSwing").classList.toggle("active", which === "swing");
+        document.getElementById("tabBtnFlow").classList.toggle("active", which === "flow");
+        if (which === "flow" && window.flowRefresh) window.flowRefresh();
         try { history.replaceState(null, "", which === "txf" ? location.pathname : location.pathname + "#" + which); } catch (e) {}
         if (which === "txf" && typeof render === "function") render();
       };
       document.getElementById("tabBtnTxf").addEventListener("click", function () { switchTab("txf"); });
       document.getElementById("tabBtnScreener").addEventListener("click", function () { switchTab("screener"); });
       document.getElementById("tabBtnSwing").addEventListener("click", function () { switchTab("swing"); });
+      document.getElementById("tabBtnFlow").addEventListener("click", function () { switchTab("flow"); });
       if (location.hash === "#screener") switchTab("screener");
       if (location.hash === "#swing") switchTab("swing");
+      if (location.hash === "#flow") switchTab("flow");
 
 (function(){
 
@@ -1930,5 +1960,81 @@ swLoad(); setInterval(swLoad,300000);
 
 })();
     </script>
-  </body>
+  
+<script>
+(function(){
+const K=0.2; // 億/點代理係數
+const fmt=(v,d=1)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();}
+function ma(a,n,i){if(i<n-1)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=a[j];return s/n;}
+function draw(cv,bars,mas){
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.height;
+ cv.width=W*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const padL=8,padR=52,padT=10,padB=22,cw=W-padL-padR,ch=H-padT-padB;
+ let lo=Infinity,hi=-Infinity;bars.forEach(b=>{lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
+ lo=Math.min(lo,0);hi=Math.max(hi,0);const rg=(hi-lo)||1;lo-=rg*0.08;hi+=rg*0.08;
+ const Y=v=>padT+(hi-v)/(hi-lo)*ch, n=Math.max(bars.length,54), bw=cw/n;
+ x.strokeStyle='rgba(128,128,128,.5)';x.beginPath();x.moveTo(padL,Y(0));x.lineTo(padL+cw,Y(0));x.stroke();
+ x.fillStyle='#888';x.font='11px sans-serif';
+ x.fillText(fmt(hi,0)+'億',padL+cw+4,Y(hi)+4);x.fillText('0',padL+cw+4,Y(0)+4);x.fillText(fmt(lo,0)+'億',padL+cw+4,Y(lo)+4);
+ bars.forEach((b,i)=>{const cx=padL+bw*(i+0.5),up=b.c>=b.o,col=up?'#e5484d':'#30a46c';
+  x.strokeStyle=col;x.beginPath();x.moveTo(cx,Y(b.h));x.lineTo(cx,Y(b.l));x.stroke();
+  x.fillStyle=col;const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
+  x.fillRect(cx-bw*0.32,y1,Math.max(bw*0.64,1),Math.max(y2-y1,1));
+  if(i%12===0){const d=new Date((b.t+8*3600)*1000);x.fillStyle='#888';x.fillText(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'),cx-14,H-6);}
+ });
+ [['#f5a623',5],['#9b7ede',8],['#e8e8e8',20]].forEach(([col,nn])=>{
+  x.strokeStyle=col;x.lineWidth=1.4;x.beginPath();let started=false;
+  bars.forEach((b,i)=>{const v=ma(mas,nn,i);if(v==null)return;const cx=padL+bw*(i+0.5);
+   if(!started){x.moveTo(cx,Y(v));started=true;}else x.lineTo(cx,Y(v));});
+  x.stroke();x.lineWidth=1;});
+}
+function drawSub(cv,bars){
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.height;
+ cv.width=W*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const padL=8,padR=52,cw=W-padL-padR;let mx=1;bars.forEach(b=>mx=Math.max(mx,Math.abs(b.net)));
+ const n=Math.max(bars.length,54),bw=cw/n,mid=H/2;
+ x.strokeStyle='rgba(128,128,128,.5)';x.beginPath();x.moveTo(padL,mid);x.lineTo(padL+cw,mid);x.stroke();
+ bars.forEach((b,i)=>{const cx=padL+bw*(i+0.5),h=b.net/mx*(H/2-6);
+  x.fillStyle=b.net>=0?'#e5484d':'#30a46c';x.fillRect(cx-bw*0.32,mid-Math.max(h,0),Math.max(bw*0.64,1),Math.max(Math.abs(h),1));});
+ x.fillStyle='#888';x.font='11px sans-serif';x.fillText('5分淨流',padL+cw+4,mid+4);
+}
+async function refresh(){
+ try{
+  const now=Math.floor(Date.now()/1000);
+  const [chart,qt,qf]=await Promise.all([
+   getJSON('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=1&symbol=TWS:TWII:INDEX&from='+(now-4*86400)+'&to='+now),
+   getJSON('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWS:TWII:INDEX'),
+   getJSON('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES')]);
+  const d=chart.data;let rows=(d.t||[]).map((t,i)=>({t,o:d.o[i],h:d.h[i],l:d.l[i],c:d.c[i]})).filter(r=>r.c!=null).sort((a,b)=>a.t-b.t);
+  if(!rows.length)throw new Error('no data');
+  const lastDay=new Date((rows[rows.length-1].t+8*3600)*1000).toISOString().slice(0,10);
+  rows=rows.filter(r=>new Date((r.t+8*3600)*1000).toISOString().slice(0,10)===lastDay);
+  // 1分累計淨流代理，5分聚合
+  let cum=0,prev=rows[0].o;const bars=[];
+  rows.forEach(r=>{const f1=(r.c-prev)*K;prev=r.c;
+   const bt=Math.floor(r.t/300)*300;let b=bars[bars.length-1];
+   if(!b||b.t!==bt){b={t:bt,o:cum,h:cum,l:cum,c:cum,net:0};bars.push(b);}
+   cum+=f1;b.net+=f1;b.c=cum;b.h=Math.max(b.h,cum);b.l=Math.min(b.l,cum);});
+  const closes=bars.map(b=>b.c);
+  draw(document.getElementById('flowChart'),bars,closes);
+  drawSub(document.getElementById('flowSub'),bars);
+  const q=qt.data[0],f=qf.data[0],lt=new Date((rows[rows.length-1].t+8*3600)*1000);
+  const hhmm=String(lt.getUTCHours()).padStart(2,'0')+':'+String(lt.getUTCMinutes()).padStart(2,'0');
+  const nowEl=document.getElementById('flowNow');
+  nowEl.textContent=hhmm+' 累計淨流估計 '+(cum>=0?'+':'')+fmt(cum)+' 億（代理）';
+  nowEl.style.color=cum>=0?'#e5484d':'#30a46c';
+  document.getElementById('flowMeta').textContent='資料日期 '+lastDay+'，最後 1 分 K '+hhmm+'（台北），5MA 橘／8MA 紫／20MA 白。';
+  const card=(t,v)=>'<div class="flow-card">'+t+'<b>'+v+'</b></div>';
+  document.getElementById('flowCards').innerHTML=
+   card('加權指數',fmt(q['6'],2)+'（'+(q['11']>=0?'+':'')+fmt(q['11'],2)+'，'+fmt(q['56'],2)+'%）')+
+   card('台指期',fmt(f['6'],0)+'（'+(f['11']>=0?'+':'')+fmt(f['11'],0)+'，'+fmt(f['56'],2)+'%）')+
+   card('今日金流高/低（代理）',fmt(Math.max(...bars.map(b=>b.h)))+' / '+fmt(Math.min(...bars.map(b=>b.l)))+' 億')+
+   card('最近5分淨流（代理）',(bars[bars.length-1].net>=0?'+':'')+fmt(bars[bars.length-1].net)+' 億');
+ }catch(e){document.getElementById('flowMeta').textContent='資料抓取失敗，稍後自動重試（'+e.message+'）';}
+}
+window.flowRefresh=refresh;refresh();setInterval(refresh,60000);
+})();
+</script>
+</body>
 </html>
