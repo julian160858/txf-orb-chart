@@ -513,7 +513,7 @@
       </div>
       <div id="tab-dealer" hidden>
 <header><h1>莊家損益與 GEX（近似版）</h1>
-<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。<br><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
+<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。GEX 壓力區＝現價上方正 GEX 最大履約價 ±100 點，支撐區＝現價下方同定義。<br><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
 <main><section>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
 <div class="flow-big" id="dealerBig" style="font-size:1.25rem;line-height:1.6">—</div>
@@ -2116,6 +2116,12 @@ function draw(){
      edgeText='區間外（距最近邊界 '+fmt(d)+' 點）';}
  }
  const gex=s.gex_total,flip=s.gamma_flip;
+ // GEX 壓力/支撐區：現價上方/下方正 GEX 最大履約價 ±100 點（gamma 釘住區）
+ const refSpot=spot!=null?spot:s.spot_ref;
+ const gRowsAll=s.gex_by_strike||[];
+ const wallAbove=gRowsAll.filter(o=>o[0]>refSpot&&o[1]>0).sort((a,b)=>b[1]-a[1])[0];
+ const wallBelow=gRowsAll.filter(o=>o[0]<refSpot&&o[1]>0).sort((a,b)=>b[1]-a[1])[0];
+ const wallText=(w)=>w?fmt(w[0]-100)+'–'+fmt(w[0]+100)+'（'+fmt(w[0])+'，GEX +'+w[1].toFixed(1)+' 億）':'無';
  $('dealerBig').innerHTML=s.label+'（到期 '+(s.expiry||'—')+'）：莊家在 <span style="color:#30a46c">'+ivText+'</span> 賺錢，'+
   '最大賺錢點 <span style="color:#8e4ec6">'+fmt(maxPain)+'（'+sgn(maxPnl)+' 億）</span>'+
   (spot?'；現價 '+fmt(spot)+' 在'+(inIv?'區間內':'區間外')+'，距最大點 '+sgn(spot-maxPain)+' 點':'');
@@ -2126,7 +2132,9 @@ function draw(){
   card('最大賺錢位置',fmt(maxPain)+'（'+sgn(maxPnl)+' 億）')+
   card('現價位置',edgeText)+
   card('GEX 總量',(gex==null?'—':sgn(gex)+' 億/1%'+(gex>=0?'（正，壓波動）':'（負，放大波動）')))+
-  card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+' 點）':''):'無交界');
+  card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+' 點）':''):'無交界')+
+  card('GEX 壓力區（現價上方）',wallText(wallAbove))+
+  card('GEX 支撐區（現價下方）',wallText(wallBelow));
  $('dealerCards2').innerHTML=
   card('Call 未平倉',fmt(s.oi_call))+card('Put 未平倉',fmt(s.oi_put))+
   card('P/C 未平倉比',s.pc_oi_ratio+'%')+card('P/C 成交量比',s.pc_vol_ratio+'%');
@@ -2219,6 +2227,10 @@ function draw(){
    cg.font='12px sans-serif';
    [gmax,0,-gmax].forEach(v=>{cg.fillStyle=fg;cg.fillText((v>0?'+':'')+v.toFixed(1),8,gy(v)+4);});
    cg.strokeStyle=fg;cg.lineWidth=1.4;cg.beginPath();cg.moveTo(L,gy(0));cg.lineTo(WG-R,gy(0));cg.stroke();
+   // 壓力區（紅底）/支撐區（綠底）帶狀標示
+   [[wallAbove,'rgba(229,72,77,0.16)'],[wallBelow,'rgba(48,164,108,0.18)']].forEach(([w,col])=>{
+     if(!w)return;const xa=Math.max(X(w[0]-100),L),xb=Math.min(X(w[0]+100),WG-R);
+     if(xb>xa){cg.fillStyle=col;cg.fillRect(xa,GT,xb-xa,HG-GT-GB);}});
    const bw=Math.max(3,(WG-L-R)/Math.max(gexRows.length,1)-1.5);
    gexRows.forEach(o=>{
      cg.fillStyle=o[1]>=0?'rgba(48,164,108,0.9)':'rgba(229,72,77,0.9)';
@@ -2233,6 +2245,10 @@ function draw(){
      cg.beginPath();cg.moveTo(X(flip),GT);cg.lineTo(X(flip),HG-GB);cg.stroke();cg.setLineDash([]);
      pill(cg,'Gamma Flip '+fmt(flip),X(flip)-60,GT+4,'#8e4ec6',WG);
    }
+   if(wallAbove&&wallAbove[0]>=x0&&wallAbove[0]<=x1)
+     pill(cg,'壓力區 '+fmt(wallAbove[0]),X(wallAbove[0])-50,GT+26,'#c92a2a',WG);
+   if(wallBelow&&wallBelow[0]>=x0&&wallBelow[0]<=x1)
+     pill(cg,'支撐區 '+fmt(wallBelow[0]),X(wallBelow[0])-50,GT+26,'#1e7a4c',WG);
    if(spot!=null&&spot>=x0&&spot<=x1){
      cg.strokeStyle='#0090ff';cg.lineWidth=2.6;
      cg.beginPath();cg.moveTo(X(spot),GT);cg.lineTo(X(spot),HG-GB);cg.stroke();
