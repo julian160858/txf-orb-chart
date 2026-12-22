@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:43:36+08:00",
+ "updated": "2026-12-22T09:44:37+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -581,6 +581,39 @@
    "groups": [
     "BASE"
    ]
+  },
+  {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:43",
+   "entry_time": "09:44",
+   "entry": 399.0,
+   "stop": 393.52,
+   "target": 408.86,
+   "atr": 5.48,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.1,
+   "prev_week_high": 352.5,
+   "prev_week_low": 260.5,
+   "big_tf_aligned": true,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 398.0,
+   "deviation_atr": -0.182,
+   "no_chase": false,
+   "notify_time": "09:44:33",
+   "no_chase_r": null
   },
   {
    "code": "DEF",
@@ -1585,6 +1618,39 @@
      ]
     },
     {
+     "code": "QMF",
+     "name": "小型上銀期貨",
+     "sym": "2049",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:43",
+     "entry_time": "09:44",
+     "entry": 399.0,
+     "stop": 393.52,
+     "target": 408.86,
+     "atr": 5.48,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.1,
+     "prev_week_high": 352.5,
+     "prev_week_low": 260.5,
+     "big_tf_aligned": true,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 398.0,
+     "deviation_atr": -0.182,
+     "no_chase": false,
+     "notify_time": "09:44:33",
+     "no_chase_r": null
+    },
+    {
      "code": "DEF",
      "name": "永豐金期貨",
      "sym": "2890",
@@ -1721,17 +1787,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 4,
+    "recorded": 5,
     "settled": 0,
-    "avg_deviation_atr": 0.245,
+    "avg_deviation_atr": 0.16,
     "over_threshold": 1,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 4,
+    "recorded": 5,
     "settled": 0,
-    "avg_deviation_atr": 0.245,
+    "avg_deviation_atr": 0.16,
     "over_threshold": 1,
     "total_r": 0,
     "no_chase_total_r": 0
