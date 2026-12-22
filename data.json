@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:37:36+08:00",
+ "updated": "2026-12-22T09:39:37+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -373,6 +373,31 @@
    "no_chase": false,
    "notify_time": "09:37:33",
    "no_chase_r": null
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:37",
+   "entry_time": "09:38",
+   "entry": 43.3,
+   "stop": 43.71,
+   "target": 42.56,
+   "atr": 0.41,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.2,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": true,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "DPF",
@@ -1192,6 +1217,31 @@
      "no_chase": false,
      "notify_time": "09:37:33",
      "no_chase_r": null
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:37",
+     "entry_time": "09:38",
+     "entry": 43.3,
+     "stop": 43.71,
+     "target": 42.56,
+     "atr": 0.41,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.2,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": true,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "DPF",
