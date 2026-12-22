@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:45:38+08:00",
+ "updated": "2026-12-22T11:46:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -29,7 +29,7 @@
    "prev_vol_lots": 8604,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "QEF",
@@ -43,7 +43,7 @@
    "prev_vol_lots": 20219,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "DQF",
@@ -71,7 +71,7 @@
    "prev_vol_lots": 3341,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "CHF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 45889,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "CYF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 43057,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "DIF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 8590,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "PLF",
@@ -183,7 +183,7 @@
    "prev_vol_lots": 20124,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "UHF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 77884,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "OZF",
@@ -225,7 +225,7 @@
    "prev_vol_lots": 17246,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "CLF",
@@ -239,7 +239,7 @@
    "prev_vol_lots": 135056,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "QGF",
@@ -267,7 +267,7 @@
    "prev_vol_lots": 28879,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "QMF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 73889,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "QRF",
@@ -309,7 +309,7 @@
    "prev_vol_lots": 3420,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "QHF",
@@ -323,7 +323,7 @@
    "prev_vol_lots": 2330,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "KGF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 47768,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 11
+   "day_bars": 12
   }
  ],
  "signals": [
@@ -398,6 +398,67 @@
    ],
    "notify_price": 88.1,
    "deviation_atr": 0.147,
+   "no_chase": false,
+   "notify_time": "09:47:33",
+   "no_chase_r": -1.0
+  },
+  {
+   "code": "QEF",
+   "name": "小型國巨期貨",
+   "sym": "2327",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "10:00",
+   "entry": 356.0,
+   "stop": 352.26,
+   "target": 362.74,
+   "atr": 3.74,
+   "status": "stop",
+   "exit_time": "10:15",
+   "exit_price": 352.26,
+   "r": -1.0,
+   "atr_tick": 11.7,
+   "prev_week_high": 363.0,
+   "prev_week_low": 301.0,
+   "big_tf_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
+   "code": "QEF",
+   "name": "小型國巨期貨",
+   "sym": "2327",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "09:46",
+   "entry": 355.5,
+   "stop": 351.78,
+   "target": 362.2,
+   "atr": 3.72,
+   "status": "stop",
+   "exit_time": "10:23",
+   "exit_price": 351.78,
+   "r": -1.0,
+   "atr_tick": 11.7,
+   "prev_week_high": 363.0,
+   "prev_week_low": 301.0,
+   "big_tf_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 356.5,
+   "deviation_atr": 0.269,
    "no_chase": false,
    "notify_time": "09:47:33",
    "no_chase_r": -1.0
@@ -981,6 +1042,56 @@
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
    "big_tf_aligned": true,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "entry_time": "09:45",
+   "entry": 33.55,
+   "stop": 33.81,
+   "target": 33.08,
+   "atr": 0.26,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.1,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:34",
+   "entry_time": "09:35",
+   "entry": 33.75,
+   "stop": 34.01,
+   "target": 33.29,
+   "atr": 0.26,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.1,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1945,6 +2056,67 @@
      "no_chase_r": -1.0
     },
     {
+     "code": "QEF",
+     "name": "小型國巨期貨",
+     "sym": "2327",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "10:00",
+     "entry": 356.0,
+     "stop": 352.26,
+     "target": 362.74,
+     "atr": 3.74,
+     "status": "stop",
+     "exit_time": "10:15",
+     "exit_price": 352.26,
+     "r": -1.0,
+     "atr_tick": 11.7,
+     "prev_week_high": 363.0,
+     "prev_week_low": 301.0,
+     "big_tf_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "QEF",
+     "name": "小型國巨期貨",
+     "sym": "2327",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "09:46",
+     "entry": 355.5,
+     "stop": 351.78,
+     "target": 362.2,
+     "atr": 3.72,
+     "status": "stop",
+     "exit_time": "10:23",
+     "exit_price": 351.78,
+     "r": -1.0,
+     "atr_tick": 11.7,
+     "prev_week_high": 363.0,
+     "prev_week_low": 301.0,
+     "big_tf_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 356.5,
+     "deviation_atr": 0.269,
+     "no_chase": false,
+     "notify_time": "09:47:33",
+     "no_chase_r": -1.0
+    },
+    {
      "code": "DQF",
      "name": "群創期貨",
      "sym": "3481",
@@ -2529,6 +2701,56 @@
      ]
     },
     {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "entry_time": "09:45",
+     "entry": 33.55,
+     "stop": 33.81,
+     "target": 33.08,
+     "atr": 0.26,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.1,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:34",
+     "entry_time": "09:35",
+     "entry": 33.75,
+     "stop": 34.01,
+     "target": 33.29,
+     "atr": 0.26,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.1,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
      "code": "QMF",
      "name": "小型上銀期貨",
      "sym": "2049",
@@ -2695,54 +2917,54 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 20,
+    "trades": 21,
     "wins": 8,
-    "total_r": -1.41,
-    "avg_r": -0.07
+    "total_r": -2.41,
+    "avg_r": -0.115
    },
    "A": {
-    "trades": 15,
+    "trades": 16,
     "wins": 5,
-    "total_r": -2.35,
-    "avg_r": -0.157
+    "total_r": -3.35,
+    "avg_r": -0.209
    },
    "B": {
-    "trades": 16,
+    "trades": 17,
     "wins": 7,
-    "total_r": 1.32,
-    "avg_r": 0.083
+    "total_r": 0.32,
+    "avg_r": 0.019
    },
    "AB": {
-    "trades": 13,
+    "trades": 14,
     "wins": 5,
-    "total_r": -0.35,
-    "avg_r": -0.027
+    "total_r": -1.35,
+    "avg_r": -0.096
    }
   },
   "HYB": {
    "BASE": {
-    "trades": 25,
+    "trades": 26,
     "wins": 9,
-    "total_r": -3.47,
-    "avg_r": -0.139
+    "total_r": -4.47,
+    "avg_r": -0.172
    },
    "A": {
-    "trades": 18,
+    "trades": 19,
     "wins": 6,
-    "total_r": -2.54,
-    "avg_r": -0.141
+    "total_r": -3.54,
+    "avg_r": -0.186
    },
    "B": {
-    "trades": 23,
+    "trades": 24,
     "wins": 8,
-    "total_r": -3.01,
-    "avg_r": -0.131
+    "total_r": -4.01,
+    "avg_r": -0.167
    },
    "AB": {
-    "trades": 18,
+    "trades": 19,
     "wins": 6,
-    "total_r": -2.54,
-    "avg_r": -0.141
+    "total_r": -3.54,
+    "avg_r": -0.186
    }
   },
   "MOM": {
@@ -2762,10 +2984,10 @@
      "avg_r": 1.65
     },
     "not_aligned": {
-     "trades": 17,
+     "trades": 18,
      "wins": 5,
-     "total_r": -6.36,
-     "avg_r": -0.374
+     "total_r": -7.36,
+     "avg_r": -0.409
     }
    },
    "HYB": {
@@ -2776,10 +2998,10 @@
      "avg_r": 0.4
     },
     "not_aligned": {
-     "trades": 23,
+     "trades": 24,
      "wins": 8,
-     "total_r": -4.27,
-     "avg_r": -0.186
+     "total_r": -5.27,
+     "avg_r": -0.22
     }
    },
    "MOM": {
@@ -2801,20 +3023,20 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 9,
-    "settled": 8,
+    "recorded": 10,
+    "settled": 9,
     "avg_deviation_atr": 0.275,
     "over_threshold": 3,
-    "total_r": -5.2,
-    "no_chase_total_r": -2.2
+    "total_r": -6.2,
+    "no_chase_total_r": -3.2
    },
    "cumulative": {
-    "recorded": 9,
-    "settled": 8,
+    "recorded": 10,
+    "settled": 9,
     "avg_deviation_atr": 0.275,
     "over_threshold": 3,
-    "total_r": -5.2,
-    "no_chase_total_r": -2.2
+    "total_r": -6.2,
+    "no_chase_total_r": -3.2
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   }
