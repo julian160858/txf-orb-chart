@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:44:37+08:00",
+ "updated": "2026-12-22T09:45:37+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -43,7 +43,7 @@
    "prev_vol_lots": 20219,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DQF",
@@ -57,7 +57,7 @@
    "prev_vol_lots": 67594,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QSF",
@@ -99,7 +99,7 @@
    "prev_vol_lots": 45889,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CYF",
@@ -183,7 +183,7 @@
    "prev_vol_lots": 20124,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "UHF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 77884,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "OZF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 9154,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DPF",
@@ -375,6 +375,26 @@
    "no_chase_r": null
   },
   {
+   "code": "QSF",
+   "name": "小型南電期貨",
+   "sym": "8046",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 11.9,
+   "prev_week_high": 559.0,
+   "prev_week_low": 435.5,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
    "code": "CHF",
    "name": "友達期貨",
    "sym": "2409",
@@ -432,6 +452,26 @@
    "no_chase": true,
    "notify_time": "09:40:33",
    "no_chase_r": null
+  },
+  {
+   "code": "CYF",
+   "name": "南亞科期貨",
+   "sym": "2408",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 10.6,
+   "prev_week_high": 322.0,
+   "prev_week_low": 260.0,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
   },
   {
    "code": "CYF",
@@ -536,6 +576,23 @@
    "code": "CLF",
    "name": "兆豐金期貨",
    "sym": "2886",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 6.2,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:37",
@@ -552,6 +609,23 @@
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
    "big_tf_aligned": true,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 6.1,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": null,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -581,6 +655,43 @@
    "groups": [
     "BASE"
    ]
+  },
+  {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 8.1,
+   "prev_week_high": 352.5,
+   "prev_week_low": 260.5,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "strategy": "MOM",
+   "direction": "long",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 8.1,
+   "prev_week_high": 352.5,
+   "prev_week_low": 260.5,
+   "big_tf_aligned": null,
+   "groups": [
+    "OBS"
+   ],
+   "market_aligned": null
   },
   {
    "code": "QMF",
@@ -619,6 +730,23 @@
    "code": "DEF",
    "name": "永豐金期貨",
    "sym": "2890",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 6.9,
+   "prev_week_high": 37.45,
+   "prev_week_low": 33.05,
+   "big_tf_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "DEF",
+   "name": "永豐金期貨",
+   "sym": "2890",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:35",
@@ -639,6 +767,23 @@
    "groups": [
     "BASE"
    ]
+  },
+  {
+   "code": "KGF",
+   "name": "啟碁期貨",
+   "sym": "6285",
+   "strategy": "MOM",
+   "direction": "long",
+   "signal_time": "09:30",
+   "status": "no_entry_bar",
+   "atr_tick": 6.2,
+   "prev_week_high": 265.0,
+   "prev_week_low": 196.5,
+   "big_tf_aligned": null,
+   "groups": [
+    "OBS"
+   ],
+   "market_aligned": null
   }
  ],
  "history": [
@@ -1410,6 +1555,26 @@
      "no_chase_r": null
     },
     {
+     "code": "QSF",
+     "name": "小型南電期貨",
+     "sym": "8046",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 11.9,
+     "prev_week_high": 559.0,
+     "prev_week_low": 435.5,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
      "code": "CHF",
      "name": "友達期貨",
      "sym": "2409",
@@ -1467,6 +1632,26 @@
      "no_chase": true,
      "notify_time": "09:40:33",
      "no_chase_r": null
+    },
+    {
+     "code": "CYF",
+     "name": "南亞科期貨",
+     "sym": "2408",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 10.6,
+     "prev_week_high": 322.0,
+     "prev_week_low": 260.0,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
     },
     {
      "code": "CYF",
@@ -1571,6 +1756,23 @@
      "code": "CLF",
      "name": "兆豐金期貨",
      "sym": "2886",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 6.2,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:37",
@@ -1587,6 +1789,23 @@
      "prev_week_high": 47.9,
      "prev_week_low": 44.75,
      "big_tf_aligned": true,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 6.1,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": null,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -1616,6 +1835,43 @@
      "groups": [
       "BASE"
      ]
+    },
+    {
+     "code": "QMF",
+     "name": "小型上銀期貨",
+     "sym": "2049",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 8.1,
+     "prev_week_high": 352.5,
+     "prev_week_low": 260.5,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "QMF",
+     "name": "小型上銀期貨",
+     "sym": "2049",
+     "strategy": "MOM",
+     "direction": "long",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 8.1,
+     "prev_week_high": 352.5,
+     "prev_week_low": 260.5,
+     "big_tf_aligned": null,
+     "groups": [
+      "OBS"
+     ],
+     "market_aligned": null
     },
     {
      "code": "QMF",
@@ -1654,6 +1910,23 @@
      "code": "DEF",
      "name": "永豐金期貨",
      "sym": "2890",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 6.9,
+     "prev_week_high": 37.45,
+     "prev_week_low": 33.05,
+     "big_tf_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "DEF",
+     "name": "永豐金期貨",
+     "sym": "2890",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:35",
@@ -1674,6 +1947,23 @@
      "groups": [
       "BASE"
      ]
+    },
+    {
+     "code": "KGF",
+     "name": "啟碁期貨",
+     "sym": "6285",
+     "strategy": "MOM",
+     "direction": "long",
+     "signal_time": "09:30",
+     "status": "no_entry_bar",
+     "atr_tick": 6.2,
+     "prev_week_high": 265.0,
+     "prev_week_low": 196.5,
+     "big_tf_aligned": null,
+     "groups": [
+      "OBS"
+     ],
+     "market_aligned": null
     }
    ]
   }
