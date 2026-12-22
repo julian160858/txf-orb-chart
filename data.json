@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:15:36+08:00",
+ "updated": "2026-12-22T10:16:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -15,7 +15,7 @@
    "prev_vol_lots": 85537,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "PUF",
@@ -57,7 +57,7 @@
    "prev_vol_lots": 67594,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QSF",
@@ -85,7 +85,7 @@
    "prev_vol_lots": 91586,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QZF",
@@ -141,7 +141,7 @@
    "prev_vol_lots": 8590,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "PLF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 77884,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "OZF",
@@ -225,7 +225,7 @@
    "prev_vol_lots": 17246,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CLF",
@@ -239,7 +239,7 @@
    "prev_vol_lots": 135056,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QGF",
@@ -253,7 +253,7 @@
    "prev_vol_lots": 9154,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DPF",
@@ -281,7 +281,7 @@
    "prev_vol_lots": 24367,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DEF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 73889,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QRF",
@@ -309,7 +309,7 @@
    "prev_vol_lots": 3420,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QHF",
@@ -323,7 +323,7 @@
    "prev_vol_lots": 2330,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "KGF",
@@ -337,7 +337,7 @@
    "prev_vol_lots": 47768,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 5
+   "day_bars": 6
   }
  ],
  "signals": [
@@ -592,11 +592,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "10:00",
-   "status": "no_entry_bar",
+   "entry_time": "10:15",
+   "entry": 22.75,
+   "stop": 22.51,
+   "target": 23.18,
+   "atr": 0.24,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.4,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1186,10 +1194,10 @@
    "stop": 33.64,
    "target": 32.83,
    "atr": 0.29,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:16",
+   "exit_price": 33.64,
+   "r": -1.0,
    "atr_tick": 6.9,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
@@ -2211,11 +2219,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "10:00",
-     "status": "no_entry_bar",
+     "entry_time": "10:15",
+     "entry": 22.75,
+     "stop": 22.51,
+     "target": 23.18,
+     "atr": 0.24,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.4,
      "prev_week_high": 23.8,
      "prev_week_low": 19.65,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -2805,10 +2821,10 @@
      "stop": 33.64,
      "target": 32.83,
      "atr": 0.29,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:16",
+     "exit_price": 33.64,
+     "r": -1.0,
      "atr_tick": 6.9,
      "prev_week_high": 37.45,
      "prev_week_low": 33.05,
@@ -2875,10 +2891,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 15,
+    "trades": 16,
     "wins": 9,
-    "total_r": 6.53,
-    "avg_r": 0.435
+    "total_r": 5.53,
+    "avg_r": 0.346
    },
    "A": {
     "trades": 11,
@@ -2930,10 +2946,10 @@
      "avg_r": 0.4
     },
     "not_aligned": {
-     "trades": 13,
+     "trades": 14,
      "wins": 8,
-     "total_r": 5.73,
-     "avg_r": 0.441
+     "total_r": 4.73,
+     "avg_r": 0.338
     }
    },
    "MOM": {
