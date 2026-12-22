@@ -398,6 +398,9 @@
       #tab-flow .sub,#tab-dealer .sub{color:var(--dim);font-size:0.875rem;line-height:1.7}
       #tab-flow section,#tab-dealer section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem;margin:1rem 0 0}
       #tab-flow canvas,#tab-dealer canvas{width:100%;display:block}
+      #dealerChart{height:340px}
+      #dealerGex{height:180px}
+      #dealerOi{height:160px}
       #tab-flow .flow-big,#tab-dealer .flow-big{font-size:1.75rem;font-weight:800}
       #tab-flow .flow-grid,#tab-dealer .flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:0.75rem;margin-top:0.75rem}
       #tab-flow .flow-card,#tab-dealer .flow-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;color:var(--dim);line-height:1.6}
@@ -518,10 +521,10 @@
 <button type="button" class="tab-btn active" id="dealerNear" style="flex:0 1 auto;padding:0.4rem 0.9rem">近看（現價附近）</button>
 <button type="button" class="tab-btn" id="dealerFull" style="flex:0 1 auto;padding:0.4rem 0.9rem">全範圍</button>
 <span class="sub">橫軸＝結算點位，縱軸＝莊家損益（億）；曲線在 0 以上＝莊家賺錢</span></div>
-<canvas id="dealerChart" height="380"></canvas>
+<canvas id="dealerChart" height="340"></canvas>
 <div class="sub" style="margin-top:0.75rem">GEX（莊家 gamma 曝險）：<b>正 GEX＝莊家避險壓抑波動（漲賣跌買），負 GEX＝放大波動（漲追買跌追賣）</b>；Gamma Flip 是正負交界。符號採市場慣例 call 正、put 負，與損益圖假設不同，僅供參考。</div>
-<canvas id="dealerGex" height="190"></canvas>
-<canvas id="dealerOi" height="140"></canvas>
+<canvas id="dealerGex" height="180"></canvas>
+<canvas id="dealerOi" height="160"></canvas>
 <div class="flow-grid" id="dealerCards2"></div>
 </section></main>
 <footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
@@ -2064,13 +2067,27 @@ window.flowRefresh=refresh;refresh();setInterval(refresh,60000);
 </script>
 <script>
 (function(){
-let D=null,idx=0,spot=null,rangeMode='near';
+let D=null,idx=0,spot=null,spotTime=null,rangeMode='near';
 const $=id=>document.getElementById(id);
 const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=v=>(v>=0?'+':'')+fmt(v);
 function setup(cv){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
- cv.width=r.width*dpr;cv.height=cv.getAttribute('height')*dpr;
- const c=cv.getContext('2d');c.scale(dpr,dpr);return[c,r.width,+cv.getAttribute('height')];}
+ const H=cv.clientHeight||+cv.getAttribute('height');
+ cv.width=r.width*dpr;cv.height=H*dpr;
+ const c=cv.getContext('2d');c.scale(dpr,dpr);return[c,r.width,H];}
+function spotLabel(){
+ if(spot==null)return '—';
+ let t='';
+ if(spotTime){const d=new Date((spotTime+8*3600)*1000);
+  t='（'+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' 更新，延遲約1分鐘）';}
+ return fmt(spot)+t;
+}
+function sessionLabel(){
+ const d=new Date(Date.now()+8*3600*1000),m=d.getUTCHours()*60+d.getUTCMinutes();
+ if(m>=525&&m<825)return '日盤';
+ if(m>=900||m<300)return '夜盤';
+ return '休市（最後成交）';
+}
 function pill(c,text,x,y,color,W){
  c.font='bold 12.5px sans-serif';const w=c.measureText(text).width+14;
  x=Math.min(Math.max(x,54),W-8-w);
@@ -2099,7 +2116,7 @@ function draw(){
   (spot?'；現價 '+fmt(spot)+' 在'+(inIv?'區間內':'區間外')+'，距最大點 '+sgn(spot-maxPain)+' 點':'');
  const card=(t,v)=>'<div class="flow-card">'+t+'<b>'+v+'</b></div>';
  $('dealerCards').innerHTML=
-  card('台指期現價',spot?fmt(spot):'—')+
+  card('台指期現價（'+sessionLabel()+'）',spotLabel())+
   card('莊家賺錢區間',ivText)+
   card('最大賺錢位置',fmt(maxPain)+'（'+sgn(maxPnl)+' 億）')+
   card('現價位置',edgeText)+
@@ -2183,7 +2200,7 @@ function draw(){
  if(spot!=null&&spot>=x0&&spot<=x1){
    c.strokeStyle='#0090ff';c.lineWidth=3;
    c.beginPath();c.moveTo(X(spot),T);c.lineTo(X(spot),H-B);c.stroke();
-   pill(c,'現價 '+fmt(spot),X(spot)-45,T+2,'#0071cc',W);
+   pill(c,'現價 '+fmt(spot)+(spotTime?' '+new Date((spotTime+8*3600)*1000).toISOString().slice(11,16):''),X(spot)-45,T+2,'#0071cc',W);
  }
  // GEX 副圖（同 x 範圍）
  const cvG=$('dealerGex'),[cg,WG,HG]=setup(cvG);
@@ -2244,15 +2261,21 @@ async function refresh(){
    `<button type="button" class="tab-btn${i===idx?' active':''}" data-i="${i}" style="flex:0 1 auto;padding:0.5rem 1rem">${s.label}</button>`).join('');
   $('dealerBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;refresh();});
  }catch(e){$('dealerMeta').textContent='dealer_data.json 載入失敗';}
- try{
-  const r=await fetch('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=1&symbol=TWF:TXF:FUTURES');
-  const j=await r.json();const c=j.data.c;spot=c[c.length-1];
- }catch(e){}
+ await refreshSpot();
  draw();
+}
+async function refreshSpot(){
+ try{
+  // 鉅亨台指期近月報價：同代碼含日盤（08:45–13:45）與夜盤（15:00–05:00），欄位6=最新價、200007=報價時間
+  const r=await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES?t='+Date.now());
+  const j=await r.json();const q=j.data&&j.data[0];
+  if(q&&q['6']!=null){spot=q['6'];spotTime=q['200007']||Math.floor(Date.now()/1000);}
+ }catch(e){}
+ if(D)draw();
 }
 $('dealerNear').onclick=()=>{rangeMode='near';$('dealerNear').classList.add('active');$('dealerFull').classList.remove('active');draw();};
 $('dealerFull').onclick=()=>{rangeMode='full';$('dealerFull').classList.add('active');$('dealerNear').classList.remove('active');draw();};
-window.dealerRefresh=refresh;refresh();setInterval(refresh,300000);
+window.dealerRefresh=refresh;refresh();setInterval(refresh,300000);setInterval(refreshSpot,30000);
 window.addEventListener('resize',draw);
 })();
 </script>
