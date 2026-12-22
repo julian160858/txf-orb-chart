@@ -507,16 +507,19 @@
 <footer>主圖：5 分 K 累計淨流估計（億，代理值）＋5/8/20MA；副圖：每根 5 分淨流。資料：鉅亨網加權指數／台指期 1 分 K，約延遲 1 分鐘，每 60 秒更新。櫃買指數與漲跌家數無穩定公開來源，本頁未提供。研究用途，非投資建議。</footer>
       </div>
       <div id="tab-dealer" hidden>
-<header><h1>莊家損益（選擇權 call/put 曲線，近似版）</h1>
-<div class="sub">假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。<br><span id="dealerMeta">載入中…</span></div></header>
+<header><h1>莊家損益與 GEX（近似版）</h1>
+<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。<br><span id="dealerMeta">載入中…</span></div></header>
 <main><section>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
-<div class="flow-big" id="dealerBig">—</div>
+<div class="flow-big" id="dealerBig" style="font-size:1.25rem;line-height:1.6">—</div>
+<div class="flow-grid" id="dealerCards" style="margin-bottom:0.75rem"></div>
 <canvas id="dealerChart" height="360"></canvas>
+<div class="sub" style="margin-top:0.75rem">GEX（莊家 gamma 曝險）：<b>正 GEX＝莊家避險壓抑波動（漲賣跌買），負 GEX＝放大波動（漲追買跌追賣）</b>；Gamma Flip 是正負交界。符號採市場慣例 call 正、put 負，與損益圖假設不同，僅供參考。</div>
+<canvas id="dealerGex" height="190"></canvas>
 <canvas id="dealerOi" height="140"></canvas>
-<div class="flow-grid" id="dealerCards"></div>
+<div class="flow-grid" id="dealerCards2"></div>
 </section></main>
-<footer>主圖：莊家損益（億）vs 結算點位——總損益（粗線）、call 損益（紅）、put 損益（綠）、零軸、Max Pain（虛線）、台指期現價（藍虛線，約延遲 1 分鐘）。副圖：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
+<footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、總損益（粗線）、call 損益（紅）、put 損益（綠）、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
       </div>
     </main>
     <script>
@@ -2058,52 +2061,136 @@ window.flowRefresh=refresh;refresh();setInterval(refresh,60000);
 (function(){
 let D=null,idx=0,spot=null;
 const $=id=>document.getElementById(id);
-const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=v=>(v>=0?'+':'')+fmt(v);
 function setup(cv){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
  cv.width=r.width*dpr;cv.height=cv.getAttribute('height')*dpr;
  const c=cv.getContext('2d');c.scale(dpr,dpr);return[c,r.width,+cv.getAttribute('height')];}
 function draw(){
  if(!D)return;const s=D.series[idx];if(!s)return;
- $('dealerBig').textContent=s.label+'　Max Pain '+fmt(s.max_pain)+(spot?'　台指期 '+fmt(spot):'');
+ const cur=s.curve;
+ const maxPt=cur.reduce((a,p)=>p[3]>a[3]?p:a,cur[0]);
+ const maxPain=s.max_pain!=null?s.max_pain:maxPt[0];
+ const maxPnl=s.max_pnl!=null?s.max_pnl:maxPt[3];
+ const intervals=s.profit_intervals||[];
+ const ivText=intervals.length?intervals.map(iv=>fmt(iv[0])+'–'+fmt(iv[1])).join('、'):'無（全區間虧損）';
+ const inIv=spot!=null&&intervals.some(iv=>spot>=iv[0]&&spot<=iv[1]);
+ let edgeText='—';
+ if(spot!=null&&intervals.length){
+   if(inIv){const iv=intervals.find(iv=>spot>=iv[0]&&spot<=iv[1]);
+     edgeText='區間內（距上緣 '+fmt(iv[1]-spot)+' 點、距下緣 '+fmt(spot-iv[0])+' 點）';}
+   else{const d=Math.min(...intervals.flatMap(iv=>[Math.abs(spot-iv[0]),Math.abs(spot-iv[1])]));
+     edgeText='區間外（距最近邊界 '+fmt(d)+' 點）';}
+ }
+ const gex=s.gex_total,flip=s.gamma_flip;
+ $('dealerBig').innerHTML=s.label+'（到期 '+(s.expiry||'—')+'）：莊家在 <span style="color:#30a46c">'+ivText+'</span> 賺錢，'+
+  '最大賺錢點 <span style="color:#8e4ec6">'+fmt(maxPain)+'（'+sgn(maxPnl)+' 億）</span>'+
+  (spot?'；現價 '+fmt(spot)+' 在'+(inIv?'區間內':'區間外')+'，距最大點 '+sgn(spot-maxPain)+' 點':'');
+ const card=(t,v)=>'<div class="flow-card">'+t+'<b>'+v+'</b></div>';
  $('dealerCards').innerHTML=
-  `<div class="flow-card">Call 未平倉<b>${fmt(s.oi_call)}</b></div>`+
-  `<div class="flow-card">Put 未平倉<b>${fmt(s.oi_put)}</b></div>`+
-  `<div class="flow-card">P/C 未平倉比<b>${s.pc_oi_ratio}%</b></div>`+
-  `<div class="flow-card">P/C 成交量比<b>${s.pc_vol_ratio}%</b></div>`;
+  card('台指期現價',spot?fmt(spot):'—')+
+  card('莊家賺錢區間',ivText)+
+  card('最大賺錢位置',fmt(maxPain)+'（'+sgn(maxPnl)+' 億）')+
+  card('現價位置',edgeText)+
+  card('GEX 總量',(gex==null?'—':sgn(gex)+' 億/1%'+(gex>=0?'（正，壓波動）':'（負，放大波動）')))+
+  card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+' 點）':''):'無交界');
+ $('dealerCards2').innerHTML=
+  card('Call 未平倉',fmt(s.oi_call))+card('Put 未平倉',fmt(s.oi_put))+
+  card('P/C 未平倉比',s.pc_oi_ratio+'%')+card('P/C 成交量比',s.pc_vol_ratio+'%');
  const cv=$('dealerChart'),[c,W,H]=setup(cv);
  const dark=document.documentElement.dataset.theme==='dark';
  const fg=dark?'#e8e8e8':'#222',grid=dark?'#444':'#ddd';
- const cur=s.curve,x0=cur[0][0],x1=cur[cur.length-1][0];
+ let x0=cur[0][0],x1=cur[cur.length-1][0];
+ if(spot){x0=Math.min(x0,spot-200);x1=Math.max(x1,spot+200);}
  let y0=1e9,y1=-1e9;cur.forEach(p=>{for(let i=1;i<4;i++){y0=Math.min(y0,p[i]);y1=Math.max(y1,p[i]);}});
  const pad=(y1-y0)*0.08;y0-=pad;y1+=pad;
- const L=52,R=8,T=10,B=26,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ const L=52,R=8,T=26,B=26,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
  c.clearRect(0,0,W,H);c.font='11px sans-serif';
+ for(let i=0;i<cur.length-1;i++){
+   const a=cur[i],b=cur[i+1];
+   c.fillStyle=(a[3]+b[3])>0?'rgba(48,164,108,0.16)':'rgba(229,72,77,0.13)';
+   c.fillRect(X(a[0]),T,Math.max(1,X(b[0])-X(a[0])),H-T-B);
+ }
  c.strokeStyle=grid;c.fillStyle=fg;
  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillText(v.toFixed(0)+'億',4,y+4);}
- for(let v=Math.ceil(x0/500)*500;v<=x1;v+=500){c.fillText(fmt(v),X(v)-16,H-8);}
- // zero axis
+ const step=(x1-x0)>5000?1000:500;
+ for(let v=Math.ceil(x0/step)*step;v<=x1;v+=step){c.fillText(fmt(v),X(v)-16,H-8);}
  c.strokeStyle=fg;c.lineWidth=1.2;c.beginPath();c.moveTo(L,Y(0));c.lineTo(W-R,Y(0));c.stroke();
  const line=(col,ci,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();
    cur.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[ci])):c.moveTo(X(p[0]),Y(p[ci])));c.stroke();};
- line('#e5484d',1,1.4);line('#30a46c',2,1.4);line(dark?'#ffd60a':'#b58900',3,2.6);
- const vline=(v,col,label)=>{if(v<x0||v>x1)return;c.strokeStyle=col;c.setLineDash([5,4]);
+ line('#e5484d',1,1.2);line('#30a46c',2,1.2);line(dark?'#ffd60a':'#b58900',3,2.8);
+ c.font='bold 11px sans-serif';
+ intervals.forEach(iv=>{iv.forEach(v=>{
+   c.strokeStyle='#30a46c';c.setLineDash([4,3]);c.lineWidth=1.4;
    c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),H-B);c.stroke();c.setLineDash([]);
-   c.fillStyle=col;c.fillText(label,X(v)+3,T+12);c.fillStyle=fg;};
- vline(s.max_pain,'#8e4ec6','Max Pain '+fmt(s.max_pain));
- if(spot)vline(spot,'#0090ff','現價 '+fmt(spot));
- c.fillStyle='#e5484d';c.fillText('call 損益',L+6,T+12);
- c.fillStyle='#30a46c';c.fillText('put 損益',L+70,T+12);
- c.fillStyle=dark?'#ffd60a':'#b58900';c.fillText('總損益',L+134,T+12);
- // OI bars
+   c.fillStyle='#30a46c';
+   const tx=Math.min(Math.max(X(v)-20,L),W-R-44);
+   c.fillText(fmt(v),tx,T-6);
+ });});
+ const mx=X(maxPain),my=Y(maxPnl);
+ c.strokeStyle='#8e4ec6';c.setLineDash([5,4]);c.lineWidth=1.6;
+ c.beginPath();c.moveTo(mx,T);c.lineTo(mx,H-B);c.stroke();c.setLineDash([]);
+ c.fillStyle='#8e4ec6';c.beginPath();c.arc(mx,my,6,0,7);c.fill();
+ c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+ c.font='bold 13px sans-serif';
+ const mlabel='★最大賺錢 '+fmt(maxPain)+'（'+sgn(maxPnl)+'億）';
+ const mtx=Math.min(Math.max(mx-70,L),W-R-c.measureText(mlabel).width-4);
+ c.fillStyle='#8e4ec6';c.fillText(mlabel,mtx,Math.max(T+14,my-14));
+ if(spot){
+   c.strokeStyle='#0090ff';c.lineWidth=2.6;
+   c.beginPath();c.moveTo(X(spot),T);c.lineTo(X(spot),H-B);c.stroke();
+   c.font='bold 13px sans-serif';c.fillStyle='#0090ff';
+   const slabel='現價 '+fmt(spot);
+   const stx=Math.min(Math.max(X(spot)+5,L),W-R-c.measureText(slabel).width-4);
+   c.fillText(slabel,stx,T+14);
+ }
+ c.font='11px sans-serif';
+ c.fillStyle='#30a46c';c.fillText('綠底=莊家賺錢',L+6,H-B-6);
+ c.fillStyle='#e5484d';c.fillText('紅底=莊家虧錢',L+96,H-B-6);
+ c.fillStyle=dark?'#ffd60a':'#b58900';c.fillText('總損益',L+186,H-B-6);
+ const cvG=$('dealerGex'),[cg,WG,HG]=setup(cvG);
+ cg.clearRect(0,0,WG,HG);cg.font='11px sans-serif';cg.fillStyle=fg;
+ const gexRows=(s.gex_by_strike||[]).filter(o=>o[0]>=x0&&o[0]<=x1);
+ if(gexRows.length){
+   const gmax=Math.max(...gexRows.map(o=>Math.abs(o[1])),0.01);
+   const GT=22,GB=20,gy=v=>GT+(gmax-v)/(2*gmax)*(HG-GT-GB);
+   cg.fillText('各履約價 GEX（億/指數1%）綠=正（壓波動）紅=負（放大波動）',L,13);
+   cg.strokeStyle=fg;cg.lineWidth=1.2;cg.beginPath();cg.moveTo(L,gy(0));cg.lineTo(WG-R,gy(0));cg.stroke();
+   const bw=Math.max(2,(WG-L-R)/Math.max(gexRows.length,1)-1);
+   gexRows.forEach(o=>{
+     cg.fillStyle=o[1]>=0?'rgba(48,164,108,0.85)':'rgba(229,72,77,0.85)';
+     const y=gy(o[1]);
+     cg.fillRect(X(o[0])-bw/2,Math.min(y,gy(0)),bw,Math.max(1,Math.abs(gy(0)-y)));
+   });
+   cg.fillStyle=fg;
+   for(let v=Math.ceil(x0/step)*step;v<=x1;v+=step){cg.fillText(fmt(v),X(v)-16,HG-6);}
+   if(flip&&flip>=x0&&flip<=x1){
+     cg.strokeStyle='#8e4ec6';cg.setLineDash([5,4]);cg.lineWidth=1.8;
+     cg.beginPath();cg.moveTo(X(flip),GT);cg.lineTo(X(flip),HG-GB);cg.stroke();cg.setLineDash([]);
+     cg.font='bold 12px sans-serif';cg.fillStyle='#8e4ec6';
+     const fl='Gamma Flip '+fmt(flip);
+     cg.fillText(fl,Math.min(Math.max(X(flip)+5,L),WG-R-cg.measureText(fl).width-4),GT+13);
+   }
+   if(spot){
+     cg.strokeStyle='#0090ff';cg.lineWidth=2.4;
+     cg.beginPath();cg.moveTo(X(spot),GT);cg.lineTo(X(spot),HG-GB);cg.stroke();
+     cg.font='bold 12px sans-serif';cg.fillStyle='#0090ff';
+     const sl='現價 '+fmt(spot);
+     cg.fillText(sl,Math.min(Math.max(X(spot)+5,L),WG-R-cg.measureText(sl).width-4),HG-GB-6);
+   }
+ }else{
+   cg.fillText('GEX 資料待下次盤後更新產生',L,20);
+ }
  const cv2=$('dealerOi'),[c2,W2,H2]=setup(cv2);
  const oi=s.oi_by_strike.filter(o=>o[0]>=x0&&o[0]<=x1);
- const mx=Math.max(...oi.map(o=>Math.max(o[1],o[2])),1);
- const bw=Math.max(2,(W2-L-R)/Math.max(oi.length,1)/2-1);
+ const mx2=Math.max(...oi.map(o=>Math.max(o[1],o[2])),1);
+ const bw2=Math.max(2,(W2-L-R)/Math.max(oi.length,1)/2-1);
  c2.clearRect(0,0,W2,H2);c2.font='11px sans-serif';c2.fillStyle=fg;
  c2.fillText('未平倉量 call(紅)/put(綠)',L,12);
  oi.forEach(o=>{const x=X(o[0]);
-   c2.fillStyle='#e5484d';const h1=o[1]/mx*(H2-36);c2.fillRect(x-bw,H2-18-h1,bw,h1);
-   c2.fillStyle='#30a46c';const h2=o[2]/mx*(H2-36);c2.fillRect(x,H2-18-h2,bw,h2);});
+   c2.fillStyle='#e5484d';const h1=o[1]/mx2*(H2-36);c2.fillRect(x-bw2,H2-18-h1,bw2,h1);
+   c2.fillStyle='#30a46c';const h2=o[2]/mx2*(H2-36);c2.fillRect(x,H2-18-h2,bw2,h2);});
+ if(spot){c2.strokeStyle='#0090ff';c2.lineWidth=2;c2.beginPath();c2.moveTo(X(spot),16);c2.lineTo(X(spot),H2-18);c2.stroke();}
 }
 async function refresh(){
  try{
