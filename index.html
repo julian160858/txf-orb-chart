@@ -398,9 +398,11 @@
       #tab-flow .sub,#tab-dealer .sub{color:var(--dim);font-size:0.875rem;line-height:1.7}
       #tab-flow section,#tab-dealer section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem;margin:1rem 0 0}
       #tab-flow canvas,#tab-dealer canvas{width:100%;display:block}
-      #dealerChart{height:340px}
-      #dealerGex{height:180px}
-      #dealerOi{height:160px}
+      .dealer-chart-box{position:relative;width:100%;overflow:hidden}
+      .dealer-chart-box canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+      #dealerChartBox{height:340px!important}
+      #dealerGexBox{height:180px!important}
+      #dealerOiBox{height:160px!important}
       #tab-flow .flow-big,#tab-dealer .flow-big{font-size:1.75rem;font-weight:800}
       #tab-flow .flow-grid,#tab-dealer .flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:0.75rem;margin-top:0.75rem}
       #tab-flow .flow-card,#tab-dealer .flow-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.75rem 1rem;font-size:0.875rem;color:var(--dim);line-height:1.6}
@@ -511,7 +513,7 @@
       </div>
       <div id="tab-dealer" hidden>
 <header><h1>莊家損益與 GEX（近似版）</h1>
-<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。<br><span id="dealerMeta">載入中…</span></div></header>
+<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。<br><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
 <main><section>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
 <div class="flow-big" id="dealerBig" style="font-size:1.25rem;line-height:1.6">—</div>
@@ -521,10 +523,10 @@
 <button type="button" class="tab-btn active" id="dealerNear" style="flex:0 1 auto;padding:0.4rem 0.9rem">近看（現價附近）</button>
 <button type="button" class="tab-btn" id="dealerFull" style="flex:0 1 auto;padding:0.4rem 0.9rem">全範圍</button>
 <span class="sub">橫軸＝結算點位，縱軸＝莊家損益（億）；曲線在 0 以上＝莊家賺錢</span></div>
-<canvas id="dealerChart" height="340"></canvas>
+<div class="dealer-chart-box" id="dealerChartBox"><canvas id="dealerChart"></canvas></div>
 <div class="sub" style="margin-top:0.75rem">GEX（莊家 gamma 曝險）：<b>正 GEX＝莊家避險壓抑波動（漲賣跌買），負 GEX＝放大波動（漲追買跌追賣）</b>；Gamma Flip 是正負交界。符號採市場慣例 call 正、put 負，與損益圖假設不同，僅供參考。</div>
-<canvas id="dealerGex" height="180"></canvas>
-<canvas id="dealerOi" height="160"></canvas>
+<div class="dealer-chart-box" id="dealerGexBox"><canvas id="dealerGex"></canvas></div>
+<div class="dealer-chart-box" id="dealerOiBox"><canvas id="dealerOi"></canvas></div>
 <div class="flow-grid" id="dealerCards2"></div>
 </section></main>
 <footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
@@ -2071,10 +2073,13 @@ let D=null,idx=0,spot=null,spotTime=null,rangeMode='near';
 const $=id=>document.getElementById(id);
 const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=v=>(v>=0?'+':'')+fmt(v);
-function setup(cv){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
- const H=cv.clientHeight||+cv.getAttribute('height');
- cv.width=r.width*dpr;cv.height=H*dpr;
- const c=cv.getContext('2d');c.scale(dpr,dpr);return[c,r.width,H];}
+const DEALER_H={dealerChart:340,dealerGex:180,dealerOi:160};
+function setup(cv){const box=cv.parentElement,r=box.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ const H=DEALER_H[cv.id]||340,W=Math.max(280,r.width);
+ box.style.height=H+'px';
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ cv.style.width='100%';cv.style.height='100%';
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return[c,W,H];}
 function spotLabel(){
  if(spot==null)return '—';
  let t='';
@@ -2269,7 +2274,16 @@ async function refreshSpot(){
   // 鉅亨台指期近月報價：同代碼含日盤（08:45–13:45）與夜盤（15:00–05:00），欄位6=最新價、200007=報價時間
   const r=await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES?t='+Date.now());
   const j=await r.json();const q=j.data&&j.data[0];
-  if(q&&q['6']!=null){spot=q['6'];spotTime=q['200007']||Math.floor(Date.now()/1000);}
+  // 欄位6=最新價；用當日高(12)/低(13)做合理性檢查，異常時改抓1分K最後收盤交叉驗證
+  if(q&&q['6']!=null&&(!(q['12']&&q['13'])||(q['6']<=q['12']+50&&q['6']>=q['13']-50))){
+    spot=q['6'];spotTime=q['200007']||Math.floor(Date.now()/1000);
+  }else{
+    const now=Math.floor(Date.now()/1000);
+    const r2=await fetch('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=1&symbol=TWF:TXF:FUTURES&from='+(now-86400)+'&to='+now);
+    const j2=await r2.json();const cc=j2.data&&j2.data.c,tt=j2.data&&j2.data.t;
+    // 注意：鉅亨K線回傳時間為遞減，最後一筆是最舊的，必須取時間最大者
+    if(cc&&cc.length&&tt){let i=0;for(let k=1;k<tt.length;k++)if(cc[k]!=null&&tt[k]>tt[i])i=k;spot=cc[i];spotTime=tt[i];}
+  }
  }catch(e){}
  if(D)draw();
 }
