@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:18:37+08:00",
+ "updated": "2026-12-22T10:19:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -649,10 +649,10 @@
    "stop": 49.07,
    "target": 50.27,
    "atr": 0.43,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:18",
+   "exit_price": 49.07,
+   "r": -1.0,
    "atr_tick": 8.1,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
@@ -668,7 +668,7 @@
    "deviation_atr": 0.698,
    "no_chase": true,
    "notify_time": "09:40:33",
-   "no_chase_r": null
+   "no_chase_r": 0
   },
   {
    "code": "CYF",
@@ -743,10 +743,10 @@
    "stop": 62.99,
    "target": 64.97,
    "atr": 0.71,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:19",
+   "exit_price": 62.99,
+   "r": -1.0,
    "atr_tick": 9.5,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
@@ -762,7 +762,7 @@
    "deviation_atr": 0.282,
    "no_chase": false,
    "notify_time": "09:40:33",
-   "no_chase_r": null
+   "no_chase_r": -1.0
   },
   {
    "code": "PLF",
@@ -2276,10 +2276,10 @@
      "stop": 49.07,
      "target": 50.27,
      "atr": 0.43,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:18",
+     "exit_price": 49.07,
+     "r": -1.0,
      "atr_tick": 8.1,
      "prev_week_high": 50.8,
      "prev_week_low": 41.4,
@@ -2295,7 +2295,7 @@
      "deviation_atr": 0.698,
      "no_chase": true,
      "notify_time": "09:40:33",
-     "no_chase_r": null
+     "no_chase_r": 0
     },
     {
      "code": "CYF",
@@ -2370,10 +2370,10 @@
      "stop": 62.99,
      "target": 64.97,
      "atr": 0.71,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:19",
+     "exit_price": 62.99,
+     "r": -1.0,
      "atr_tick": 9.5,
      "prev_week_high": 64.8,
      "prev_week_low": 53.1,
@@ -2389,7 +2389,7 @@
      "deviation_atr": 0.282,
      "no_chase": false,
      "notify_time": "09:40:33",
-     "no_chase_r": null
+     "no_chase_r": -1.0
     },
     {
      "code": "PLF",
@@ -2891,28 +2891,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 16,
+    "trades": 18,
     "wins": 9,
-    "total_r": 5.53,
-    "avg_r": 0.346
+    "total_r": 3.53,
+    "avg_r": 0.196
    },
    "A": {
-    "trades": 11,
+    "trades": 13,
     "wins": 6,
-    "total_r": 4.46,
-    "avg_r": 0.405
+    "total_r": 2.46,
+    "avg_r": 0.189
    },
    "B": {
-    "trades": 14,
+    "trades": 16,
     "wins": 8,
-    "total_r": 5.99,
-    "avg_r": 0.428
+    "total_r": 3.99,
+    "avg_r": 0.249
    },
    "AB": {
-    "trades": 11,
+    "trades": 13,
     "wins": 6,
-    "total_r": 4.46,
-    "avg_r": 0.405
+    "total_r": 2.46,
+    "avg_r": 0.189
    }
   },
   "MOM": {
@@ -2946,10 +2946,10 @@
      "avg_r": 0.4
     },
     "not_aligned": {
-     "trades": 14,
+     "trades": 16,
      "wins": 8,
-     "total_r": 4.73,
-     "avg_r": 0.338
+     "total_r": 2.73,
+     "avg_r": 0.171
     }
    },
    "MOM": {
@@ -2972,19 +2972,19 @@
    "threshold": 0.3,
    "today": {
     "recorded": 10,
-    "settled": 2,
+    "settled": 4,
     "avg_deviation_atr": 0.275,
     "over_threshold": 3,
-    "total_r": 0.8,
-    "no_chase_total_r": 0.8
+    "total_r": -1.2,
+    "no_chase_total_r": -0.2
    },
    "cumulative": {
     "recorded": 10,
-    "settled": 2,
+    "settled": 4,
     "avg_deviation_atr": 0.275,
     "over_threshold": 3,
-    "total_r": 0.8,
-    "no_chase_total_r": 0.8
+    "total_r": -1.2,
+    "no_chase_total_r": -0.2
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   }
