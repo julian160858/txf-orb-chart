@@ -505,8 +505,8 @@
 <div class="sub">近似估計、非逐筆主動買賣：以加權指數 1 分 K 漲跌點數 × 0.2 億/點代理累計淨流，數字與付費 App 的全市場逐筆金流不同，僅看方向與轉折。同步指標，不比價格領先，當盤型地圖用、不要當訊號。<br><span id="flowMeta">載入中…</span></div></header>
 <main><section>
 <div class="flow-big" id="flowNow">—</div>
-<canvas id="flowChart" height="340"></canvas>
-<canvas id="flowSub" height="110"></canvas>
+<div class="dealer-chart-box" style="height:340px!important"><canvas id="flowChart" height="340" style="position:absolute;inset:0;width:100%;height:100%!important"></canvas></div>
+<div class="dealer-chart-box" style="height:110px!important"><canvas id="flowSub" height="110" style="position:absolute;inset:0;width:100%;height:100%!important"></canvas></div>
 <div class="flow-grid" id="flowCards"></div>
 </section></main>
 <footer>主圖：5 分 K 累計淨流估計（億，代理值）＋5/8/20MA；副圖：每根 5 分淨流。資料：鉅亨網加權指數／台指期 1 分 K，約延遲 1 分鐘，每 60 秒更新。櫃買指數與漲跌家數無穩定公開來源，本頁未提供。研究用途，非投資建議。</footer>
@@ -1996,15 +1996,15 @@ swLoad(); setInterval(swLoad,300000);
 (function(){
 const K=0.2; // 億/點代理係數
 const fmt=(v,d=1)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
-async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();}
+async function getJSON(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
 function ma(a,n,i){if(i<n-1)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=a[j];return s/n;}
 function draw(cv,bars,mas){
- const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.height;
- cv.width=W*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.parentElement.clientHeight||340;
+ cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
  const padL=8,padR=52,padT=10,padB=22,cw=W-padL-padR,ch=H-padT-padB;
  let lo=Infinity,hi=-Infinity;bars.forEach(b=>{lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
  lo=Math.min(lo,0);hi=Math.max(hi,0);const rg=(hi-lo)||1;lo-=rg*0.08;hi+=rg*0.08;
- const Y=v=>padT+(hi-v)/(hi-lo)*ch, n=Math.max(bars.length,54), bw=cw/n;
+ const Y=v=>padT+(hi-v)/(hi-lo)*ch, n=bars.length, bw=cw/n;
  x.strokeStyle='rgba(128,128,128,.5)';x.beginPath();x.moveTo(padL,Y(0));x.lineTo(padL+cw,Y(0));x.stroke();
  x.fillStyle='#888';x.font='11px sans-serif';
  x.fillText(fmt(hi,0)+'億',padL+cw+4,Y(hi)+4);x.fillText('0',padL+cw+4,Y(0)+4);x.fillText(fmt(lo,0)+'億',padL+cw+4,Y(lo)+4);
@@ -2012,7 +2012,7 @@ function draw(cv,bars,mas){
   x.strokeStyle=col;x.beginPath();x.moveTo(cx,Y(b.h));x.lineTo(cx,Y(b.l));x.stroke();
   x.fillStyle=col;const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
   x.fillRect(cx-bw*0.32,y1,Math.max(bw*0.64,1),Math.max(y2-y1,1));
-  if(i%12===0){const d=new Date((b.t+8*3600)*1000);x.fillStyle='#888';x.fillText(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'),cx-14,H-6);}
+  if(i%12===0||i===bars.length-1){const d=new Date((b.t+8*3600)*1000);x.fillStyle=i===bars.length-1?'#4da3ff':'#888';x.fillText(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'),Math.min(cx-14,padL+cw-34),H-6);}
  });
  [['#f5a623',5],['#9b7ede',8],['#e8e8e8',20]].forEach(([col,nn])=>{
   x.strokeStyle=col;x.lineWidth=1.4;x.beginPath();let started=false;
@@ -2021,10 +2021,10 @@ function draw(cv,bars,mas){
   x.stroke();x.lineWidth=1;});
 }
 function drawSub(cv,bars){
- const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.height;
- cv.width=W*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.parentElement.clientHeight||110;
+ cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
  const padL=8,padR=52,cw=W-padL-padR;let mx=1;bars.forEach(b=>mx=Math.max(mx,Math.abs(b.net)));
- const n=Math.max(bars.length,54),bw=cw/n,mid=H/2;
+ const n=bars.length,bw=cw/n,mid=H/2;
  x.strokeStyle='rgba(128,128,128,.5)';x.beginPath();x.moveTo(padL,mid);x.lineTo(padL+cw,mid);x.stroke();
  bars.forEach((b,i)=>{const cx=padL+bw*(i+0.5),h=b.net/mx*(H/2-6);
   x.fillStyle=b.net>=0?'#e5484d':'#30a46c';x.fillRect(cx-bw*0.32,mid-Math.max(h,0),Math.max(bw*0.64,1),Math.max(Math.abs(h),1));});
@@ -2064,7 +2064,7 @@ async function refresh(){
    card('最近5分淨流（代理）',(bars[bars.length-1].net>=0?'+':'')+fmt(bars[bars.length-1].net)+' 億');
  }catch(e){document.getElementById('flowMeta').textContent='資料抓取失敗，稍後自動重試（'+e.message+'）';}
 }
-window.flowRefresh=refresh;refresh();setInterval(refresh,60000);
+window.flowRefresh=refresh;refresh();setInterval(refresh,30000);window.addEventListener('resize',()=>{if(!document.getElementById('tab-flow').hidden)refresh();});
 })();
 </script>
 <script>
