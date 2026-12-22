@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:41:36+08:00",
+ "updated": "2026-12-22T09:42:36+08:00",
  "date": "2026-12-22",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -497,6 +497,31 @@
    "deviation_atr": 0.282,
    "no_chase": false,
    "notify_time": "09:40:33",
+   "no_chase_r": null
+  },
+  {
+   "code": "OLF",
+   "name": "小型大立光期貨",
+   "sym": "3008",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:41",
+   "status": "no_entry_bar",
+   "atr_tick": 13.3,
+   "prev_week_high": 4455.0,
+   "prev_week_low": 3650.0,
+   "big_tf_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
    "no_chase_r": null
   },
   {
@@ -1466,6 +1491,31 @@
      "deviation_atr": 0.282,
      "no_chase": false,
      "notify_time": "09:40:33",
+     "no_chase_r": null
+    },
+    {
+     "code": "OLF",
+     "name": "小型大立光期貨",
+     "sym": "3008",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:41",
+     "status": "no_entry_bar",
+     "atr_tick": 13.3,
+     "prev_week_high": 4455.0,
+     "prev_week_low": 3650.0,
+     "big_tf_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
      "no_chase_r": null
     },
     {
