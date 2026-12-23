@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:33:55+08:00",
+ "updated": "2026-12-23T09:34:54+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -545,6 +545,57 @@
    "groups": [
     "BASE",
     "A"
+   ]
+  },
+  {
+   "code": "UHF",
+   "name": "小型奇鋐期貨",
+   "sym": "3017",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:32",
+   "entry_time": "09:33",
+   "entry": 2230.0,
+   "stop": 2269.16,
+   "target": 2159.52,
+   "atr": 39.16,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.9,
+   "prev_week_high": 2695.0,
+   "prev_week_low": 2040.0,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  },
+  {
+   "code": "OZF",
+   "name": "日月光投控期貨",
+   "sym": "3711",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:33",
+   "entry_time": "09:34",
+   "entry": 513.0,
+   "stop": 519.46,
+   "target": 501.37,
+   "atr": 6.46,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.6,
+   "prev_week_high": 560.0,
+   "prev_week_low": 446.0,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
    ]
   }
  ],
@@ -2386,6 +2437,57 @@
      "groups": [
       "BASE",
       "A"
+     ]
+    },
+    {
+     "code": "UHF",
+     "name": "小型奇鋐期貨",
+     "sym": "3017",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:32",
+     "entry_time": "09:33",
+     "entry": 2230.0,
+     "stop": 2269.16,
+     "target": 2159.52,
+     "atr": 39.16,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.9,
+     "prev_week_high": 2695.0,
+     "prev_week_low": 2040.0,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
+    {
+     "code": "OZF",
+     "name": "日月光投控期貨",
+     "sym": "3711",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:33",
+     "entry_time": "09:34",
+     "entry": 513.0,
+     "stop": 519.46,
+     "target": 501.37,
+     "atr": 6.46,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.6,
+     "prev_week_high": 560.0,
+     "prev_week_low": 446.0,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
      ]
     }
    ]
