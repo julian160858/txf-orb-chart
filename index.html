@@ -1833,9 +1833,9 @@ async function scrLoad(){
     scrRenderStats(d);
     scrRenderSignals(d);
     scrCheckNotify(d);
-    let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>前週高/低</th><th>動能池</th></tr></thead><tbody>';
+    let h='<table><thead><tr><th>商品</th><th>日均量(口)</th><th>ATR/tick</th><th>漲跌停天</th><th>近10日漲停</th><th>前日現貨量(張)</th><th>前週高/低</th><th>多空傾向</th><th>動能池</th></tr></thead><tbody>';
     for(const p of d.pool){
-      h+=`<tr><td>${p.name}（${p.code}）</td><td data-label="日均量(口)">${scrFmt(p.medvol,0)}</td><td data-label="ATR/tick">${scrFmt(p.atr_tick,1)}</td><td data-label="漲跌停天">${p.limdays}</td><td data-label="近10日漲停">${p.limitups10??'—'}</td><td data-label="前日現貨量(張)">${scrFmt(p.prev_vol_lots,0)}</td><td data-label="前週高/低">${scrFmt(p.prev_week_high)} / ${scrFmt(p.prev_week_low)}</td><td data-label="動能池">${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
+      h+=`<tr><td>${p.name}（${p.code}）</td><td data-label="日均量(口)">${scrFmt(p.medvol,0)}</td><td data-label="ATR/tick">${scrFmt(p.atr_tick,1)}</td><td data-label="漲跌停天">${p.limdays}</td><td data-label="近10日漲停">${p.limitups10??'—'}</td><td data-label="前日現貨量(張)">${scrFmt(p.prev_vol_lots,0)}</td><td data-label="前週高/低">${scrFmt(p.prev_week_high)} / ${scrFmt(p.prev_week_low)}</td><td data-label="多空傾向">${p.bias==='long'?'<span class="tag bigtf">偏多</span>':p.bias==='short'?'<span class="tag ab">偏空</span>':'中立'}</td><td data-label="動能池">${p.momentum?'<span class="tag mom">是</span>':'—'}</td></tr>`;
     }
     document.getElementById('scrPool').innerHTML=h+'</tbody></table>';
     scrRenderHistory(d);
