@@ -561,7 +561,8 @@
       /* 台指期 ORB 即時 K 棒圖（公開版）
          行情：瀏覽器直接抓鉅亨網公開 API（TWF:TXF:FUTURES 1 分 K，延遲約 1 分鐘，
          只回當盤），合成 15 分 K；EMA20/EMA60 與 ATR(14) 以台指期日夜盤連續
-         15 分 K 計算，歷史暖機段為內建快照（期交所逐筆整理，截至 2026/12/14 日盤）。
+         15 分 K 計算，歷史暖機段抓同站 txf_seed.json 每日種子檔
+         （期交所逐筆整理、換月價差已平移），抓不到才用內建快照（截至 2026/12/14）。
          策略：開盤 30 分鐘畫區間，之後 90 分鐘內第一根收盤突破且 EMA、VWAP
          同向為訊號；停損 1.0×ATR、停利 1.8R、1 口微台。進場後逐根以高低價
          追蹤持倉狀態（持倉中／已停損／已停利／時間出場），同根雙觸保守先停損。 */
@@ -616,10 +617,10 @@
         knownExitKeys: null,   // stop/target exits already toasted (same baseline rule)
       };
 
-      function seedBars() {
+      function seedBars(src) {
         var rows = [], cumPV = 0, cumV = 0, cur = null;
-        for (var i = 0; i < SEED_BARS.length; i++) {
-          var s = SEED_BARS[i];
+        for (var i = 0; i < src.length; i++) {
+          var s = src[i];
           var sid = sessionIdOf(s[0]);
           if (sid !== cur) { cur = sid; cumPV = 0; cumV = 0; }
           cumPV += ((s[2] + s[3] + s[4]) / 3) * s[5];
@@ -628,7 +629,19 @@
         }
         return rows;
       }
-      var SEED = seedBars();
+      var SEED = seedBars(SEED_BARS);
+      // 每日種子檔（screener/txf_seed.py 產生）：成功則取代內建快照，
+      // EMA/ATR 不再有跨日缺口；失敗保留內建並由 warmupStale 警告。
+      fetch("txf_seed.json?t=" + Date.now()).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (d) {
+        if (d && d.bars && d.bars.length > SEED.length) {
+          SEED = seedBars(d.bars);
+          if (d.seed_end) SEED_END_LABEL = d.seed_end.slice(0, 10).replace(/-/g, "/");
+          render();
+        }
+      }).catch(function () { /* 保留內建種子 */ });
 
       function mergedBars() {
         var byStart = new Map();
