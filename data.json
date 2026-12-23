@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:46:55+08:00",
+ "updated": "2026-12-23T11:47:54+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -181,7 +181,7 @@
    "prev_vol_lots": 800,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "LUF",
@@ -226,7 +226,7 @@
    "prev_vol_lots": 46112,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "OZF",
@@ -271,7 +271,7 @@
    "prev_vol_lots": 20385,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "DPF",
@@ -301,7 +301,7 @@
    "prev_vol_lots": 29749,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "DEF",
@@ -331,7 +331,7 @@
    "prev_vol_lots": 2983,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "QHF",
@@ -346,7 +346,7 @@
    "prev_vol_lots": 2150,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "KGF",
@@ -1184,6 +1184,56 @@
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
    "big_tf_aligned": true,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "QHF",
+   "name": "小型聯詠期貨",
+   "sym": "3034",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:15",
+   "entry_time": "10:30",
+   "entry": 437.5,
+   "stop": 440.36,
+   "target": 432.35,
+   "atr": 2.86,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 440.36,
+   "r": -1.0,
+   "atr_tick": 7.4,
+   "prev_week_high": 449.0,
+   "prev_week_low": 415.5,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "QHF",
+   "name": "小型聯詠期貨",
+   "sym": "3034",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:43",
+   "entry_time": "10:45",
+   "entry": 440.0,
+   "stop": 442.86,
+   "target": 434.85,
+   "atr": 2.86,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.4,
+   "prev_week_high": 449.0,
+   "prev_week_low": 415.5,
+   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -3671,6 +3721,56 @@
      "groups": [
       "BASE"
      ]
+    },
+    {
+     "code": "QHF",
+     "name": "小型聯詠期貨",
+     "sym": "3034",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:15",
+     "entry_time": "10:30",
+     "entry": 437.5,
+     "stop": 440.36,
+     "target": 432.35,
+     "atr": 2.86,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 440.36,
+     "r": -1.0,
+     "atr_tick": 7.4,
+     "prev_week_high": 449.0,
+     "prev_week_low": 415.5,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "QHF",
+     "name": "小型聯詠期貨",
+     "sym": "3034",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:43",
+     "entry_time": "10:45",
+     "entry": 440.0,
+     "stop": 442.86,
+     "target": 434.85,
+     "atr": 2.86,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.4,
+     "prev_week_high": 449.0,
+     "prev_week_low": 415.5,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     }
    ]
   }
@@ -3678,10 +3778,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 31,
+    "trades": 32,
     "wins": 15,
-    "total_r": 5.99,
-    "avg_r": 0.193
+    "total_r": 4.99,
+    "avg_r": 0.156
    },
    "A": {
     "trades": 21,
@@ -3745,10 +3845,10 @@
      "avg_r": 0.91
     },
     "not_aligned": {
-     "trades": 26,
+     "trades": 27,
      "wins": 11,
-     "total_r": 1.44,
-     "avg_r": 0.055
+     "total_r": 0.44,
+     "avg_r": 0.016
     }
    },
    "HYB": {
