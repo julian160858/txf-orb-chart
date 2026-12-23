@@ -1,0 +1,64 @@
+{
+ "generated": "2026-12-23 21:50",
+ "date": "2026-12-23",
+ "start_date": "2026-12-24",
+ "note": "前向紙上記錄（加權指數代理、不含夜盤、只通知不下單），與回測歷史分開",
+ "strategies": [
+  {
+   "id": "daily_union",
+   "label": "日K聯集只多",
+   "pending": null,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   }
+  },
+  {
+   "id": "donch60",
+   "label": "日趨勢＋60分Donchian20",
+   "pending": null,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   }
+  },
+  {
+   "id": "rsi",
+   "label": "RSI動能",
+   "pending": null,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   }
+  },
+  {
+   "id": "rsi_trail",
+   "label": "RSI＋3ATR追蹤",
+   "pending": null,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl": 0
+   }
+  }
+ ]
+}

@@ -497,6 +497,8 @@
 <section><h2>策略</h2><div class="chip-row" id="txfSwingBtns"></div>
 <p class="sub" id="txfSwingDesc" style="margin:0"></p>
 <div class="stats" id="txfSwingStats"></div></section>
+<section><h2>前向記錄（今日訊號／持倉）</h2>
+<div class="sub" id="txfSwingLive">載入中…</div></section>
 <section><h2>走勢與進出場訊號</h2>
 <div class="chip-row" id="txfSwingRange" aria-label="走勢圖顯示範圍"></div>
 <div class="sub legend">▲ 做多進場　▼ 做空進場　● 出場（紅賺綠賠，K 棒紅漲綠跌）</div>
@@ -2645,6 +2647,16 @@ window.addEventListener('resize',draw);
   fetch('txf_swing_history.json').then(function(r){return r.json();}).then(function(d){data=d;
     document.getElementById('txfSwingMeta').textContent=d.note+'（產生 '+d.generated+'）';render();
   }).catch(function(){document.getElementById('txfSwingMeta').textContent='回測資料載入失敗';});
+  fetch('txf_swing_live.json').then(function(r){return r.json();}).then(function(d){
+    var el=document.getElementById('txfSwingLive');
+    var lines=d.strategies.map(function(s){
+      var st='空手';
+      if(s.position)st='持倉 '+(s.position.direction==='long'?'做多':'做空')+' 進場 '+s.position.entry+'（'+s.position.entry_time+'）停損 '+s.position.stop+(s.position.target?' 停利 '+s.position.target:' 追蹤出場');
+      else if(s.pending)st='待進場 '+(s.pending.direction==='long'?'做多':'做空')+' 訊號 '+s.pending.signal_time+' 次根開盤進場 停損參考 '+s.pending.stop_ref;
+      return '<div style="white-space:nowrap;overflow-x:auto"><b>'+s.label+'</b>：'+st+'｜前向累計 '+s.stats.n+' 筆 '+(s.stats.total_r>=0?'+':'')+s.stats.total_r+'R</div>';
+    });
+    el.innerHTML=lines.join('')+'<div>前向起始 '+d.start_date+'，更新 '+d.generated+'；'+d.note+'</div>';
+  }).catch(function(){document.getElementById('txfSwingLive').textContent='前向記錄載入失敗';});
 })();
 </script>
 </body>
