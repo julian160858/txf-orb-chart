@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:32:55+08:00",
+ "updated": "2026-12-23T09:33:55+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -410,6 +410,32 @@
    "atr_tick": 11.7,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  },
+  {
+   "code": "QSF",
+   "name": "小型南電期貨",
+   "sym": "8046",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "entry_time": "09:31",
+   "entry": 458.5,
+   "stop": 468.01,
+   "target": 441.39,
+   "atr": 9.51,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 11.9,
+   "prev_week_high": 559.0,
+   "prev_week_low": 435.5,
    "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
@@ -2225,6 +2251,32 @@
      "atr_tick": 11.7,
      "prev_week_high": 363.0,
      "prev_week_low": 301.0,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
+    {
+     "code": "QSF",
+     "name": "小型南電期貨",
+     "sym": "8046",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "entry_time": "09:31",
+     "entry": 458.5,
+     "stop": 468.01,
+     "target": 441.39,
+     "atr": 9.51,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 11.9,
+     "prev_week_high": 559.0,
+     "prev_week_low": 435.5,
      "big_tf_aligned": false,
      "market_aligned": false,
      "groups": [
