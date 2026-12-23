@@ -439,15 +439,20 @@
       #tab-txfswing .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:0.75rem;margin:0.75rem 0}
       #tab-txfswing .card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.875rem 1rem;color:var(--dim);line-height:1.6}
       #tab-txfswing .card b{display:block;font-size:1.5rem;color:var(--text)}
-      #txfSwingChartBox{position:relative;height:340px!important;overflow:hidden}
-      #txfSwingChart{position:absolute;inset:0;width:100%;height:100%!important;display:block}
+      #txfSwingChartBox{position:relative;height:540px!important;overflow:hidden}
+      #txfSwingPerfBox{position:relative;height:300px!important;overflow:hidden}
+      #txfSwingChart,#txfSwingPerf{position:absolute;inset:0;width:100%;height:100%!important;display:block;touch-action:pan-y}
+      #txfSwingTip{position:absolute;pointer-events:none;background:rgba(20,24,32,.92);color:#fff;border-radius:.5rem;padding:.5rem .625rem;font-size:.8125rem;line-height:1.55;white-space:nowrap;z-index:3}
+      #tab-txfswing .chip.small{min-height:2.5rem;padding:.375rem .875rem;font-size:.875rem}
+      #tab-txfswing .legend{font-size:1rem;line-height:1.7;margin-bottom:.5rem}
+      #txfSwingHover,#txfSwingPerfInfo{font-size:.9375rem;line-height:1.65;margin-top:.5rem}
       #tab-txfswing .wrap{overflow-x:auto;border:1px solid var(--border);border-radius:0.75rem;max-height:72vh;overflow-y:auto}
       #tab-txfswing table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
       #tab-txfswing th,#tab-txfswing td{padding:0.5625rem 0.75rem;text-align:right;white-space:nowrap}
       #tab-txfswing th:first-child,#tab-txfswing td:first-child{text-align:left}
       #tab-txfswing thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-size:0.8125rem}
       #tab-txfswing footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
-      @media(max-width:640px){#tab-txfswing section{padding:0.875rem 0.75rem}#txfSwingChartBox{height:300px!important}.tab-bar{flex-wrap:wrap}.tab-btn{flex:1 1 30%}}
+      @media(max-width:640px){#tab-txfswing section{padding:0.875rem 0.75rem}#txfSwingChartBox{height:360px!important}#txfSwingPerfBox{height:300px!important}.tab-bar{flex-wrap:wrap}.tab-btn{flex:1 1 30%}}
     </style>
   </head>
   <body>
@@ -493,8 +498,14 @@
 <p class="sub" id="txfSwingDesc" style="margin:0"></p>
 <div class="stats" id="txfSwingStats"></div></section>
 <section><h2>走勢與進出場訊號</h2>
-<div class="sub" style="margin-bottom:0.5rem">▲ 做多進場　▼ 做空進場　● 出場（綠賺紅賠，依台灣慣例紅漲綠跌標色於 K 棒）</div>
-<div id="txfSwingChartBox"><canvas id="txfSwingChart"></canvas></div></section>
+<div class="chip-row" id="txfSwingRange" aria-label="走勢圖顯示範圍"></div>
+<div class="sub legend">▲ 做多進場　▼ 做空進場　● 出場（紅賺綠賠，K 棒紅漲綠跌）</div>
+<div id="txfSwingChartBox"><canvas id="txfSwingChart"></canvas><div id="txfSwingTip" hidden></div></div>
+<div class="sub" id="txfSwingHover">移動滑鼠或點按圖表，查看日期、價格與進出場訊號。</div></section>
+<section><h2>績效表現（全期間累計損益）</h2>
+<div class="sub" style="margin-bottom:0.5rem">依出場時間累計，微台 1 口含成本；紅色區間為最大回撤。</div>
+<div id="txfSwingPerfBox"><canvas id="txfSwingPerf"></canvas></div>
+<div class="sub" id="txfSwingPerfInfo"></div></section>
 <section><h2>歷史回測紀錄</h2>
 <div class="wrap"><table><thead><tr><th>進場時間</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場時間</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfSwingBody"></tbody></table></div></section>
 </main>
@@ -2438,39 +2449,165 @@ window.dealerRefresh=refresh;refresh();setInterval(refresh,300000);setInterval(r
 window.addEventListener('resize',draw);
 })();
 (function(){
-  var data=null, cur=0;
+  var data=null, cur=0, rangeMonths=6, hoverIdx=-1, geom=null;
   var fmt=function(v){return v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:0});};
   var fmtR=function(r){return (r>0?'+':'')+Number(r).toFixed(2)+'R';};
-  function draw(){
-    if(!data) return;
-    var st=data.strategies[cur], bars=data.bars[st.timeframe];
-    var cv=document.getElementById('txfSwingChart'), box=document.getElementById('txfSwingChartBox');
-    var W=box.clientWidth,H=box.clientHeight; if(!W||!H) return;
+  var dstr=function(t){var d=new Date(t*1000);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();};
+  var reason={stop:'停損',target:'停利',time:'時間出場',trail:'追蹤出場'};
+  function setup(cv,box){
+    var W=box.clientWidth,H=box.clientHeight; if(!W||!H) return null;
     var dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr;
     var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    var padL=8,padR=64,padT=14,padB=26, cw=W-padL-padR, ch=H-padT-padB;
-    var lo=Math.min.apply(null,bars.map(function(b){return b.l;})), hi=Math.max.apply(null,bars.map(function(b){return b.h;}));
+    return {ctx:ctx,W:W,H:H,dark:document.documentElement.getAttribute('data-theme')==='dark'};
+  }
+  function visibleBars(st){
+    var bars=data.bars[st.timeframe], out=bars;
+    if(rangeMonths){
+      var cutoff=bars[bars.length-1].t-rangeMonths*30.44*86400;
+      out=bars.filter(function(b){return b.t>=cutoff;});
+      if(out.length<20) out=bars.slice(-Math.min(bars.length,120));
+    }
+    if(out.length>260){ /* K棒太密時合併，維持可讀寬度 */
+      var size=Math.ceil(out.length/240), merged=[];
+      for(var i=0;i<out.length;i+=size){
+        var chunk=out.slice(i,i+size), m={t:chunk[0].t,o:chunk[0].o,h:-Infinity,l:Infinity,c:chunk[chunk.length-1].c};
+        chunk.forEach(function(b){if(b.h>m.h)m.h=b.h;if(b.l<m.l)m.l=b.l;});
+        merged.push(m);
+      }
+      out=merged;
+    }
+    return out;
+  }
+  function draw(){
+    if(!data) return;
+    var st=data.strategies[cur], bars=visibleBars(st);
+    var cv=document.getElementById('txfSwingChart'), box=document.getElementById('txfSwingChartBox');
+    var g=setup(cv,box); if(!g) return;
+    var ctx=g.ctx,W=g.W,H=g.H,dark=g.dark;
+    var padL=10,padR=78,padT=18,padB=38, cw=W-padL-padR, ch=H-padT-padB;
+    var lo=Infinity,hi=-Infinity;
+    bars.forEach(function(b){if(b.l<lo)lo=b.l;if(b.h>hi)hi=b.h;});
+    var pad=(hi-lo)*0.06||100; lo-=pad; hi+=pad;
     var X=function(i){return padL+cw*(i+0.5)/bars.length;}, Y=function(v){return padT+ch*(hi-v)/(hi-lo);};
-    var dark=document.documentElement.getAttribute('data-theme')==='dark';
-    ctx.strokeStyle=dark?'#444':'#ddd'; ctx.fillStyle=dark?'#aaa':'#666'; ctx.font='11px sans-serif';
-    for(var g=0;g<=4;g++){var v=lo+(hi-lo)*g/4,y=Y(v);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();ctx.fillText(fmt(v),padL+cw+6,y+4);}
-    var bw=Math.max(1,cw/bars.length*0.7);
-    bars.forEach(function(b,i){var up=b.c>=b.o;ctx.strokeStyle=ctx.fillStyle=up?'#d32f2f':'#2e7d32';
+    geom={bars:bars,padL:padL,cw:cw,padT:padT,ch:ch,X:X};
+    ctx.strokeStyle=dark?'#3a3f4a':'#e2e2e2'; ctx.fillStyle=dark?'#c9ccd4':'#555';
+    ctx.font='13px sans-serif'; ctx.lineWidth=1; ctx.textAlign='left';
+    for(var k=0;k<=5;k++){var v=lo+(hi-lo)*k/5,y=Y(v);
+      ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();
+      ctx.fillText(fmt(v),padL+cw+8,y+4);}
+    var bw=Math.max(2,Math.min(16,cw/bars.length*0.72));
+    var wick=Math.max(1.5,Math.min(3,bw*0.35));
+    bars.forEach(function(b,i){var up=b.c>=b.o,col=up?'#d32f2f':'#2e7d32';
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=wick;
       ctx.beginPath();ctx.moveTo(X(i),Y(b.h));ctx.lineTo(X(i),Y(b.l));ctx.stroke();
-      var y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(1,y2-y1));});
+      var y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
+      ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(2,y2-y1));});
     var t0=bars[0].t,t1=bars[bars.length-1].t;
     var idxOf=function(t){var best=0,bd=1e18;bars.forEach(function(b,i){var d=Math.abs(b.t-t);if(d<bd){bd=d;best=i;}});return best;};
+    var ms=W<640?10:13;
     st.trades.forEach(function(t){
-      if(t.entry_t<t0||t.entry_t>t1) return;
-      var i=idxOf(t.entry_t),x=X(i);
-      ctx.fillStyle=t.direction==='long'?'#d32f2f':'#1565c0'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
-      ctx.fillText(t.direction==='long'?'▲':'▼',x,Y(t.entry)+(t.direction==='long'?18:-10));
-      if(t.exit_t>=t0&&t.exit_t<=t1){var j=idxOf(t.exit_t);ctx.fillStyle=t.r>0?'#d32f2f':'#2e7d32';
-        ctx.beginPath();ctx.arc(X(j),Y(t.exit),4,0,7);ctx.fill();}
+      if(t.entry_t>=t0&&t.entry_t<=t1){
+        var x=X(idxOf(t.entry_t)), long=t.direction==='long';
+        var cy=Math.max(padT+ms,Math.min(padT+ch-ms,Y(t.entry)+(long?26:-26)));
+        ctx.beginPath();
+        if(long){ctx.moveTo(x,cy-ms);ctx.lineTo(x-ms,cy+ms*0.8);ctx.lineTo(x+ms,cy+ms*0.8);}
+        else{ctx.moveTo(x,cy+ms);ctx.lineTo(x-ms,cy-ms*0.8);ctx.lineTo(x+ms,cy-ms*0.8);}
+        ctx.closePath();ctx.fillStyle=long?'#d32f2f':'#1565c0';ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+      }
+      if(t.exit_t>=t0&&t.exit_t<=t1){
+        var ex=X(idxOf(t.exit_t)),ey=Math.max(padT+8,Math.min(padT+ch-8,Y(t.exit)));
+        ctx.beginPath();ctx.arc(ex,ey,W<640?7:8.5,0,7);
+        ctx.fillStyle=t.r>0?'#d32f2f':'#2e7d32';ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+      }
     });
-    ctx.fillStyle=dark?'#aaa':'#666';ctx.font='11px sans-serif';ctx.textAlign='left';
-    var dstr=function(t){var d=new Date(t*1000);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();};
-    ctx.fillText(dstr(t0),padL,H-8); ctx.textAlign='right'; ctx.fillText(dstr(t1),padL+cw,H-8); ctx.textAlign='left';
+    if(hoverIdx>=0&&hoverIdx<bars.length){
+      ctx.strokeStyle=dark?'#9db4d0':'#607d9b';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);
+      ctx.beginPath();ctx.moveTo(X(hoverIdx),padT);ctx.lineTo(X(hoverIdx),padT+ch);ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.fillStyle=dark?'#c9ccd4':'#555';ctx.font='13px sans-serif';
+    for(var q=0;q<=4;q++){var ii=Math.round((bars.length-1)*q/4);
+      ctx.textAlign=q===0?'left':(q===4?'right':'center');
+      ctx.fillText(dstr(bars[ii].t),X(ii),H-12);}
+    ctx.textAlign='left';
+  }
+  function drawPerf(){
+    if(!data) return;
+    var st=data.strategies[cur];
+    var trades=st.trades.slice().sort(function(a,b){return a.exit_t-b.exit_t;});
+    var cv=document.getElementById('txfSwingPerf'), box=document.getElementById('txfSwingPerfBox');
+    var g=setup(cv,box); if(!g||!trades.length) return;
+    var ctx=g.ctx,W=g.W,H=g.H,dark=g.dark;
+    var pts=[{t:trades[0].entry_t,cum:0,cumR:0}];
+    var cum=0,cumR=0;
+    trades.forEach(function(t){cum+=t.pnl;cumR+=t.r;pts.push({t:t.exit_t,cum:cum,cumR:cumR});});
+    var peakI=0,troughI=0,bestDD=0,runPeak=0,runPeakI=0;
+    pts.forEach(function(p,i){
+      if(p.cum>runPeak){runPeak=p.cum;runPeakI=i;}
+      var dd=p.cum-runPeak;
+      if(dd<bestDD){bestDD=dd;peakI=runPeakI;troughI=i;}
+    });
+    var padL=10,padR=92,padT=20,padB=38,cw=W-padL-padR,ch=H-padT-padB;
+    var lo=Math.min.apply(null,pts.map(function(p){return p.cum;}).concat([0]));
+    var hi=Math.max.apply(null,pts.map(function(p){return p.cum;}).concat([0]));
+    var pad=(hi-lo)*0.08||1000; lo-=pad; hi+=pad;
+    var X=function(i){return padL+cw*i/(pts.length-1);}, Y=function(v){return padT+ch*(hi-v)/(hi-lo);};
+    if(troughI>peakI){ctx.fillStyle='rgba(211,47,47,0.13)';
+      ctx.fillRect(X(peakI),padT,Math.max(3,X(troughI)-X(peakI)),ch);}
+    ctx.strokeStyle=dark?'#3a3f4a':'#e2e2e2';ctx.fillStyle=dark?'#c9ccd4':'#555';
+    ctx.font='13px sans-serif';ctx.lineWidth=1;ctx.textAlign='left';
+    for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4,y=Y(v);
+      ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();
+      ctx.fillText('NT$'+fmt(v),padL+cw+8,y+4);}
+    ctx.strokeStyle=dark?'#8a8f9a':'#999';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(padL,Y(0));ctx.lineTo(padL+cw,Y(0));ctx.stroke();
+    ctx.beginPath();
+    pts.forEach(function(p,i){if(i===0)ctx.moveTo(X(i),Y(p.cum));else ctx.lineTo(X(i),Y(p.cum));});
+    ctx.lineTo(X(pts.length-1),Y(0));ctx.lineTo(X(0),Y(0));ctx.closePath();
+    ctx.fillStyle=dark?'rgba(100,181,246,0.18)':'rgba(21,101,192,0.14)';ctx.fill();
+    ctx.beginPath();
+    pts.forEach(function(p,i){if(i===0)ctx.moveTo(X(i),Y(p.cum));else ctx.lineTo(X(i),Y(p.cum));});
+    ctx.strokeStyle=dark?'#64b5f6':'#1565c0';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+    var last=pts[pts.length-1];
+    ctx.beginPath();ctx.arc(X(pts.length-1),Y(last.cum),6,0,7);
+    ctx.fillStyle=dark?'#64b5f6':'#1565c0';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.fillStyle=dark?'#c9ccd4':'#555';ctx.font='13px sans-serif';
+    for(var q=0;q<=4;q++){var ii=Math.round((pts.length-1)*q/4);
+      ctx.textAlign=q===0?'left':(q===4?'right':'center');
+      ctx.fillText(dstr(pts[ii].t),X(ii),H-12);}
+    ctx.textAlign='left';
+    document.getElementById('txfSwingPerfInfo').textContent=
+      st.label+'：累計損益 NT$'+fmt(last.cum)+'（總 '+fmtR(last.cumR)+'，'+trades.length+' 筆）'+
+      (bestDD<0?'；最大回撤 NT$'+fmt(bestDD)+'（'+dstr(pts[peakI].t)+' → '+dstr(pts[troughI].t)+'，紅色區間）':'；無回撤')+'。';
+  }
+  function hoverText(i){
+    var st=data.strategies[cur], b=geom.bars[i];
+    var txt=dstr(b.t)+'　開 '+fmt(b.o)+'　高 '+fmt(b.h)+'　低 '+fmt(b.l)+'　收 '+fmt(b.c);
+    var span=st.timeframe==='daily'?86400*1.5:3600*1.5;
+    st.trades.forEach(function(t){
+      if(Math.abs(t.entry_t-b.t)<=span)
+        txt+='　｜'+(t.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmt(t.entry);
+      if(Math.abs(t.exit_t-b.t)<=span)
+        txt+='　｜● 出場 '+fmt(t.exit)+'（'+(reason[t.reason]||t.reason)+'，'+fmtR(t.r)+'）';
+    });
+    return txt;
+  }
+  function onHover(ev){
+    if(!geom) return;
+    var cv=document.getElementById('txfSwingChart'), box=document.getElementById('txfSwingChartBox');
+    var rect=cv.getBoundingClientRect();
+    var px=(ev.touches?ev.touches[0].clientX:ev.clientX)-rect.left;
+    var i=Math.round((px-geom.padL)/geom.cw*geom.bars.length-0.5);
+    i=Math.max(0,Math.min(geom.bars.length-1,i));
+    hoverIdx=i; draw();
+    var txt=hoverText(i);
+    document.getElementById('txfSwingHover').textContent=txt;
+    var tip=document.getElementById('txfSwingTip');
+    tip.textContent=txt; tip.hidden=false;
+    var tw=tip.offsetWidth;
+    tip.style.left=Math.max(4,Math.min(box.clientWidth-tw-4,px+14))+'px';
+    tip.style.top='10px';
   }
   function render(){
     if(!data) return;
@@ -2478,26 +2615,37 @@ window.addEventListener('resize',draw);
     document.getElementById('txfSwingBtns').innerHTML=data.strategies.map(function(s,i){
       return '<button type="button" class="chip'+(i===cur?' on':'')+'" data-i="'+i+'">'+s.label+'</button>';}).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#txfSwingBtns .chip'),function(b){
-      b.addEventListener('click',function(){cur=Number(b.getAttribute('data-i'));render();});});
+      b.addEventListener('click',function(){cur=Number(b.getAttribute('data-i'));hoverIdx=-1;
+        document.getElementById('txfSwingTip').hidden=true;render();});});
+    var ranges=[[6,'近6個月'],[3,'近3個月'],[12,'近1年'],[0,'全部']];
+    document.getElementById('txfSwingRange').innerHTML=ranges.map(function(r){
+      return '<button type="button" class="chip small'+(r[0]===rangeMonths?' on':'')+'" data-m="'+r[0]+'">'+r[1]+'</button>';}).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#txfSwingRange .chip'),function(b){
+      b.addEventListener('click',function(){rangeMonths=Number(b.getAttribute('data-m'));hoverIdx=-1;
+        document.getElementById('txfSwingTip').hidden=true;render();});});
     document.getElementById('txfSwingDesc').textContent=st.desc+'。'+sm.risk_note+'。';
     document.getElementById('txfSwingStats').innerHTML=
       '<div class="card">筆數<b>'+sm.n+'</b>'+sm.wins+' 勝 · 勝率 '+sm.win_rate+'%</div>'+
       '<div class="card">平均 R<b>'+fmtR(sm.avg_r)+'</b>總 '+fmtR(sm.total_r)+'</div>'+
       '<div class="card">損益（1微台）<b>NT$'+fmt(sm.pnl)+'</b>含成本</div>'+
       '<div class="card">最大回撤<b>NT$'+fmt(sm.max_dd)+'</b>'+sm.risk_note+'</div>';
-    var reason={stop:'停損',target:'停利',time:'時間出場',trail:'追蹤出場'};
     document.getElementById('txfSwingBody').innerHTML=st.trades.slice().reverse().map(function(t){
       return '<tr><td>'+t.entry_time+'</td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+fmt(t.entry)+'</td><td>'+fmt(t.stop)+'</td><td>'+fmt(t.target)+'</td><td>'+t.exit_time+'</td><td>'+fmt(t.exit)+'</td><td>'+(reason[t.reason]||t.reason)+'</td><td>'+fmtR(t.r)+'</td><td>NT$'+fmt(t.pnl)+'</td></tr>';
     }).join('');
-    draw();
+    draw(); drawPerf();
   }
   window.txfSwingRefresh=function(){render();};
-  window.addEventListener('resize',function(){if(!document.getElementById('tab-txfswing').hidden)draw();});
+  window.addEventListener('resize',function(){
+    if(!document.getElementById('tab-txfswing').hidden){draw();drawPerf();}});
+  var chartCv=document.getElementById('txfSwingChart');
+  chartCv.addEventListener('pointermove',onHover);
+  chartCv.addEventListener('click',onHover);
+  chartCv.addEventListener('pointerleave',function(){
+    document.getElementById('txfSwingTip').hidden=true;});
   fetch('txf_swing_history.json').then(function(r){return r.json();}).then(function(d){data=d;
     document.getElementById('txfSwingMeta').textContent=d.note+'（產生 '+d.generated+'）';render();
   }).catch(function(){document.getElementById('txfSwingMeta').textContent='回測資料載入失敗';});
 })();
-
 </script>
 </body>
 </html>
