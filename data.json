@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:28:55+08:00",
+ "updated": "2026-12-23T11:46:55+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -16,7 +16,7 @@
    "prev_vol_lots": 88044,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "PUF",
@@ -31,7 +31,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QEF",
@@ -46,7 +46,7 @@
    "prev_vol_lots": 20773,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "DQF",
@@ -61,7 +61,7 @@
    "prev_vol_lots": 45647,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QSF",
@@ -76,7 +76,7 @@
    "prev_vol_lots": 3502,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "CHF",
@@ -91,7 +91,7 @@
    "prev_vol_lots": 51639,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QZF",
@@ -106,7 +106,7 @@
    "prev_vol_lots": 49273,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "CYF",
@@ -121,7 +121,7 @@
    "prev_vol_lots": 44283,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "DIF",
@@ -136,7 +136,7 @@
    "prev_vol_lots": 19485,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "PBF",
@@ -151,7 +151,7 @@
    "prev_vol_lots": 10522,
    "prev_week_high": 558.0,
    "prev_week_low": 433.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "PLF",
@@ -166,7 +166,7 @@
    "prev_vol_lots": 12503,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "OLF",
@@ -181,7 +181,7 @@
    "prev_vol_lots": 800,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "LUF",
@@ -196,7 +196,7 @@
    "prev_vol_lots": 19341,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "UHF",
@@ -211,7 +211,7 @@
    "prev_vol_lots": 2620,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "HSF",
@@ -226,7 +226,7 @@
    "prev_vol_lots": 46112,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "OZF",
@@ -241,7 +241,7 @@
    "prev_vol_lots": 13439,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "CLF",
@@ -256,7 +256,7 @@
    "prev_vol_lots": 159079,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QGF",
@@ -271,7 +271,7 @@
    "prev_vol_lots": 20385,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "DPF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 21438,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QMF",
@@ -301,7 +301,7 @@
    "prev_vol_lots": 29749,
    "prev_week_high": 352.5,
    "prev_week_low": 260.5,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "DEF",
@@ -316,7 +316,7 @@
    "prev_vol_lots": 81427,
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
-   "day_bars": 10
+   "day_bars": 12
   },
   {
    "code": "QRF",
@@ -331,7 +331,7 @@
    "prev_vol_lots": 2983,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "QHF",
@@ -346,7 +346,7 @@
    "prev_vol_lots": 2150,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "KGF",
@@ -361,7 +361,7 @@
    "prev_vol_lots": 74872,
    "prev_week_high": 265.0,
    "prev_week_low": 196.5,
-   "day_bars": 10
+   "day_bars": 12
   }
  ],
  "signals": [
@@ -1184,56 +1184,6 @@
    "prev_week_high": 37.45,
    "prev_week_low": 33.05,
    "big_tf_aligned": true,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
-   ]
-  },
-  {
-   "code": "QHF",
-   "name": "小型聯詠期貨",
-   "sym": "3034",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "10:15",
-   "entry_time": "10:30",
-   "entry": 437.5,
-   "stop": 440.36,
-   "target": 432.35,
-   "atr": 2.86,
-   "status": "stop",
-   "exit_time": "10:45",
-   "exit_price": 440.36,
-   "r": -1.0,
-   "atr_tick": 7.4,
-   "prev_week_high": 449.0,
-   "prev_week_low": 415.5,
-   "big_tf_aligned": false,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
-   ]
-  },
-  {
-   "code": "QHF",
-   "name": "小型聯詠期貨",
-   "sym": "3034",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:43",
-   "entry_time": "10:45",
-   "entry": 440.0,
-   "stop": 442.86,
-   "target": 434.85,
-   "atr": 2.86,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 7.4,
-   "prev_week_high": 449.0,
-   "prev_week_low": 415.5,
-   "big_tf_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -3721,56 +3671,6 @@
      "groups": [
       "BASE"
      ]
-    },
-    {
-     "code": "QHF",
-     "name": "小型聯詠期貨",
-     "sym": "3034",
-     "strategy": "ORB",
-     "direction": "short",
-     "signal_time": "10:15",
-     "entry_time": "10:30",
-     "entry": 437.5,
-     "stop": 440.36,
-     "target": 432.35,
-     "atr": 2.86,
-     "status": "stop",
-     "exit_time": "10:45",
-     "exit_price": 440.36,
-     "r": -1.0,
-     "atr_tick": 7.4,
-     "prev_week_high": 449.0,
-     "prev_week_low": 415.5,
-     "big_tf_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
-    },
-    {
-     "code": "QHF",
-     "name": "小型聯詠期貨",
-     "sym": "3034",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "10:43",
-     "entry_time": "10:45",
-     "entry": 440.0,
-     "stop": 442.86,
-     "target": 434.85,
-     "atr": 2.86,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 7.4,
-     "prev_week_high": 449.0,
-     "prev_week_low": 415.5,
-     "big_tf_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
     }
    ]
   }
@@ -3778,10 +3678,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 32,
+    "trades": 31,
     "wins": 15,
-    "total_r": 4.99,
-    "avg_r": 0.156
+    "total_r": 5.99,
+    "avg_r": 0.193
    },
    "A": {
     "trades": 21,
@@ -3845,10 +3745,10 @@
      "avg_r": 0.91
     },
     "not_aligned": {
-     "trades": 27,
+     "trades": 26,
      "wins": 11,
-     "total_r": 0.44,
-     "avg_r": 0.016
+     "total_r": 1.44,
+     "avg_r": 0.055
     }
    },
    "HYB": {
