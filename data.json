@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:47:54+08:00",
+ "updated": "2026-12-23T11:52:54+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -211,7 +211,7 @@
    "prev_vol_lots": 2620,
    "prev_week_high": 2695.0,
    "prev_week_low": 2040.0,
-   "day_bars": 11
+   "day_bars": 12
   },
   {
    "code": "HSF",
@@ -241,7 +241,7 @@
    "prev_vol_lots": 13439,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
-   "day_bars": 12
+   "day_bars": 0
   },
   {
    "code": "CLF",
@@ -1037,56 +1037,6 @@
    "groups": [
     "BASE",
     "A"
-   ]
-  },
-  {
-   "code": "OZF",
-   "name": "日月光投控期貨",
-   "sym": "3711",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "09:30",
-   "entry_time": "09:45",
-   "entry": 513.0,
-   "stop": 519.5,
-   "target": 501.3,
-   "atr": 6.5,
-   "status": "target",
-   "exit_time": "10:15",
-   "exit_price": 501.3,
-   "r": 1.8,
-   "atr_tick": 7.6,
-   "prev_week_high": 560.0,
-   "prev_week_low": 446.0,
-   "big_tf_aligned": false,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
-   ]
-  },
-  {
-   "code": "OZF",
-   "name": "日月光投控期貨",
-   "sym": "3711",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:33",
-   "entry_time": "09:34",
-   "entry": 513.0,
-   "stop": 519.46,
-   "target": 501.37,
-   "atr": 6.46,
-   "status": "target",
-   "exit_time": "10:22",
-   "exit_price": 501.37,
-   "r": 1.8,
-   "atr_tick": 7.6,
-   "prev_week_high": 560.0,
-   "prev_week_low": 446.0,
-   "big_tf_aligned": false,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
    ]
   },
   {
@@ -3573,56 +3523,6 @@
      ]
     },
     {
-     "code": "OZF",
-     "name": "日月光投控期貨",
-     "sym": "3711",
-     "strategy": "ORB",
-     "direction": "short",
-     "signal_time": "09:30",
-     "entry_time": "09:45",
-     "entry": 513.0,
-     "stop": 519.5,
-     "target": 501.3,
-     "atr": 6.5,
-     "status": "target",
-     "exit_time": "10:15",
-     "exit_price": 501.3,
-     "r": 1.8,
-     "atr_tick": 7.6,
-     "prev_week_high": 560.0,
-     "prev_week_low": 446.0,
-     "big_tf_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
-    },
-    {
-     "code": "OZF",
-     "name": "日月光投控期貨",
-     "sym": "3711",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "09:33",
-     "entry_time": "09:34",
-     "entry": 513.0,
-     "stop": 519.46,
-     "target": 501.37,
-     "atr": 6.46,
-     "status": "target",
-     "exit_time": "10:22",
-     "exit_price": 501.37,
-     "r": 1.8,
-     "atr_tick": 7.6,
-     "prev_week_high": 560.0,
-     "prev_week_low": 446.0,
-     "big_tf_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
-    },
-    {
      "code": "DPF",
      "name": "第一金期貨",
      "sym": "2892",
@@ -3778,10 +3678,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 32,
-    "wins": 15,
-    "total_r": 4.99,
-    "avg_r": 0.156
+    "trades": 31,
+    "wins": 14,
+    "total_r": 3.19,
+    "avg_r": 0.103
    },
    "A": {
     "trades": 21,
@@ -3804,10 +3704,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 41,
-    "wins": 22,
-    "total_r": 16.23,
-    "avg_r": 0.396
+    "trades": 40,
+    "wins": 21,
+    "total_r": 14.43,
+    "avg_r": 0.361
    },
    "A": {
     "trades": 30,
@@ -3845,10 +3745,10 @@
      "avg_r": 0.91
     },
     "not_aligned": {
-     "trades": 27,
-     "wins": 11,
-     "total_r": 0.44,
-     "avg_r": 0.016
+     "trades": 26,
+     "wins": 10,
+     "total_r": -1.36,
+     "avg_r": -0.052
     }
    },
    "HYB": {
@@ -3859,10 +3759,10 @@
      "avg_r": 0.225
     },
     "not_aligned": {
-     "trades": 37,
-     "wins": 20,
-     "total_r": 15.33,
-     "avg_r": 0.414
+     "trades": 36,
+     "wins": 19,
+     "total_r": 13.53,
+     "avg_r": 0.376
     }
    },
    "MOM": {
