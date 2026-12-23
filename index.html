@@ -409,6 +409,22 @@
       #tab-flow .flow-card b,#tab-dealer .flow-card b{display:block;font-size:1.25rem;color:var(--text)}
       #tab-flow footer,#tab-dealer footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media (max-width:640px){#tab-flow section,#tab-dealer section{padding:0.875rem 0.75rem}.tab-btn{font-size:0.9375rem;padding:0.6rem 0.25rem}}
+
+      #txfHist{margin-top:1rem;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem}
+      #txfHist h2{font-size:1.125rem;margin:0 0 .5rem}
+      #txfHist .chip-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+      #txfHist .chip{min-height:2.5rem;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-weight:600;white-space:nowrap}
+      #txfHist .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+      #txfHist .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.75rem;margin:.75rem 0}
+      #txfHist .card{background:var(--surface-alt);border:1px solid var(--border);border-radius:.75rem;padding:.875rem 1rem;color:var(--dim);line-height:1.6}
+      #txfHist .card b{display:block;font-size:1.5rem;color:var(--text)}
+      #txfHist .wrap{overflow-x:auto;border:1px solid var(--border);border-radius:.75rem;max-height:72vh;overflow-y:auto}
+      #txfHist table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+      #txfHist th,#txfHist td{padding:.5625rem .75rem;text-align:right;white-space:nowrap}
+      #txfHist th:first-child,#txfHist td:first-child{text-align:left}
+      #txfHist thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-size:.8125rem}
+      #txfHist .tag{display:inline-block;padding:.125rem .5rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);font-size:.8125rem;white-space:nowrap}
+      @media(max-width:640px){#txfHist{padding:.875rem .75rem}#txfHist .chip{min-height:2.75rem}}
     </style>
   </head>
   <body>
@@ -436,6 +452,13 @@
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
       <div id="app"><p class="loading">載入行情中…</p></div>
+      <section id="txfHist"><h2>歷史交易紀錄</h2>
+      <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。</p>
+      <div class="chip-row" id="txfHistSrc"></div>
+      <div class="chip-row" id="txfHistSess"></div>
+      <div class="stats" id="txfHistStats"></div>
+      <div class="wrap"><table><thead><tr><th>日期</th><th>時段</th><th>版本</th><th>來源</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfHistBody"></tbody></table></div>
+      </section>
       <div class="toast-wrap" id="toastWrap"></div>
       </div>
       <div id="tab-screener" hidden>
@@ -1647,6 +1670,45 @@
       render();
       refresh();
       setInterval(refresh, 30000);
+
+      // ---------- 台指歷史交易紀錄 ----------
+      (function(){
+        var src='forward',sess='all',data=null;
+        var srcs=[['forward','前向（含觀察）'],['backtest','回測'],['all','合併']];
+        var sesss=[['all','全部'],['day','日盤'],['night','夜盤'],['us','美股開盤']];
+        var sessName={day:'日盤',night:'夜盤15:00',us:'美股開盤'};
+        var srcName={forward:'登記前向',observed:'未登記觀察',backtest:'回測'};
+        function chips(id,items,cur,fn){var el=document.getElementById(id);el.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.className='chip'+(it[0]===cur?' on':'');b.textContent=it[1];b.onclick=function(){fn(it[0]);render();};el.appendChild(b);});}
+        function filt(){return (data?data.trades:[]).filter(function(t){
+          if(sess!=='all'&&t.session!==sess)return false;
+          if(src==='forward')return t.source!=='backtest';
+          if(src==='backtest')return t.source==='backtest';
+          return true;});}
+        function stat(list,ver){var t=list.filter(function(x){return x.version===ver&&x.status==='traded';});
+          var w=t.filter(function(x){return x.r>0;}).length;
+          var R=t.reduce(function(a,x){return a+(x.r||0);},0);
+          var pnl=t.reduce(function(a,x){return a+(x.pnl||0);},0);
+          var hasPnl=t.some(function(x){return x.pnl!=null;});
+          return {n:t.length,w:w,l:t.length-w,R:R,avg:t.length?R/t.length:0,pnl:pnl,hasPnl:hasPnl};}
+        function fmtR(r){return (r>0?'+':'')+r.toFixed(2)+'R';}
+        function render(){
+          chips('txfHistSrc',srcs,src,function(v){src=v;});
+          chips('txfHistSess',sesss,sess,function(v){sess=v;});
+          var list=filt();
+          var comp=src==='all'?'（回測＋前向，組成見逐筆來源）':src==='forward'?'（登記前向＋未登記觀察）':'（回測）';
+          document.getElementById('txfHistStats').innerHTML=['orig','B'].map(function(ver){
+            var st=stat(list,ver);
+            return '<div class="card"><span>'+(ver==='orig'?'原版':'B版')+comp+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+'</div>';
+          }).join('');
+          var rows=list.slice().sort(function(a,b){return (b.date+b.session).localeCompare(a.date+a.session);});
+          document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
+            var res=t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':'時間出場';
+            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td></tr>';
+          }).join('')||'<tr><td colspan="12">此篩選無紀錄</td></tr>';
+        }
+        fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="12">歷史紀錄載入失敗</td></tr>';});
+        render();
+      })();
     </script>
     <script>
 
