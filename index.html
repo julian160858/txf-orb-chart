@@ -591,6 +591,8 @@
 <header><h1>莊家損益與 GEX（近似版）</h1>
 <div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。GEX 壓力區＝現價上方正 GEX 最大履約價 ±100 點，支撐區＝現價下方同定義。<br><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
 <main><section>
+<div class="sub" id="dealerSummaryMeta" style="font-weight:700"></div>
+<div class="flow-grid" id="dealerSummaryCards" style="margin-bottom:0.75rem"></div>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
 <div class="flow-big" id="dealerBig" style="font-size:1.25rem;line-height:1.6">—</div>
 <div class="flow-grid" id="dealerCards" style="margin-bottom:0.75rem"></div>
@@ -2419,7 +2421,19 @@ function draw(){
 async function refresh(){
  try{
   const r=await fetch('dealer_data.json?t='+Date.now());D=await r.json();
-  $('dealerMeta').textContent='未平倉資料日期：'+D.date+'（盤後）・產生時間 '+D.generated;
+  $('dealerMeta').textContent='損益曲線/GEX 未平倉日期：'+D.date+'（期交所盤後）・產生時間 '+D.generated;
+  const sm=D.summary;
+  if(sm){
+   $('dealerSummaryMeta').textContent='盤後籌碼摘要：'+sm.date+'（來源：'+(sm.source_label||sm.source)+'，更新 '+sm.updated+'）'+(sm.date!==D.date?'；曲線仍為 '+D.date+' 版，期交所公布後更新':'');
+   const scard=(t,v)=>'<div class="flow-card">'+t+'<b>'+v+'</b></div>';
+   let sh='';
+   if(sm.pc_ratio!=null)sh+=scard('P/C 未平倉比（全市場）',sm.pc_ratio+'%'+(sm.pc_change!=null?'（'+(sm.pc_change>=0?'+':'')+sm.pc_change+'%）':''));
+   if(sm.vix!=null)sh+=scard('VIX',sm.vix+(sm.vix_change!=null?'（'+(sm.vix_change>=0?'+':'')+sm.vix_change+'）':''));
+   if(sm.foreign_call_oi!=null)sh+=scard('外資選擇權未平倉','Call '+fmt(sm.foreign_call_oi)+' / Put '+fmt(sm.foreign_put_oi));
+   if(sm.dealer_call_oi!=null)sh+=scard('自營選擇權未平倉','Call '+fmt(sm.dealer_call_oi)+' / Put '+fmt(sm.dealer_put_oi));
+   (sm.series||[]).forEach(x=>{sh+=scard(x.label+(x.month?' '+x.month:'')+' Max OI','Call '+(x.call_max_oi?fmt(x.call_max_oi):'—')+' / Put '+(x.put_max_oi?fmt(x.put_max_oi):'—')+(x.pc_ratio!=null?'・P/C '+x.pc_ratio+'%':''));});
+   $('dealerSummaryCards').innerHTML=sh;
+  }
   $('dealerBtns').innerHTML=D.series.map((s,i)=>
    `<button type="button" class="tab-btn${i===idx?' active':''}" data-i="${i}" style="flex:0 1 auto;padding:0.5rem 1rem">${s.label}</button>`).join('');
   $('dealerBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;refresh();});
