@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:45:54+08:00",
+ "updated": "2026-12-23T10:47:55+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -181,7 +181,7 @@
    "prev_vol_lots": 800,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "LUF",
@@ -331,7 +331,7 @@
    "prev_vol_lots": 2983,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QHF",
@@ -1175,10 +1175,10 @@
    "stop": 440.36,
    "target": 432.35,
    "atr": 2.86,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 440.36,
+   "r": -1.0,
    "atr_tick": 7.4,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
@@ -3682,10 +3682,10 @@
      "stop": 440.36,
      "target": 432.35,
      "atr": 2.86,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 440.36,
+     "r": -1.0,
      "atr_tick": 7.4,
      "prev_week_high": 449.0,
      "prev_week_low": 415.5,
@@ -3726,10 +3726,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 29,
+    "trades": 30,
     "wins": 14,
-    "total_r": 5.19,
-    "avg_r": 0.179
+    "total_r": 4.19,
+    "avg_r": 0.14
    },
    "A": {
     "trades": 20,
@@ -3793,10 +3793,10 @@
      "avg_r": 1.387
     },
     "not_aligned": {
-     "trades": 25,
+     "trades": 26,
      "wins": 10,
-     "total_r": -0.36,
-     "avg_r": -0.014
+     "total_r": -1.36,
+     "avg_r": -0.052
     }
    },
    "HYB": {
