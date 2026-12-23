@@ -332,6 +332,7 @@
       #tab-swing .short{color:var(--down);font-weight:700}
       #tab-swing .tag{display:inline-block;padding:0.125rem 0.5rem;border-radius:999px;font-size:0.8125rem;font-weight:600;background:var(--surface-alt);border:1px solid var(--border)}
       #tab-swing .tag.ab{background:var(--down-bg);border-color:var(--down);color:var(--down)}
+      #tab-swing .tag.mark{background:var(--down-bg);border-color:var(--down);color:var(--down);white-space:nowrap}
       #tab-swing .tag.bigtf{background:var(--up-bg,var(--surface-alt));border-color:var(--up);color:var(--up)}
       #tab-swing .pos{color:var(--up)}
       #tab-swing .neg{color:var(--down)}
@@ -1939,22 +1940,28 @@ scrLoad(); setInterval(scrLoad,60000);
 const swFmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
 const swR=v=>v==null?'—':`<span class="r-cell ${v>0?'pos':v<0?'neg':''}">${v>0?'+':''}${swFmt(v,3)}</span>`;
 const swReason={stop:'已停損',target:'已停利',time:'時間出場',gap_stop:'跳空停損',open:'持倉中'};
+function swMarks(s){
+  const t=[];
+  if(s.foreign_streak_ge3) t.push(`<span class="tag mark">外資連買${s.foreign_streak}天</span>`);
+  if(s.swing_score!=null) t.push(`<span class="tag${s.swing_score_ge4?' mark':''}">三面分${s.swing_score}</span>`);
+  return t.length?t.join(' '):'—';
+}
 function swPendingTable(rows){
   if(!rows.length) return '<p class="empty">今日無新訊號</p>';
-  let h='<table><thead><tr><th>商品</th><th>策略</th><th>訊號日</th><th>訊號收盤</th><th>預估停損</th><th>預估停利</th><th>1口風險/10萬</th></tr></thead><tbody>';
-  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="訊號日">${s.signal_date}</td><td data-label="訊號收盤">${swFmt(s.signal_close)}</td><td data-label="預估停損">${swFmt(s.est_stop)}</td><td data-label="預估停利">${swFmt(s.est_target)}</td><td data-label="1口風險/10萬">${swFmt(s.risk_pct_100k,1)}%</td></tr>`;
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>訊號日</th><th>訊號收盤</th><th>預估停損</th><th>預估停利</th><th>1口風險/10萬</th><th>標記</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="訊號日">${s.signal_date}</td><td data-label="訊號收盤">${swFmt(s.signal_close)}</td><td data-label="預估停損">${swFmt(s.est_stop)}</td><td data-label="預估停利">${swFmt(s.est_target)}</td><td data-label="1口風險/10萬">${swFmt(s.risk_pct_100k,1)}%</td><td data-label="標記">${swMarks(s)}</td></tr>`;
   return h+'</tbody></table><p class="sub" style="margin:0.5rem 0 0">預估停損/停利以訊號日收盤為進場價試算，實際以隔日開盤進場價重算。</p>';
 }
 function swPosTable(rows){
   if(!rows.length) return '<p class="empty">目前空倉</p>';
-  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>停損</th><th>停利</th><th>持有天數</th><th>最新收盤</th><th>浮動R</th></tr></thead><tbody>';
-  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="停損">${swFmt(s.stop)}</td><td data-label="停利">${swFmt(s.target)}</td><td data-label="持有天數">${s.hold_days} / 10</td><td data-label="最新收盤">${swFmt(s.last_close)}</td><td data-label="浮動R">${swR(s.float_r)}</td></tr>`;
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>停損</th><th>停利</th><th>持有天數</th><th>最新收盤</th><th>浮動R</th><th>標記</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="停損">${swFmt(s.stop)}</td><td data-label="停利">${swFmt(s.target)}</td><td data-label="持有天數">${s.hold_days} / 10</td><td data-label="最新收盤">${swFmt(s.last_close)}</td><td data-label="浮動R">${swR(s.float_r)}</td><td data-label="標記">${swMarks(s)}</td></tr>`;
   return h+'</tbody></table>';
 }
 function swHistTable(rows){
   if(!rows.length) return '<p class="empty">尚無已平倉紀錄</p>';
-  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>出場</th><th>持有</th><th>結果</th><th>R</th></tr></thead><tbody>';
-  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="出場">${s.exit_date} @ ${swFmt(s.exit_price)}</td><td data-label="持有">${s.hold_days??'—'} 天</td><td data-label="結果" class="status">${swReason[s.status]||s.status}</td><td data-label="R">${swR(s.r)}</td></tr>`;
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>進場</th><th>出場</th><th>持有</th><th>結果</th><th>R</th><th>標記</th></tr></thead><tbody>';
+  for(const s of rows) h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag">${s.strategy_label}</span></td><td data-label="進場">${s.entry_date} @ ${swFmt(s.entry)}</td><td data-label="出場">${s.exit_date} @ ${swFmt(s.exit_price)}</td><td data-label="持有">${s.hold_days??'—'} 天</td><td data-label="結果" class="status">${swReason[s.status]||s.status}</td><td data-label="R">${swR(s.r)}</td><td data-label="標記">${swMarks(s)}</td></tr>`;
   return h+'</tbody></table>';
 }
 // 回測統計（雙策略聯集 602 筆歸因，兩策略重疊 42 筆；核對 swing_strategy_search.md）
