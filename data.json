@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:10:54+08:00",
+ "updated": "2026-12-23T10:11:54+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -574,6 +574,31 @@
    ]
   },
   {
+   "code": "CHF",
+   "name": "友達期貨",
+   "sym": "2409",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:10",
+   "entry_time": "10:11",
+   "entry": 22.0,
+   "stop": 22.23,
+   "target": 21.58,
+   "atr": 0.23,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.4,
+   "prev_week_high": 23.8,
+   "prev_week_low": 19.65,
+   "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
    "code": "CYF",
    "name": "南亞科期貨",
    "sym": "2408",
@@ -878,6 +903,31 @@
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
    "big_tf_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "DEF",
+   "name": "永豐金期貨",
+   "sym": "2890",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:10",
+   "entry_time": "10:11",
+   "entry": 32.15,
+   "stop": 32.48,
+   "target": 31.56,
+   "atr": 0.33,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.9,
+   "prev_week_high": 37.45,
+   "prev_week_low": 33.05,
+   "big_tf_aligned": true,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -2751,6 +2801,31 @@
      ]
     },
     {
+     "code": "CHF",
+     "name": "友達期貨",
+     "sym": "2409",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:10",
+     "entry_time": "10:11",
+     "entry": 22.0,
+     "stop": 22.23,
+     "target": 21.58,
+     "atr": 0.23,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.4,
+     "prev_week_high": 23.8,
+     "prev_week_low": 19.65,
+     "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
      "code": "CYF",
      "name": "南亞科期貨",
      "sym": "2408",
@@ -3055,6 +3130,31 @@
      "prev_week_high": 560.0,
      "prev_week_low": 446.0,
      "big_tf_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "DEF",
+     "name": "永豐金期貨",
+     "sym": "2890",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:10",
+     "entry_time": "10:11",
+     "entry": 32.15,
+     "stop": 32.48,
+     "target": 31.56,
+     "atr": 0.33,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.9,
+     "prev_week_high": 37.45,
+     "prev_week_low": 33.05,
+     "big_tf_aligned": true,
      "market_aligned": false,
      "groups": [
       "BASE"
