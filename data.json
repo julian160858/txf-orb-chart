@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:22:55+08:00",
+ "updated": "2026-12-23T10:23:54+08:00",
  "date": "2026-12-23",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool": [
@@ -739,10 +739,10 @@
    "stop": 291.35,
    "target": 279.17,
    "atr": 4.35,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:22",
+   "exit_price": 279.17,
+   "r": 1.8,
    "atr_tick": 10.6,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
@@ -1025,10 +1025,10 @@
    "stop": 519.5,
    "target": 501.3,
    "atr": 6.5,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:15",
+   "exit_price": 501.3,
+   "r": 1.8,
    "atr_tick": 7.6,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
@@ -1050,10 +1050,10 @@
    "stop": 519.46,
    "target": 501.37,
    "atr": 6.46,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:22",
+   "exit_price": 501.37,
+   "r": 1.8,
    "atr_tick": 7.6,
    "prev_week_high": 560.0,
    "prev_week_low": 446.0,
@@ -3171,10 +3171,10 @@
      "stop": 291.35,
      "target": 279.17,
      "atr": 4.35,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:22",
+     "exit_price": 279.17,
+     "r": 1.8,
      "atr_tick": 10.6,
      "prev_week_high": 322.0,
      "prev_week_low": 260.0,
@@ -3457,10 +3457,10 @@
      "stop": 519.5,
      "target": 501.3,
      "atr": 6.5,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:15",
+     "exit_price": 501.3,
+     "r": 1.8,
      "atr_tick": 7.6,
      "prev_week_high": 560.0,
      "prev_week_low": 446.0,
@@ -3482,10 +3482,10 @@
      "stop": 519.46,
      "target": 501.37,
      "atr": 6.46,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:22",
+     "exit_price": 501.37,
+     "r": 1.8,
      "atr_tick": 7.6,
      "prev_week_high": 560.0,
      "prev_week_low": 446.0,
@@ -3576,10 +3576,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 28,
-    "wins": 13,
-    "total_r": 3.39,
-    "avg_r": 0.121
+    "trades": 29,
+    "wins": 14,
+    "total_r": 5.19,
+    "avg_r": 0.179
    },
    "A": {
     "trades": 20,
@@ -3602,16 +3602,16 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 36,
-    "wins": 18,
-    "total_r": 10.03,
-    "avg_r": 0.279
+    "trades": 38,
+    "wins": 20,
+    "total_r": 13.63,
+    "avg_r": 0.359
    },
    "A": {
-    "trades": 27,
-    "wins": 13,
-    "total_r": 8.06,
-    "avg_r": 0.299
+    "trades": 28,
+    "wins": 14,
+    "total_r": 9.86,
+    "avg_r": 0.352
    },
    "B": {
     "trades": 25,
@@ -3643,10 +3643,10 @@
      "avg_r": 1.387
     },
     "not_aligned": {
-     "trades": 24,
-     "wins": 9,
-     "total_r": -2.16,
-     "avg_r": -0.09
+     "trades": 25,
+     "wins": 10,
+     "total_r": -0.36,
+     "avg_r": -0.014
     }
    },
    "HYB": {
@@ -3657,10 +3657,10 @@
      "avg_r": 0.633
     },
     "not_aligned": {
-     "trades": 33,
-     "wins": 16,
-     "total_r": 8.13,
-     "avg_r": 0.246
+     "trades": 35,
+     "wins": 18,
+     "total_r": 11.73,
+     "avg_r": 0.335
     }
    },
    "MOM": {
