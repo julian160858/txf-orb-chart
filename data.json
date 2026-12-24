@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:45:05+08:00",
+ "updated": "2026-12-24T09:56:05+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -103,7 +103,7 @@
    "prev_vol_lots": 51905,
    "prev_week_high": 113.0,
    "prev_week_low": 88.8,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "PUF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 8032,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DQF",
@@ -151,7 +151,7 @@
    "prev_vol_lots": 64101,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CHF",
@@ -175,7 +175,7 @@
    "prev_vol_lots": 69296,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "FTF",
@@ -199,7 +199,7 @@
    "prev_vol_lots": 40981,
    "prev_week_high": 201.0,
    "prev_week_low": 150.5,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CYF",
@@ -223,7 +223,7 @@
    "prev_vol_lots": 48710,
    "prev_week_high": 322.0,
    "prev_week_low": 260.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QZF",
@@ -247,7 +247,7 @@
    "prev_vol_lots": 75450,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QEF",
@@ -271,7 +271,7 @@
    "prev_vol_lots": 18708,
    "prev_week_high": 363.0,
    "prev_week_low": 301.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QSF",
@@ -295,7 +295,7 @@
    "prev_vol_lots": 10402,
    "prev_week_high": 559.0,
    "prev_week_low": 435.5,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "PLF",
@@ -319,7 +319,7 @@
    "prev_vol_lots": 11693,
    "prev_week_high": 64.0,
    "prev_week_low": 49.55,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DIF",
@@ -367,7 +367,7 @@
    "prev_vol_lots": 42111,
    "prev_week_high": 46.4,
    "prev_week_low": 42.15,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "OLF",
@@ -391,7 +391,7 @@
    "prev_vol_lots": 1174,
    "prev_week_high": 4455.0,
    "prev_week_low": 3650.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QGF",
@@ -415,7 +415,7 @@
    "prev_vol_lots": 11587,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "QRF",
@@ -439,7 +439,7 @@
    "prev_vol_lots": 2361,
    "prev_week_high": 805.0,
    "prev_week_low": 700.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "DPF",
@@ -511,7 +511,7 @@
    "prev_vol_lots": 1487,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "LUF",
@@ -535,7 +535,7 @@
    "prev_vol_lots": 16856,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "IIF",
@@ -583,7 +583,7 @@
    "prev_vol_lots": 15196,
    "prev_week_high": 59.0,
    "prev_week_low": 50.5,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CLF",
@@ -635,6 +635,42 @@
   }
  ],
  "signals": [
+  {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:54",
+   "entry_time": "09:55",
+   "entry": 45.8,
+   "stop": 46.21,
+   "target": 45.06,
+   "atr": 0.41,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.8,
+   "prev_week_high": 46.4,
+   "prev_week_low": 42.15,
+   "big_tf_aligned": false,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
   {
    "code": "DPF",
    "name": "第一金期貨",
@@ -3247,6 +3283,42 @@
    "date": "2026-12-24",
    "kind": "forward",
    "signals": [
+    {
+     "code": "HSF",
+     "name": "長榮航期貨",
+     "sym": "2618",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:54",
+     "entry_time": "09:55",
+     "entry": 45.8,
+     "stop": 46.21,
+     "target": 45.06,
+     "atr": 0.41,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.8,
+     "prev_week_high": 46.4,
+     "prev_week_low": 42.15,
+     "big_tf_aligned": false,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
     {
      "code": "DPF",
      "name": "第一金期貨",
