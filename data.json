@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:38:05+08:00",
+ "updated": "2026-12-24T10:45:05+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -535,7 +535,7 @@
    "prev_vol_lots": 16856,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "IIF",
@@ -787,6 +787,36 @@
    "no_chase": false,
    "notify_time": "10:20:00",
    "no_chase_r": null
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:30",
+   "status": "no_entry_bar",
+   "atr_tick": 8.1,
+   "prev_week_high": 805.0,
+   "prev_week_low": 700.0,
+   "big_tf_aligned": null,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
   },
   {
    "code": "QRF",
@@ -3667,6 +3697,36 @@
      "no_chase": false,
      "notify_time": "10:20:00",
      "no_chase_r": null
+    },
+    {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:30",
+     "status": "no_entry_bar",
+     "atr_tick": 8.1,
+     "prev_week_high": 805.0,
+     "prev_week_low": 700.0,
+     "big_tf_aligned": null,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
     },
     {
      "code": "QRF",
