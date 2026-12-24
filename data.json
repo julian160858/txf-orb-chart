@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:51:06+08:00",
+ "updated": "2026-12-24T11:52:04+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -79,7 +79,7 @@
    "prev_vol_lots": 72432,
    "prev_week_high": 90.2,
    "prev_week_low": 75.3,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "FZF",
@@ -103,7 +103,7 @@
    "prev_vol_lots": 51905,
    "prev_week_high": 113.0,
    "prev_week_low": 88.8,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "PUF",
@@ -127,7 +127,7 @@
    "prev_vol_lots": 8032,
    "prev_week_high": 3790.0,
    "prev_week_low": 3165.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "DQF",
@@ -151,7 +151,7 @@
    "prev_vol_lots": 64101,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "CHF",
@@ -175,7 +175,7 @@
    "prev_vol_lots": 69296,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "FTF",
@@ -199,7 +199,7 @@
    "prev_vol_lots": 40981,
    "prev_week_high": 201.0,
    "prev_week_low": 150.5,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "CYF",
@@ -247,7 +247,7 @@
    "prev_vol_lots": 75450,
    "prev_week_high": 50.8,
    "prev_week_low": 41.4,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "QEF",
@@ -343,7 +343,7 @@
    "prev_vol_lots": 20207,
    "prev_week_high": 64.8,
    "prev_week_low": 53.1,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "HSF",
@@ -415,7 +415,7 @@
    "prev_vol_lots": 11587,
    "prev_week_high": 745.0,
    "prev_week_low": 607.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "QRF",
@@ -463,7 +463,7 @@
    "prev_vol_lots": 16806,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "UHF",
@@ -511,7 +511,7 @@
    "prev_vol_lots": 1487,
    "prev_week_high": 449.0,
    "prev_week_low": 415.5,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "LUF",
@@ -535,7 +535,7 @@
    "prev_vol_lots": 16856,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "IIF",
@@ -559,7 +559,7 @@
    "prev_vol_lots": 5345,
    "prev_week_high": 198.5,
    "prev_week_low": 161.0,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "CFF",
@@ -583,7 +583,7 @@
    "prev_vol_lots": 15196,
    "prev_week_high": 59.0,
    "prev_week_low": 50.5,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "CLF",
@@ -607,7 +607,7 @@
    "prev_vol_lots": 144086,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 0
+   "day_bars": 12
   },
   {
    "code": "KGF",
@@ -635,6 +635,44 @@
   }
  ],
  "signals": [
+  {
+   "code": "PUF",
+   "name": "小型聯發科期貨",
+   "sym": "2454",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "11:00",
+   "entry_time": "11:15",
+   "entry": 3545.0,
+   "stop": 3584.21,
+   "target": 3474.43,
+   "atr": 39.21,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 10.9,
+   "prev_week_high": 3790.0,
+   "prev_week_low": 3165.0,
+   "big_tf_aligned": false,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
   {
    "code": "HSF",
    "name": "長榮航期貨",
@@ -830,6 +868,186 @@
    "no_chase": null,
    "notify_time": null,
    "no_chase_r": null
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "entry_time": "09:45",
+   "entry": 32.25,
+   "stop": 32.48,
+   "target": 31.84,
+   "atr": 0.23,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.5,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": true,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:32",
+   "entry_time": "09:33",
+   "entry": 32.25,
+   "stop": 32.47,
+   "target": 31.85,
+   "atr": 0.22,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.5,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": true,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CFF",
+   "name": "台塑期貨",
+   "sym": "1301",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:19",
+   "entry_time": "10:20",
+   "entry": 58.2,
+   "stop": 58.71,
+   "target": 57.28,
+   "atr": 0.51,
+   "status": "stop",
+   "exit_time": "10:46",
+   "exit_price": 58.71,
+   "r": -1.0,
+   "atr_tick": 6.5,
+   "prev_week_high": 59.0,
+   "prev_week_low": 50.5,
+   "big_tf_aligned": false,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:30",
+   "entry_time": "10:45",
+   "entry": 41.95,
+   "stop": 42.32,
+   "target": 41.29,
+   "atr": 0.37,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 42.32,
+   "r": -1.0,
+   "atr_tick": 6.8,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": true,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:36",
+   "entry_time": "10:37",
+   "entry": 41.95,
+   "stop": 42.33,
+   "target": 41.27,
+   "atr": 0.38,
+   "status": "stop",
+   "exit_time": "10:51",
+   "exit_price": 42.33,
+   "r": -1.0,
+   "atr_tick": 6.8,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": true,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   }
  ],
  "history": [
@@ -3372,6 +3590,44 @@
    "kind": "forward",
    "signals": [
     {
+     "code": "PUF",
+     "name": "小型聯發科期貨",
+     "sym": "2454",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "11:00",
+     "entry_time": "11:15",
+     "entry": 3545.0,
+     "stop": 3584.21,
+     "target": 3474.43,
+     "atr": 39.21,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 10.9,
+     "prev_week_high": 3790.0,
+     "prev_week_low": 3165.0,
+     "big_tf_aligned": false,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
      "code": "HSF",
      "name": "長榮航期貨",
      "sym": "2618",
@@ -3566,6 +3822,186 @@
      "no_chase": null,
      "notify_time": null,
      "no_chase_r": null
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "entry_time": "09:45",
+     "entry": 32.25,
+     "stop": 32.48,
+     "target": 31.84,
+     "atr": 0.23,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.5,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": true,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:32",
+     "entry_time": "09:33",
+     "entry": 32.25,
+     "stop": 32.47,
+     "target": 31.85,
+     "atr": 0.22,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.5,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": true,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CFF",
+     "name": "台塑期貨",
+     "sym": "1301",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:19",
+     "entry_time": "10:20",
+     "entry": 58.2,
+     "stop": 58.71,
+     "target": 57.28,
+     "atr": 0.51,
+     "status": "stop",
+     "exit_time": "10:46",
+     "exit_price": 58.71,
+     "r": -1.0,
+     "atr_tick": 6.5,
+     "prev_week_high": 59.0,
+     "prev_week_low": 50.5,
+     "big_tf_aligned": false,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:30",
+     "entry_time": "10:45",
+     "entry": 41.95,
+     "stop": 42.32,
+     "target": 41.29,
+     "atr": 0.37,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 42.32,
+     "r": -1.0,
+     "atr_tick": 6.8,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": true,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:36",
+     "entry_time": "10:37",
+     "entry": 41.95,
+     "stop": 42.33,
+     "target": 41.27,
+     "atr": 0.38,
+     "status": "stop",
+     "exit_time": "10:51",
+     "exit_price": 42.33,
+     "r": -1.0,
+     "atr_tick": 6.8,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": true,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     }
    ],
    "pool_version": "2026-12-24"
@@ -3574,10 +4010,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 41,
+    "trades": 42,
     "wins": 24,
-    "total_r": 17.16,
-    "avg_r": 0.419
+    "total_r": 16.16,
+    "avg_r": 0.385
    },
    "A": {
     "trades": 28,
@@ -3586,10 +4022,10 @@
     "avg_r": 0.446
    },
    "B": {
-    "trades": 19,
+    "trades": 20,
     "wins": 7,
-    "total_r": -1.68,
-    "avg_r": -0.088
+    "total_r": -2.68,
+    "avg_r": -0.134
    },
    "AB": {
     "trades": 15,
@@ -3600,10 +4036,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 47,
+    "trades": 49,
     "wins": 27,
-    "total_r": 21.76,
-    "avg_r": 0.463
+    "total_r": 19.76,
+    "avg_r": 0.403
    },
    "A": {
     "trades": 33,
@@ -3612,10 +4048,10 @@
     "avg_r": 0.514
    },
    "B": {
-    "trades": 25,
+    "trades": 27,
     "wins": 8,
-    "total_r": -5.01,
-    "avg_r": -0.2
+    "total_r": -7.01,
+    "avg_r": -0.26
    },
    "AB": {
     "trades": 20,
@@ -3635,10 +4071,10 @@
   "BIG_TF": {
    "ORB": {
     "aligned": {
-     "trades": 6,
+     "trades": 7,
      "wins": 5,
-     "total_r": 5.29,
-     "avg_r": 0.882
+     "total_r": 4.29,
+     "avg_r": 0.613
     },
     "not_aligned": {
      "trades": 35,
@@ -3649,16 +4085,16 @@
    },
    "HYB": {
     "aligned": {
-     "trades": 5,
+     "trades": 6,
      "wins": 3,
-     "total_r": 2.13,
-     "avg_r": 0.426
+     "total_r": 1.13,
+     "avg_r": 0.188
     },
     "not_aligned": {
-     "trades": 42,
+     "trades": 43,
      "wins": 24,
-     "total_r": 19.63,
-     "avg_r": 0.467
+     "total_r": 18.63,
+     "avg_r": 0.433
     }
    },
    "MOM": {
