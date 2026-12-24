@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:20:05+08:00",
+ "updated": "2026-12-24T10:22:06+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -751,6 +751,41 @@
    "no_chase_r": null
   },
   {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:20",
+   "status": "no_entry_bar",
+   "atr_tick": 8.1,
+   "prev_week_high": 805.0,
+   "prev_week_low": 700.0,
+   "big_tf_aligned": null,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": null
+  },
+  {
    "code": "DPF",
    "name": "第一金期貨",
    "sym": "2892",
@@ -829,11 +864,19 @@
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "10:19",
-   "status": "no_entry_bar",
+   "entry_time": "10:20",
+   "entry": 58.2,
+   "stop": 58.71,
+   "target": 57.28,
+   "atr": 0.51,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.5,
    "prev_week_high": 59.0,
    "prev_week_low": 50.5,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "composite_score": 0,
    "composite_parts": {
     "big_tf": 0,
@@ -3506,6 +3549,41 @@
      "no_chase_r": null
     },
     {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:20",
+     "status": "no_entry_bar",
+     "atr_tick": 8.1,
+     "prev_week_high": 805.0,
+     "prev_week_low": 700.0,
+     "big_tf_aligned": null,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": null
+    },
+    {
      "code": "DPF",
      "name": "第一金期貨",
      "sym": "2892",
@@ -3584,11 +3662,19 @@
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "10:19",
-     "status": "no_entry_bar",
+     "entry_time": "10:20",
+     "entry": 58.2,
+     "stop": 58.71,
+     "target": 57.28,
+     "atr": 0.51,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.5,
      "prev_week_high": 59.0,
      "prev_week_low": 50.5,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "composite_score": 0,
      "composite_parts": {
       "big_tf": 0,
