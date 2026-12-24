@@ -441,6 +441,7 @@
       #tab-txfswing .card b{display:block;font-size:1.5rem;color:var(--text)}
       #txfSwingChartBox{position:relative;height:540px!important;overflow:hidden}
       #txfSwingPerfBox{position:relative;height:300px!important;overflow:hidden}
+      #txfSwingLiveBox{position:relative;height:380px!important;overflow:hidden}
       #txfSwingChart,#txfSwingPerf{position:absolute;inset:0;width:100%;height:100%!important;display:block;touch-action:pan-y}
       #txfSwingTip{position:absolute;pointer-events:none;background:rgba(20,24,32,.92);color:#fff;border-radius:.5rem;padding:.5rem .625rem;font-size:.8125rem;line-height:1.55;white-space:nowrap;z-index:3}
       #tab-txfswing .chip.small{min-height:2.5rem;padding:.375rem .875rem;font-size:.875rem}
@@ -452,7 +453,7 @@
       #tab-txfswing th:first-child,#tab-txfswing td:first-child{text-align:left}
       #tab-txfswing thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-size:0.8125rem}
       #tab-txfswing footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
-      @media(max-width:640px){#tab-txfswing section{padding:0.875rem 0.75rem}#txfSwingChartBox{height:360px!important}#txfSwingPerfBox{height:300px!important}.tab-bar{flex-wrap:wrap}.tab-btn{flex:1 1 30%}}
+      @media(max-width:640px){#tab-txfswing section{padding:0.875rem 0.75rem}#txfSwingLiveBox{height:300px!important}#txfSwingChartBox{height:360px!important}#txfSwingPerfBox{height:300px!important}.tab-bar{flex-wrap:wrap}.tab-btn{flex:1 1 30%}}
     </style>
   </head>
   <body>
@@ -492,26 +493,29 @@
       </div>
       <div id="tab-txfswing" hidden>
 <header><h1>台指期貨波段</h1>
-<div class="sub">回測紀錄與進出場訊號（加權指數代理台指期、不含夜盤，微台 1 口含成本）。只記錄不下單，真錢前先紙上前向累積 20 筆。<br><span id="txfSwingMeta">載入中…</span></div></header>
+<div class="sub"><b>即時／前向：台指期貨口徑（含夜盤）</b>；<b>歷史回測：加權指數代理（不含夜盤）</b>，兩口徑價格與訊號時點不同、不可直接相比。微台 1 口含成本，只記錄不下單，真錢前先紙上前向累積 20 筆。<br><span id="txfSwingMeta">載入中…</span></div></header>
 <main>
 <section><h2>策略</h2><div class="chip-row" id="txfSwingBtns"></div>
 <p class="sub" id="txfSwingDesc" style="margin:0"></p>
 <div class="stats" id="txfSwingStats"></div></section>
-<section><h2>前向記錄（今日訊號／持倉）</h2>
-<div class="sub" id="txfSwingLive">載入中…</div></section>
-<section><h2>走勢與進出場訊號</h2>
+<section><h2>前向記錄（台指期貨・今日訊號／持倉）</h2>
+<div class="sub" id="txfSwingLive">載入中…</div>
+<div class="sub" id="txfSwingSpot" style="margin:0.5rem 0">台指期現價載入中…</div>
+<div id="txfSwingLiveBox"><canvas id="txfSwingLiveChart"></canvas></div>
+<div class="sub">台指期貨日夜連續 60 分 K（種子＋鉅亨 1 分 K，約延遲 1 分鐘，每 60 秒更新）；藍線＝現價，持倉／待進場的進場・停損・停利以水平線標示。</div></section>
+<section><h2>走勢與進出場訊號（歷史回測・加權指數）</h2>
 <div class="chip-row" id="txfSwingRange" aria-label="走勢圖顯示範圍"></div>
 <div class="sub legend">▲ 做多進場　▼ 做空進場　● 出場（紅賺綠賠，K 棒紅漲綠跌）</div>
 <div id="txfSwingChartBox"><canvas id="txfSwingChart"></canvas><div id="txfSwingTip" hidden></div></div>
 <div class="sub" id="txfSwingHover">移動滑鼠或點按圖表，查看日期、價格與進出場訊號。</div></section>
-<section><h2>績效表現（全期間累計損益）</h2>
+<section><h2>績效表現（歷史回測・加權指數，全期間累計損益）</h2>
 <div class="sub" style="margin-bottom:0.5rem">依出場時間累計，微台 1 口含成本；紅色區間為最大回撤。</div>
 <div id="txfSwingPerfBox"><canvas id="txfSwingPerf"></canvas></div>
 <div class="sub" id="txfSwingPerfInfo"></div></section>
-<section><h2>歷史回測紀錄</h2>
+<section><h2>歷史回測紀錄（加權指數）</h2>
 <div class="wrap"><table><thead><tr><th>進場時間</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場時間</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfSwingBody"></tbody></table></div></section>
 </main>
-<footer>資料：Yahoo 加權指數日線（10 年）／60 分 K（2 年）代理台指期，不含夜盤，夜盤觸停損實際會更早出場；成本來回 14 點（手續費 NT$50/邊＋滑價 2 點/邊，微台 NT$10/點）。十年牛市灌水只做多績效，數字為回測、非未來保證。研究用途，非投資建議。</footer>
+<footer>口徑：即時／前向判定用台指期貨（期交所日行情近月日線＋日夜連續 60 分 K，含夜盤）；歷史回測用 Yahoo 加權指數日線（10 年）／60 分 K（2 年）代理，不含夜盤，夜盤觸停損實際會更早出場，兩口徑不可直接相比；成本來回 14 點（手續費 NT$50/邊＋滑價 2 點/邊，微台 NT$10/點）。十年牛市灌水只做多績效，數字為回測、非未來保證。研究用途，非投資建議。</footer>
       </div>
       <div id="tab-screener" hidden>
 
@@ -2660,18 +2664,132 @@ window.addEventListener('resize',draw);
     }).join('');
     draw(); drawPerf();
   }
-  window.txfSwingRefresh=function(){render();};
+  window.txfSwingRefresh=function(){render();drawLive();refreshLive();};
   window.addEventListener('resize',function(){
-    if(!document.getElementById('tab-txfswing').hidden){draw();drawPerf();}});
+    if(!document.getElementById('tab-txfswing').hidden){draw();drawPerf();drawLive();}});
   var chartCv=document.getElementById('txfSwingChart');
   chartCv.addEventListener('pointermove',onHover);
   chartCv.addEventListener('click',onHover);
   chartCv.addEventListener('pointerleave',function(){
     document.getElementById('txfSwingTip').hidden=true;});
+
+  var liveData=null, liveBars=[], spotPx=null, spotT=null;
+  function aggLive(seedBars, mins){
+    var m={};
+    seedBars.forEach(function(r){m[r[0]]={t:r[0],o:r[1],h:r[2],l:r[3],c:r[4]};});
+    mins.forEach(function(x){
+      var d=new Date(x.t*1000), mm=d.getHours()*60+d.getMinutes();
+      var b=(mm>=525&&mm<825)?525+Math.floor((mm-525)/15)*15:Math.floor(mm/15)*15;
+      d.setHours(Math.floor(b/60),b%60,0,0);
+      var k=Math.floor(d.getTime()/1000), bar=m[k];
+      if(!bar)m[k]={t:k,o:x.o,h:x.h,l:x.l,c:x.c};
+      else{bar.h=Math.max(bar.h,x.h);bar.l=Math.min(bar.l,x.l);bar.c=x.c;}
+    });
+    var now=Math.floor(Date.now()/1000);
+    var b15=Object.keys(m).map(function(k){return m[k];})
+      .filter(function(b){return b.t+900<=now;}).sort(function(a,b){return a.t-b.t;});
+    var out=[],group=[],gkey=null;
+    b15.forEach(function(b){
+      var d=new Date(b.t*1000),mm=d.getHours()*60+d.getMinutes(),key;
+      if(mm>=525&&mm<825)key=d.toDateString()+'day';
+      else if(mm>=900)key=d.toDateString()+'night';
+      else{var y=new Date(b.t*1000-86400000);key=y.toDateString()+'night';}
+      if(key!==gkey){group=[];gkey=key;}
+      group.push(b);
+      if(group.length===4){
+        out.push({t:group[0].t,o:group[0].o,
+          h:Math.max.apply(null,group.map(function(x){return x.h;})),
+          l:Math.min.apply(null,group.map(function(x){return x.l;})),
+          c:group[3].c});
+        group=[];
+      }
+    });
+    return out.slice(-240);
+  }
+  function drawLive(){
+    var cv=document.getElementById('txfSwingLiveChart'),
+        box=document.getElementById('txfSwingLiveBox');
+    if(!cv||!liveBars.length)return;
+    var g=setup(cv,box); if(!g)return;
+    var ctx=g.ctx,W=g.W,H=g.H,dark=g.dark,bars=liveBars;
+    var padL=10,padR=78,padT=18,padB=38,cw=W-padL-padR,ch=H-padT-padB;
+    var lo=Infinity,hi=-Infinity;
+    bars.forEach(function(b){lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
+    if(spotPx!=null){lo=Math.min(lo,spotPx);hi=Math.max(hi,spotPx);}
+    var pad=(hi-lo)*0.06||100;lo-=pad;hi+=pad;
+    var X=function(i){return padL+cw*(i+0.5)/bars.length;},
+        Y=function(v){return padT+ch*(hi-v)/(hi-lo);};
+    ctx.strokeStyle=dark?'#3a3f4a':'#e2e2e2';ctx.fillStyle=dark?'#c9ccd4':'#555';
+    ctx.font='13px sans-serif';ctx.lineWidth=1;ctx.textAlign='left';
+    for(var k=0;k<=5;k++){var v=lo+(hi-lo)*k/5,y=Y(v);
+      ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();
+      ctx.fillText(fmt(v),padL+cw+8,y+4);}
+    var bw=Math.max(2,Math.min(16,cw/bars.length*0.72));
+    bars.forEach(function(b,i){var col=b.c>=b.o?'#d32f2f':'#2e7d32';
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(X(i),Y(b.h));ctx.lineTo(X(i),Y(b.l));ctx.stroke();
+      var y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
+      ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(2,y2-y1));});
+    function hline(v,col,label){
+      if(v==null||v<lo||v>hi)return;
+      ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(padL+cw,Y(v));ctx.stroke();
+      ctx.setLineDash([]);ctx.fillStyle=col;ctx.font='bold 12px sans-serif';
+      ctx.fillText(label+' '+fmt(v),padL+4,Y(v)-5);
+    }
+    if(liveData)liveData.strategies.forEach(function(s){
+      if(s.position){hline(s.position.entry,'#1565c0',s.label+' 進場');
+        hline(s.position.stop,'#2e7d32',s.label+' 停損');
+        hline(s.position.target,'#d32f2f',s.label+' 停利');}
+      else if(s.pending){hline(s.pending.stop_ref,'#2e7d32',s.label+' 停損參考');
+        hline(s.pending.target_ref,'#d32f2f',s.label+' 停利參考');}
+    });
+    if(spotPx!=null){ctx.strokeStyle='#0090ff';ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.moveTo(padL,Y(spotPx));ctx.lineTo(padL+cw,Y(spotPx));ctx.stroke();
+      ctx.fillStyle='#0071cc';ctx.font='bold 13px sans-serif';
+      ctx.fillText('現價 '+fmt(spotPx),padL+cw-92,Y(spotPx)-6);}
+    ctx.fillStyle=dark?'#c9ccd4':'#555';ctx.font='13px sans-serif';
+    for(var q=0;q<=4;q++){var ii=Math.round((bars.length-1)*q/4);
+      ctx.textAlign=q===0?'left':(q===4?'right':'center');
+      ctx.fillText(dstr(bars[ii].t),X(ii),H-12);}
+    ctx.textAlign='left';
+  }
+  function refreshLive(){
+    var now=Math.floor(Date.now()/1000);
+    Promise.all([
+      fetch('txf_seed.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return{bars:[]};}),
+      fetch('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=1&symbol=TWF:TXF:FUTURES&from='+(now-2*86400)+'&to='+now)
+        .then(function(r){return r.json();}).catch(function(){return null;}),
+      fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES?t='+Date.now())
+        .then(function(r){return r.json();}).catch(function(){return null;})
+    ]).then(function(res){
+      var mins=[];
+      if(res[1]&&res[1].data&&res[1].data.t){
+        var d=res[1].data;
+        for(var i=0;i<d.t.length;i++)
+          if(d.c[i]!=null)mins.push({t:d.t[i],o:d.o[i],h:d.h[i],l:d.l[i],c:d.c[i]});
+        mins.sort(function(a,b){return a.t-b.t;});
+      }
+      liveBars=aggLive(res[0].bars||[],mins);
+      var q=res[2]&&res[2].data&&res[2].data[0];
+      if(q&&q['6']!=null){spotPx=q['6'];spotT=q['200007']||now;}
+      else if(mins.length){spotPx=mins[mins.length-1].c;spotT=mins[mins.length-1].t;}
+      var el=document.getElementById('txfSwingSpot');
+      if(el&&spotPx!=null){
+        var dt=new Date(spotT*1000);
+        el.innerHTML='<b>台指期現價 '+fmt(spotPx)+'</b>（'+dt.getHours()+':'+
+          ('0'+dt.getMinutes()).slice(-2)+'，鉅亨約延遲 1 分鐘，含夜盤）';
+      }
+      drawLive();
+    });
+  }
+  window.txfSwingLiveRefresh=refreshLive;
+  refreshLive(); setInterval(function(){
+    if(!document.getElementById('tab-txfswing').hidden)refreshLive();},60000);
   fetch('txf_swing_history.json').then(function(r){return r.json();}).then(function(d){data=d;
     document.getElementById('txfSwingMeta').textContent=d.note+'（產生 '+d.generated+'）';render();
   }).catch(function(){document.getElementById('txfSwingMeta').textContent='回測資料載入失敗';});
-  fetch('txf_swing_live.json').then(function(r){return r.json();}).then(function(d){
+  fetch('txf_swing_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){liveData=d;drawLive();
     var el=document.getElementById('txfSwingLive');
     var lines=d.strategies.map(function(s){
       var st='空手';
