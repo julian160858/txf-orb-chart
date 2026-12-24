@@ -426,6 +426,7 @@
       #txfHist th:first-child,#txfHist td:first-child{text-align:left}
       #txfHist thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-size:.8125rem}
       #txfHist .tag{display:inline-block;padding:.125rem .5rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);font-size:.8125rem;white-space:nowrap}
+      #txfHist .tag.event{background:var(--down-bg,var(--surface-alt));border-color:var(--down);color:var(--down);font-weight:700;white-space:nowrap;word-break:keep-all}
       @media(max-width:640px){#txfHist{padding:.875rem .75rem}#txfHist .chip{min-height:2.75rem}}
 
       #tab-txfswing header{padding:1.25rem 0.25rem 0.5rem}
@@ -483,11 +484,11 @@
       </div>
       <div id="app"><p class="loading">載入行情中…</p></div>
       <section id="txfHist"><h2>歷史交易紀錄</h2>
-      <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。</p>
+      <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。美股假日前夕／提前收盤只加「事件」標記並行記錄，原版規則不變、不跳過訊號，累積樣本再評估。</p>
       <div class="chip-row" id="txfHistSrc"></div>
       <div class="chip-row" id="txfHistSess"></div>
       <div class="stats" id="txfHistStats"></div>
-      <div class="wrap"><table><thead><tr><th>日期</th><th>時段</th><th>版本</th><th>來源</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfHistBody"></tbody></table></div>
+      <div class="wrap"><table><thead><tr><th>日期</th><th>時段</th><th>版本</th><th>來源</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場</th><th>結果</th><th>R</th><th>損益</th><th>事件</th></tr></thead><tbody id="txfHistBody"></tbody></table></div>
       </section>
       <div class="toast-wrap" id="toastWrap"></div>
       </div>
@@ -1765,22 +1766,25 @@
           var hasPnl=t.some(function(x){return x.pnl!=null;});
           return {n:t.length,w:w,l:t.length-w,R:R,avg:t.length?R/t.length:0,pnl:pnl,hasPnl:hasPnl};}
         function fmtR(r){return (r>0?'+':'')+r.toFixed(2)+'R';}
+        function evOf(t){if(t.event_tag)return{tag:t.event_tag,detail:t.event_detail||''};var c=(data&&data.event_calendar)||[];for(var i=0;i<c.length;i++){if(c[i].date===t.date&&c[i].session===t.session)return c[i];}return null;}
         function render(){
           chips('txfHistSrc',srcs,src,function(v){src=v;});
           chips('txfHistSess',sesss,sess,function(v){sess=v;});
           var list=filt();
           var comp=src==='all'?'（回測＋前向，組成見逐筆來源）':src==='forward'?'（登記前向＋未登記觀察）':'（回測）';
+          var evList=list.filter(function(t){return t.version==='orig'&&t.status==='traded'&&evOf(t);});
+          var evR=evList.reduce(function(a,t){return a+(t.r||0);},0);
           document.getElementById('txfHistStats').innerHTML=['orig','B'].map(function(ver){
             var st=stat(list,ver);
             return '<div class="card"><span>'+(ver==='orig'?'原版':'B版')+comp+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+'</div>';
-          }).join('');
+          }).join('')+'<div class="card"><span>事件標記（原版'+comp+'）</span><b>'+fmtR(evR)+'</b>'+evList.length+' 筆 · 假日前夕／提前收盤，只標記不改規則</div>';
           var rows=list.slice().sort(function(a,b){return (b.date+b.session).localeCompare(a.date+a.session);});
           document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
             var res=t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':'時間出場';
-            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td></tr>';
-          }).join('')||'<tr><td colspan="12">此篩選無紀錄</td></tr>';
+            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
+          }).join('')||'<tr><td colspan="13">此篩選無紀錄</td></tr>';
         }
-        fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="12">歷史紀錄載入失敗</td></tr>';});
+        fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});
         render();
       })();
     </script>
