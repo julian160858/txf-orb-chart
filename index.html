@@ -546,6 +546,7 @@
   混合版 HYB：1 分 K 收盤突破區間＋EMA300/900＋VWAP 同向觸發、停損 1×15 分 ATR、停利 1.8R，與 ORB 並行記錄不取代。注意檢查點每 15 分鐘一次，前向記錄的是「檢查點版混合」，通知延遲可能吃掉回測的進場時機優勢，與回測即時版不同。<br>
   改善組合並行記錄：A＝ATR/tick ≥8、B＝大盤（加權指數 15 分 K EMA20/60）同向、A+B 兩者組合；今日訊號預設呈現 A+B 混合版（回測期望值最高），通知也只推 A+B 混合版，其他組別不推播。<br>
   大級別同向標記：進場已突破個股自身前週高（做多）/跌破前週低（做空）者加註，僅並行記錄累積樣本，不改主推與通知規則；候選池顯示每檔前週高/低。<br>
+  股期口徑（2026-12-24 起）：訊號判定維持現股代理，盤後以期交所逐筆股期真價重算每筆進場/停損/停利/R（表格「股期R」欄、統計「主推・股期口徑」卡）；現股代理高估主推期望約一倍（回測股期 R+0.118 vs 代理 +0.229），績效判讀以股期口徑為準，逐筆未公布日待補算顯示「—」。<br>
   假設組（2026-12-24 起）：混合版＋A 組＋綜合分≥1（大級別+1、順跳空-1、外資同向+1、投信反向+1），只並行記錄前向驗證、不推播，主推仍為 A+B 混合版。<br>
   動能：已降純觀察（不推播、仍記錄），近 10 日 ≥2 漲停＋前一日現貨量 &gt;3,000 張，盤中收盤突破前 10 日最高做多。<br>
   資料：現股 1 分 K（鉅亨網，約延遲 1 分鐘）／歷史種子 Yahoo；本頁每 60 秒自動更新。研究用途，非投資建議。
@@ -1818,11 +1819,12 @@ const scrFmt=(v,d=2)=>v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFra
 const scrStatusTxt={stop:'已停損',target:'已停利',time:'時間出場',open:'持倉中',no_entry_bar:'無進場K'};
 function scrSigTable(sigs){
   if(!sigs.length) return '<p class="empty">目前無訊號</p>';
-  let h='<table><thead><tr><th>商品</th><th>策略</th><th>組別</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R</th></tr></thead><tbody>';
+  let h='<table><thead><tr><th>商品</th><th>策略</th><th>組別</th><th>方向</th><th>訊號</th><th>進場</th><th>停損</th><th>停利</th><th>狀態</th><th>R（現股）</th><th>股期R</th></tr></thead><tbody>';
   for(const s of sigs){
     const dir=s.direction==='long'?'<span class="long">▲ 做多</span>':'<span class="short">▼ 做空</span>';
     const r=s.r==null?'—':`<span class="r-cell ${s.r>0?'pos':s.r<0?'neg':''}">${s.r>0?'+':''}${scrFmt(s.r)}</span>`;
-    h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td data-label="組別">${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}${s.big_tf_aligned?' <span class="tag bigtf" title="進場已突破前週高/跌破前週低">大級別同向</span>':''}${(s.strategy==='HYB'&&(s.groups||[]).includes('A')&&s.composite_score>=1)?' <span class="tag hyp" title="假設組：混合+A組+綜合分≥1，只記錄不推播、主推不變">假設組</span>':''}</td><td data-label="方向">${dir}</td><td data-label="訊號">${s.signal_time}</td><td data-label="進場">${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td data-label="停損">${scrFmt(s.stop)}</td><td data-label="停利">${scrFmt(s.target)}</td><td data-label="狀態" class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td data-label="R">${r}</td></tr>`;
+    const fr=(s.fut&&s.fut.r!=null)?`<span class="r-cell ${s.fut.r>0?'pos':s.fut.r<0?'neg':''}" title="股期口徑：進場 ${scrFmt(s.fut.entry)} 停損 ${scrFmt(s.fut.stop)} 停利 ${scrFmt(s.fut.target)} ${scrStatusTxt[s.fut.status]||s.fut.status}${s.fut.exit_time?' '+s.fut.exit_time:''}（期交所逐筆盤後重算）">${s.fut.r>0?'+':''}${scrFmt(s.fut.r)}</span>`:'—';
+    h+=`<tr><td>${s.name}（${s.code}）</td><td data-label="策略"><span class="tag ${s.strategy==='MOM'?'mom':s.strategy==='HYB'?'hyb':''}">${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy}</span></td><td data-label="組別">${(s.groups||[]).map(g=>`<span class="tag${g==='AB'?' ab':''}">${{BASE:'基準',A:'A',B:'B',AB:'A+B',OBS:'觀察'}[g]||g}</span>`).join(' ')}${s.big_tf_aligned?' <span class="tag bigtf" title="進場已突破前週高/跌破前週低">大級別同向</span>':''}${(s.strategy==='HYB'&&(s.groups||[]).includes('A')&&s.composite_score>=1)?' <span class="tag hyp" title="假設組：混合+A組+綜合分≥1，只記錄不推播、主推不變">假設組</span>':''}</td><td data-label="方向">${dir}</td><td data-label="訊號">${s.signal_time}</td><td data-label="進場">${s.entry_time||'—'} @ ${scrFmt(s.entry)}</td><td data-label="停損">${scrFmt(s.stop)}</td><td data-label="停利">${scrFmt(s.target)}</td><td data-label="狀態" class="status">${scrStatusTxt[s.status]||s.status}${s.exit_time?' '+s.exit_time:''}</td><td data-label="R（現股）">${r}</td><td data-label="股期R">${fr}</td></tr>`;
   }
   return h+'</tbody></table>';
 }
@@ -1909,8 +1911,12 @@ function scrRenderStats(d){
   const hyp=(d.stats&&d.stats.HYP)||null;
   const hypCard=hyp?(()=>{const c=hyp.cumulative,t=hyp.today;
     return `<div class="card" title="假設組只並行記錄前向驗證，不推播、主推（A+B混合）不變"><span class="card-title">假設組・混合A＋綜合分≥1</span><b class="${c.total_r>0?'pos':c.total_r<0?'neg':''}">${c.total_r>0?'+':''}${scrFmt(c.total_r)}R</b>累計 ${c.trades} 筆（前向，${hyp.start_date} 起）<br>勝 ${c.wins}／敗 ${c.losses}｜平均 ${c.avg_r==null?'—':scrFmt(c.avg_r,3)}R<br>今日 ${t.trades} 筆（勝 ${t.wins}／敗 ${t.losses}）總 ${scrSignedR(t.total_r)}<span class="sel-note">假設組・主推不變・不推播（回測參考 117 筆 R+0.453）</span></div>`;})():'';
+  const fut=(d.stats&&d.stats.FUT)||null;
+  const futCard=fut?(()=>{const c=fut.MAIN.cumulative,t=fut.MAIN.today;
+    const pend=fut.pending_dates&&fut.pending_dates.length?`待補算 ${fut.pending_dates.join('、')}`:'已結算至最新';
+    return `<div class="card hl" title="股期口徑：訊號判定維持現股代理，盤後以期交所逐筆股期真價重算進場/停損/停利/R。現股代理高估主推期望約一倍，績效判讀以此卡為準"><span class="card-title">主推・股期口徑（A+B混合）</span><b class="${c.total_r>0?'pos':c.total_r<0?'neg':''}">${c.total_r>0?'+':''}${scrFmt(c.total_r)}R</b>累計 ${c.trades} 筆（前向股期真價）<br>勝 ${c.wins}／敗 ${c.losses}｜平均 ${c.avg_r==null?'—':scrFmt(c.avg_r,3)}R<br>今日 ${t.trades} 筆（勝 ${t.wins}／敗 ${t.losses}）總 ${scrSignedR(t.total_r)}<span class="sel-note">股期真價重算・判讀以此為準（${pend}）</span></div>`;})():'';
   document.getElementById('scrStats').innerHTML=
-    ['HYB','ORB'].flatMap(k=>['AB','A','B','BASE'].map(g=>card(k,g))).concat([card('MOM','OBS'),hypCard]).join('');
+    ['HYB','ORB'].flatMap(k=>['AB','A','B','BASE'].map(g=>card(k,g))).concat([card('MOM','OBS'),hypCard,futCard]).join('');
   document.querySelectorAll('#scrStats .card').forEach(c=>{
     const pick=()=>{
       scrSelCard=scrSelCard===c.dataset.card?null:c.dataset.card;
