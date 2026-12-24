@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:29:05+08:00",
+ "updated": "2026-12-24T10:30:07+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -711,6 +711,36 @@
    "code": "OLF",
    "name": "小型大立光期貨",
    "sym": "3008",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:15",
+   "status": "no_entry_bar",
+   "atr_tick": 13.3,
+   "prev_week_high": 4455.0,
+   "prev_week_low": 3650.0,
+   "big_tf_aligned": null,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
+   "code": "OLF",
+   "name": "小型大立光期貨",
+   "sym": "3008",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "10:18",
@@ -749,6 +779,36 @@
    "no_chase": false,
    "notify_time": "10:20:00",
    "no_chase_r": null
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:15",
+   "status": "no_entry_bar",
+   "atr_tick": 8.1,
+   "prev_week_high": 805.0,
+   "prev_week_low": 700.0,
+   "big_tf_aligned": null,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
   },
   {
    "code": "QRF",
@@ -891,42 +951,6 @@
     "gap_chase": 0,
     "foreign": -1,
     "trust": 1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "CLF",
-   "name": "兆豐金期貨",
-   "sym": "2886",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:28",
-   "entry_time": "10:29",
-   "entry": 42.0,
-   "stop": 42.39,
-   "target": 41.3,
-   "atr": 0.39,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 6.8,
-   "prev_week_high": 47.9,
-   "prev_week_low": 44.75,
-   "big_tf_aligned": true,
-   "composite_score": -1,
-   "composite_parts": {
-    "big_tf": 1,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
    },
    "event_day": [
     "美國初領失業救濟/美股提早收盤"
@@ -3553,6 +3577,36 @@
      "code": "OLF",
      "name": "小型大立光期貨",
      "sym": "3008",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:15",
+     "status": "no_entry_bar",
+     "atr_tick": 13.3,
+     "prev_week_high": 4455.0,
+     "prev_week_low": 3650.0,
+     "big_tf_aligned": null,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "OLF",
+     "name": "小型大立光期貨",
+     "sym": "3008",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "10:18",
@@ -3591,6 +3645,36 @@
      "no_chase": false,
      "notify_time": "10:20:00",
      "no_chase_r": null
+    },
+    {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:15",
+     "status": "no_entry_bar",
+     "atr_tick": 8.1,
+     "prev_week_high": 805.0,
+     "prev_week_low": 700.0,
+     "big_tf_aligned": null,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
     },
     {
      "code": "QRF",
@@ -3733,42 +3817,6 @@
       "gap_chase": 0,
       "foreign": -1,
       "trust": 1
-     },
-     "event_day": [
-      "美國初領失業救濟/美股提早收盤"
-     ],
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
-     "code": "CLF",
-     "name": "兆豐金期貨",
-     "sym": "2886",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "10:28",
-     "entry_time": "10:29",
-     "entry": 42.0,
-     "stop": 42.39,
-     "target": 41.3,
-     "atr": 0.39,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 6.8,
-     "prev_week_high": 47.9,
-     "prev_week_low": 44.75,
-     "big_tf_aligned": true,
-     "composite_score": -1,
-     "composite_parts": {
-      "big_tf": 1,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": -1
      },
      "event_day": [
       "美國初領失業救濟/美股提早收盤"
