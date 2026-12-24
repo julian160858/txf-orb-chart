@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:47:05+08:00",
+ "updated": "2026-12-24T10:48:05+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -463,7 +463,7 @@
    "prev_vol_lots": 16806,
    "prev_week_high": 36.45,
    "prev_week_low": 32.85,
-   "day_bars": 0
+   "day_bars": 8
   },
   {
    "code": "UHF",
@@ -535,7 +535,7 @@
    "prev_vol_lots": 16856,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 0
+   "day_bars": 8
   },
   {
    "code": "IIF",
@@ -583,7 +583,7 @@
    "prev_vol_lots": 15196,
    "prev_week_high": 59.0,
    "prev_week_low": 50.5,
-   "day_bars": 0
+   "day_bars": 8
   },
   {
    "code": "CLF",
@@ -607,7 +607,7 @@
    "prev_vol_lots": 144086,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 0
+   "day_bars": 8
   },
   {
    "code": "KGF",
@@ -830,6 +830,186 @@
    "no_chase": null,
    "notify_time": null,
    "no_chase_r": null
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:30",
+   "entry_time": "09:45",
+   "entry": 32.25,
+   "stop": 32.48,
+   "target": 31.84,
+   "atr": 0.23,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.5,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": true,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:32",
+   "entry_time": "09:33",
+   "entry": 32.25,
+   "stop": 32.47,
+   "target": 31.85,
+   "atr": 0.22,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.5,
+   "prev_week_high": 36.45,
+   "prev_week_low": 32.85,
+   "big_tf_aligned": true,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CFF",
+   "name": "台塑期貨",
+   "sym": "1301",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:19",
+   "entry_time": "10:20",
+   "entry": 58.2,
+   "stop": 58.71,
+   "target": 57.28,
+   "atr": 0.51,
+   "status": "stop",
+   "exit_time": "10:46",
+   "exit_price": 58.71,
+   "r": -1.0,
+   "atr_tick": 6.5,
+   "prev_week_high": 59.0,
+   "prev_week_low": 50.5,
+   "big_tf_aligned": false,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:30",
+   "entry_time": "10:45",
+   "entry": 41.95,
+   "stop": 42.32,
+   "target": 41.29,
+   "atr": 0.37,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.8,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": true,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:36",
+   "entry_time": "10:37",
+   "entry": 41.95,
+   "stop": 42.33,
+   "target": 41.27,
+   "atr": 0.38,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.8,
+   "prev_week_high": 47.9,
+   "prev_week_low": 44.75,
+   "big_tf_aligned": true,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   }
  ],
  "history": [
@@ -3566,6 +3746,186 @@
      "no_chase": null,
      "notify_time": null,
      "no_chase_r": null
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:30",
+     "entry_time": "09:45",
+     "entry": 32.25,
+     "stop": 32.48,
+     "target": 31.84,
+     "atr": 0.23,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.5,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": true,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "DPF",
+     "name": "第一金期貨",
+     "sym": "2892",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:32",
+     "entry_time": "09:33",
+     "entry": 32.25,
+     "stop": 32.47,
+     "target": 31.85,
+     "atr": 0.22,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.5,
+     "prev_week_high": 36.45,
+     "prev_week_low": 32.85,
+     "big_tf_aligned": true,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CFF",
+     "name": "台塑期貨",
+     "sym": "1301",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:19",
+     "entry_time": "10:20",
+     "entry": 58.2,
+     "stop": 58.71,
+     "target": 57.28,
+     "atr": 0.51,
+     "status": "stop",
+     "exit_time": "10:46",
+     "exit_price": 58.71,
+     "r": -1.0,
+     "atr_tick": 6.5,
+     "prev_week_high": 59.0,
+     "prev_week_low": 50.5,
+     "big_tf_aligned": false,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:30",
+     "entry_time": "10:45",
+     "entry": 41.95,
+     "stop": 42.32,
+     "target": 41.29,
+     "atr": 0.37,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.8,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": true,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CLF",
+     "name": "兆豐金期貨",
+     "sym": "2886",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:36",
+     "entry_time": "10:37",
+     "entry": 41.95,
+     "stop": 42.33,
+     "target": 41.27,
+     "atr": 0.38,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.8,
+     "prev_week_high": 47.9,
+     "prev_week_low": 44.75,
+     "big_tf_aligned": true,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     }
    ],
    "pool_version": "2026-12-24"
@@ -3600,10 +3960,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 47,
+    "trades": 48,
     "wins": 27,
-    "total_r": 21.76,
-    "avg_r": 0.463
+    "total_r": 20.76,
+    "avg_r": 0.433
    },
    "A": {
     "trades": 33,
@@ -3612,10 +3972,10 @@
     "avg_r": 0.514
    },
    "B": {
-    "trades": 25,
+    "trades": 26,
     "wins": 8,
-    "total_r": -5.01,
-    "avg_r": -0.2
+    "total_r": -6.01,
+    "avg_r": -0.231
    },
    "AB": {
     "trades": 20,
@@ -3655,10 +4015,10 @@
      "avg_r": 0.426
     },
     "not_aligned": {
-     "trades": 42,
+     "trades": 43,
      "wins": 24,
-     "total_r": 19.63,
-     "avg_r": 0.467
+     "total_r": 18.63,
+     "avg_r": 0.433
     }
    },
    "MOM": {
