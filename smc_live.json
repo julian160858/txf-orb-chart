@@ -1,0 +1,33 @@
+{
+ "updated": "2026-12-25 05:48",
+ "basis": "txf",
+ "start": "2026-12-28",
+ "params": {
+  "timeframe": "15m",
+  "entry": "f0 OB邊緣限價",
+  "sl_mult": 1.5,
+  "tp_r": 2.0,
+  "fractal_k": 1,
+  "ttl_bars": 2,
+  "max_hold_bars": 48
+ },
+ "backtest_ref": {
+  "n": 19,
+  "win_rate": 58,
+  "r_expectancy": 0.604,
+  "period": "2026-11-13~12-24 期交所逐筆，576組掃描挑選、灌水"
+ },
+ "note": "SMC平台中央組並行記錄（只通知、不下單、不改主推）；R含成本16點；累積20–30筆再評估。",
+ "last_bar": "2026-12-25 04:45",
+ "pending": null,
+ "position": null,
+ "history": [],
+ "stats": {
+  "n": 0,
+  "wins": 0,
+  "total_r": 0,
+  "pnl": 0,
+  "expired": 0,
+  "avg_r": null
+ }
+}
