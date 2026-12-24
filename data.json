@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:31:11+08:00",
+ "updated": "2026-12-24T09:32:05+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -634,71 +634,7 @@
    "day_bars": 3
   }
  ],
- "signals": [
-  {
-   "code": "CHF",
-   "name": "友達期貨",
-   "sym": "2409",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:30",
-   "status": "no_entry_bar",
-   "atr_tick": 7.2,
-   "prev_week_high": 23.8,
-   "prev_week_low": 19.65,
-   "big_tf_aligned": null,
-   "composite_score": 1,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 0
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "QZF",
-   "name": "力積電期貨",
-   "sym": "6770",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:30",
-   "status": "no_entry_bar",
-   "atr_tick": 9.8,
-   "prev_week_high": 50.8,
-   "prev_week_low": 41.4,
-   "big_tf_aligned": null,
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": 1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": null
-  }
- ],
+ "signals": [],
  "history": [
   {
    "date": "2026-12-21",
@@ -3237,71 +3173,7 @@
   {
    "date": "2026-12-24",
    "kind": "forward",
-   "signals": [
-    {
-     "code": "CHF",
-     "name": "友達期貨",
-     "sym": "2409",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "09:30",
-     "status": "no_entry_bar",
-     "atr_tick": 7.2,
-     "prev_week_high": 23.8,
-     "prev_week_low": 19.65,
-     "big_tf_aligned": null,
-     "composite_score": 1,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 0
-     },
-     "event_day": [
-      "美國初領失業救濟/美股提早收盤"
-     ],
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
-     "code": "QZF",
-     "name": "力積電期貨",
-     "sym": "6770",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "09:30",
-     "status": "no_entry_bar",
-     "atr_tick": 9.8,
-     "prev_week_high": 50.8,
-     "prev_week_low": 41.4,
-     "big_tf_aligned": null,
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": 1
-     },
-     "event_day": [
-      "美國初領失業救濟/美股提早收盤"
-     ],
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": null,
-     "deviation_atr": null,
-     "no_chase": null,
-     "notify_time": null,
-     "no_chase_r": null
-    }
-   ],
+   "signals": [],
    "pool_version": "2026-12-24"
   }
  ],
