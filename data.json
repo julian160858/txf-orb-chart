@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:18:04+08:00",
+ "updated": "2026-12-24T10:20:05+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -708,6 +708,49 @@
    ]
   },
   {
+   "code": "OLF",
+   "name": "小型大立光期貨",
+   "sym": "3008",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:18",
+   "entry_time": "10:19",
+   "entry": 3875.0,
+   "stop": 3928.95,
+   "target": 3777.88,
+   "atr": 53.95,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 13.3,
+   "prev_week_high": 4455.0,
+   "prev_week_low": 3650.0,
+   "big_tf_aligned": false,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 3875.0,
+   "deviation_atr": -0.0,
+   "no_chase": false,
+   "notify_time": "10:20:00",
+   "no_chase_r": null
+  },
+  {
    "code": "DPF",
    "name": "第一金期貨",
    "sym": "2892",
@@ -769,6 +812,34 @@
     "gap_chase": 0,
     "foreign": 1,
     "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "CFF",
+   "name": "台塑期貨",
+   "sym": "1301",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "10:19",
+   "status": "no_entry_bar",
+   "atr_tick": 6.5,
+   "prev_week_high": 59.0,
+   "prev_week_low": 50.5,
+   "big_tf_aligned": null,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 1
    },
    "event_day": [
     "美國初領失業救濟/美股提早收盤"
@@ -3392,6 +3463,49 @@
      ]
     },
     {
+     "code": "OLF",
+     "name": "小型大立光期貨",
+     "sym": "3008",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:18",
+     "entry_time": "10:19",
+     "entry": 3875.0,
+     "stop": 3928.95,
+     "target": 3777.88,
+     "atr": 53.95,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 13.3,
+     "prev_week_high": 4455.0,
+     "prev_week_low": 3650.0,
+     "big_tf_aligned": false,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 3875.0,
+     "deviation_atr": -0.0,
+     "no_chase": false,
+     "notify_time": "10:20:00",
+     "no_chase_r": null
+    },
+    {
      "code": "DPF",
      "name": "第一金期貨",
      "sym": "2892",
@@ -3453,6 +3567,34 @@
       "gap_chase": 0,
       "foreign": 1,
       "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "CFF",
+     "name": "台塑期貨",
+     "sym": "1301",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "10:19",
+     "status": "no_entry_bar",
+     "atr_tick": 6.5,
+     "prev_week_high": 59.0,
+     "prev_week_low": 50.5,
+     "big_tf_aligned": null,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 1
      },
      "event_day": [
       "美國初領失業救濟/美股提早收盤"
@@ -3576,17 +3718,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 0,
+    "recorded": 1,
     "settled": 0,
-    "avg_deviation_atr": null,
+    "avg_deviation_atr": 0.0,
     "over_threshold": 0,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 10,
+    "recorded": 11,
     "settled": 10,
-    "avg_deviation_atr": 0.275,
+    "avg_deviation_atr": 0.25,
     "over_threshold": 3,
     "total_r": -7.2,
     "no_chase_total_r": -4.2
