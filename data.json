@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:56:05+08:00",
+ "updated": "2026-12-24T10:00:04+08:00",
  "date": "2026-12-24",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -151,7 +151,7 @@
    "prev_vol_lots": 64101,
    "prev_week_high": 33.3,
    "prev_week_low": 27.9,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CHF",
@@ -175,7 +175,7 @@
    "prev_vol_lots": 69296,
    "prev_week_high": 23.8,
    "prev_week_low": 19.65,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "FTF",
@@ -535,7 +535,7 @@
    "prev_vol_lots": 16856,
    "prev_week_high": 321.0,
    "prev_week_low": 244.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "IIF",
@@ -607,7 +607,7 @@
    "prev_vol_lots": 144086,
    "prev_week_high": 47.9,
    "prev_week_low": 44.75,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "KGF",
@@ -635,6 +635,34 @@
   }
  ],
  "signals": [
+  {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "09:45",
+   "status": "no_entry_bar",
+   "atr_tick": 7.8,
+   "prev_week_high": 46.4,
+   "prev_week_low": 42.15,
+   "big_tf_aligned": null,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [
+    "美國初領失業救濟/美股提早收盤"
+   ],
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
   {
    "code": "HSF",
    "name": "長榮航期貨",
@@ -3283,6 +3311,34 @@
    "date": "2026-12-24",
    "kind": "forward",
    "signals": [
+    {
+     "code": "HSF",
+     "name": "長榮航期貨",
+     "sym": "2618",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "09:45",
+     "status": "no_entry_bar",
+     "atr_tick": 7.8,
+     "prev_week_high": 46.4,
+     "prev_week_low": 42.15,
+     "big_tf_aligned": null,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [
+      "美國初領失業救濟/美股提早收盤"
+     ],
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
     {
      "code": "HSF",
      "name": "長榮航期貨",
