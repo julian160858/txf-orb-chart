@@ -82,6 +82,30 @@
       .notify-state.denied .dot { background: var(--up); }
       .notify-hint { flex: 1 1 16rem; margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); }
       .card { margin-top: 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--surface); padding: 1rem 1.125rem; }
+      /* 首屏即時訊號：ORB 與 SMC 並列，一眼判讀 */
+      .live-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+      .live-card { border-radius: 1rem; border: 2px solid var(--border); background: var(--surface); padding: 0.75rem 0.875rem; min-width: 0; }
+      .live-card.long { border-color: var(--up); background: var(--up-bg); }
+      .live-card.short { border-color: var(--down); background: var(--down-bg); }
+      .live-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+      .live-badge { border-radius: 9999px; padding: 0.125rem 0.625rem; font-size: 0.8125rem; font-weight: 800; color: #ffffff; background: var(--dim); white-space: nowrap; word-break: keep-all; }
+      .live-card.long .live-badge { background: var(--up); }
+      .live-card.short .live-badge { background: var(--down); }
+      .live-title { font-size: 1.125rem; font-weight: 800; line-height: 1.3; white-space: nowrap; word-break: keep-all; }
+      .live-card.long .live-title { color: var(--up); }
+      .live-card.short .live-title { color: var(--down); }
+      .live-when { margin-left: auto; font-size: 0.8125rem; color: var(--dim); white-space: nowrap; }
+      .live-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.625rem 0 0; text-align: center; }
+      .live-nums div { border-radius: 0.5rem; background: var(--surface); padding: 0.375rem 0.25rem; min-width: 0; }
+      .live-nums dt { font-size: 0.75rem; color: var(--dim); white-space: nowrap; word-break: keep-all; }
+      .live-nums dd { margin: 0; font-size: 1.0625rem; font-weight: 700; }
+      .live-meta { margin: 0.5rem 0 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); }
+      @media (max-width: 640px) {
+        .live-strip { grid-template-columns: 1fr; gap: 0.5rem; }
+        .live-card { padding: 0.625rem 0.75rem; }
+        .live-title { font-size: 1.0625rem; }
+        .live-nums dd { font-size: 1rem; }
+      }
       .loading { padding: 4rem 0; text-align: center; font-size: 0.875rem; color: var(--dim); }
       .error-box { margin-top: 1.5rem; border-radius: 0.75rem; border: 1px solid var(--border); background: var(--surface); padding: 1.25rem; text-align: center; }
       .error-box .t { font-weight: 500; margin: 0; }
@@ -477,15 +501,18 @@
       <div id="tab-txf">
       <div class="head">
         <div>
-          <h1>台指期近月 <span class="num">TXF</span><span class="sub">15 分 K · ORB 趨勢版</span></h1>
+          <h1>台指期近月 <span class="num">TXF</span><span class="sub">15 分 K · ORB 趨勢版＋SMC 並行</span></h1>
           <p>微台 TMF 同價 · 台北時間</p>
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
+      <div class="live-strip" aria-label="即時訊號狀態（ORB 與 SMC 並列）">
+        <section class="live-card" id="orbLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">ORB</span><span class="live-title">載入中…</span></div></section>
+        <section class="live-card" id="smcLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
+      </div>
       <div id="app"><p class="loading">載入行情中…</p></div>
       <section id="txfHist"><h2>歷史交易紀錄</h2>
       <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。美股假日前夕／提前收盤只加「事件」標記並行記錄，原版規則不變、不跳過訊號，累積樣本再評估。另有 SMC 平台中央組並行記錄（15分K、OB邊緣限價、SL 1.5×、TP 2R、k=1，2026-12-28 起前向，R 含成本 16 點；回測逐筆已匯入歷史紀錄（來源標「回測」，與前向分開、統計卡標組成筆數；2026-11-16～12-24 重跑 18 筆，原掃描 11/13 起 19 筆 R +0.604 為挑選灌水、最早逐筆已逾保存期）），只並行驗證、不改主推，累積 20–30 筆再評估。</p>
-      <p class="sub" id="txfSmcLive" style="color:var(--dim);line-height:1.7;margin:.5rem 0 0">SMC 並行組：載入中…</p>
       <div class="chip-row" id="txfHistSrc"></div>
       <div class="chip-row" id="txfHistSess"></div>
       <div class="stats" id="txfHistStats"></div>
@@ -1539,6 +1566,43 @@
         updateNotifyUi();
       }
 
+      // 首屏 ORB 卡：與 SMC 卡並列。優先顯示今日/近6小時訊號，否則目前時段狀態。
+      function renderOrbLive(windows, nowEpoch) {
+        var el = document.getElementById("orbLiveCard");
+        if (!el) return;
+        var nowParts = tpeParts(nowEpoch);
+        var sigWin = windows.filter(function (w) {
+          if (!w.signal) return false;
+          var rp = tpeParts(w.rangeStart);
+          var sameDay = rp.y === nowParts.y && rp.mo === nowParts.mo && rp.day === nowParts.day;
+          var recent = nowEpoch - w.signal.signalBarStart >= 0 && nowEpoch - w.signal.signalBarStart < 6 * 3600;
+          return sameDay || recent;
+        }).sort(function (a, b) { return b.signal.signalBarStart - a.signal.signalBarStart; })[0];
+        var upd = state.quote ? "更新 " + fmtTime(state.quote.fetchedAt) : "";
+        if (sigWin) {
+          var sig = sigWin.signal, long = sig.direction === "long";
+          el.className = "live-card " + (long ? "long" : "short");
+          el.innerHTML = '<div class="live-head"><span class="live-badge">ORB</span>' +
+            '<span class="live-title">' + (long ? "做多" : "做空") + " · " + (sig.position ? sig.position.label : "訊號成立") + "</span>" +
+            '<span class="live-when num">' + sigWin.label + " " + sigWin.dateLabel + (upd ? " · " + upd : "") + "</span></div>" +
+            '<dl class="live-nums num">' +
+            "<div><dt>進場 " + entryDatePrefix(sigWin) + fmtTime(sig.entryTime) + "</dt><dd>" + fmtNum(sig.entryRef) + "</dd></div>" +
+            '<div><dt>停損</dt><dd style="color:var(--down)">' + fmtNum(sig.stop) + "</dd></div>" +
+            '<div><dt>停利</dt><dd style="color:var(--up)">' + fmtNum(sig.target) + "</dd></div></dl>" +
+            '<p class="live-meta num">訊號 K ' + fmtTime(sig.signalBarStart) + "–" + fmtTime(sig.entryTime) + " 收 " + fmtNum(sig.signalClose) + "</p>";
+          return;
+        }
+        var cur = windows.find(function (w) { return w.phase === "forming" || w.phase === "waiting"; }) ||
+          windows.find(function (w) { return w.phase === "upcoming"; }) ||
+          windows.filter(function (w) { return w.windowEnd <= nowEpoch; }).sort(function (a, b) { return b.windowEnd - a.windowEnd; })[0] ||
+          windows[0];
+        el.className = "live-card";
+        el.innerHTML = '<div class="live-head"><span class="live-badge">ORB</span>' +
+          '<span class="live-title">無訊號</span>' +
+          '<span class="live-when num">' + cur.label + " " + cur.dateLabel + (upd ? " · " + upd : "") + "</span></div>" +
+          '<p class="live-meta">' + cur.headline + (cur.note ? "。" + cur.note : "") + "</p>";
+      }
+
       function render() {
         renderStatus();
         var app = document.getElementById("app");
@@ -1550,6 +1614,7 @@
           return evaluateWindow(def, occurrenceStart(def, nowEpoch), byStart, enriched, nowEpoch);
         });
         checkNewSignals(windows);
+        renderOrbLive(windows, nowEpoch);
         var active = windows.find(function (w) { return w.phase === "forming" || w.phase === "waiting"; });
         var upcoming = windows.find(function (w) { return w.phase === "upcoming"; });
         var recent = windows.filter(function (w) { return w.windowEnd <= nowEpoch; })
@@ -1786,11 +1851,37 @@
           }).join('')||'<tr><td colspan="13">此篩選無紀錄</td></tr>';
         }
         fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});
-        fetch('smc_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
-          var el=document.getElementById('txfSmcLive');if(!el)return;
-          function line(tag,x){return 'SMC並行組'+tag+'：'+(x.direction==='long'?'做多':'做空')+' 限價 '+x.entry.toLocaleString()+'、停損 '+x.stop.toLocaleString()+'、停利 '+x.target.toLocaleString()+'（setup '+(x.setup_time||'')+(x.entry_time?'、進場 '+x.entry_time:'')+'）';}
-          el.textContent=d.position?line('持倉中',d.position):d.pending?line('掛單中',d.pending):'SMC並行組：目前無掛單/持倉（'+d.start+' 起前向，更新 '+d.updated+'）';
-        }).catch(function(){var el=document.getElementById('txfSmcLive');if(el)el.textContent='SMC並行組：狀態載入失敗';});
+        // 首屏 SMC 卡（與 ORB 並列）：掛單/持倉/無訊號，每 60 秒更新
+        function renderSmcLive(){
+          fetch('smc_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+            var el=document.getElementById('smcLiveCard');if(!el)return;
+            var x=d.position||d.pending;
+            if(x){
+              var long=x.direction==='long';
+              el.className='live-card '+(long?'long':'short');
+              el.innerHTML='<div class="live-head"><span class="live-badge">SMC 並行</span>'+
+                '<span class="live-title">'+(d.position?'持倉中':'掛單中')+' · '+(long?'做多':'做空')+'</span>'+
+                '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
+                '<dl class="live-nums num">'+
+                '<div><dt>'+(d.position?'進場':'限價掛單')+'</dt><dd>'+x.entry.toLocaleString()+'</dd></div>'+
+                '<div><dt>停損</dt><dd style="color:var(--down)">'+x.stop.toLocaleString()+'</dd></div>'+
+                '<div><dt>停利</dt><dd style="color:var(--up)">'+x.target.toLocaleString()+'</dd></div></dl>'+
+                '<p class="live-meta num">setup '+(x.setup_time||'—')+(x.entry_time?' · 進場 '+x.entry_time:' · TTL 2 根 15 分 K')+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>';
+            }else{
+              el.className='live-card';
+              el.innerHTML='<div class="live-head"><span class="live-badge">SMC 並行</span>'+
+                '<span class="live-title">無訊號</span>'+
+                '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
+                '<p class="live-meta">目前無掛單/持倉 · '+(d.start||'')+' 起前向並行記錄'+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>';
+            }
+          }).catch(function(){
+            var el=document.getElementById('smcLiveCard');if(!el)return;
+            el.className='live-card';
+            el.innerHTML='<div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">狀態載入失敗</span></div><p class="live-meta">smc_live.json 讀取失敗，稍後自動重試。</p>';
+          });
+        }
+        renderSmcLive();
+        setInterval(renderSmcLive,60000);
         render();
       })();
     </script>
