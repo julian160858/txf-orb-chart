@@ -1,9 +1,224 @@
 {
- "updated": "2026-12-22T16:25:39+08:00",
- "date": "2026-12-22",
+ "updated": "2026-12-24T16:30:47+08:00",
+ "date": "2026-12-24",
  "market_up": false,
- "market_note": "加權 MA20 39033 <= MA60 42993（大盤趨勢未向上，今日不產生新訊號）",
+ "market_note": "加權 MA20 38931 <= MA60 42645（大盤趨勢未向上，今日不產生新訊號）",
  "note": "股期波段紙上前向測試，只通知記錄、不下單。現股日線代理，股期有基差；訊號隔日開盤進場參考，停損2×日ATR、停利3R、最長持有10交易日。",
+ "pool_meta": {
+  "kind": "week",
+  "version_date": "static(2026-12-18)",
+  "data_through": "2026-12-18",
+  "window_days": null,
+  "stale": false,
+  "stale_reason": null,
+  "diff_vs_prev": {
+   "added": [],
+   "removed": []
+  },
+  "prev_version_date": null,
+  "requested_date": null,
+  "bias_counts": null,
+  "bias_skew": null,
+  "balance_swaps": null,
+  "chip_date": null,
+  "chip_impact": null,
+  "chip_ranking": null,
+  "event_day": null
+ },
+ "pool": [
+  {
+   "code": "CCF",
+   "name": "聯電期貨",
+   "sym": "2303",
+   "medvol": 20050,
+   "atr_tick": 9.6,
+   "bias": "neutral"
+  },
+  {
+   "code": "PUF",
+   "name": "小型聯發科期貨",
+   "sym": "2454",
+   "medvol": 15376,
+   "atr_tick": 10.3,
+   "bias": "neutral"
+  },
+  {
+   "code": "QEF",
+   "name": "小型國巨期貨",
+   "sym": "2327",
+   "medvol": 13086,
+   "atr_tick": 11.7,
+   "bias": "neutral"
+  },
+  {
+   "code": "DQF",
+   "name": "群創期貨",
+   "sym": "3481",
+   "medvol": 11607,
+   "atr_tick": 9.0,
+   "bias": "neutral"
+  },
+  {
+   "code": "QSF",
+   "name": "小型南電期貨",
+   "sym": "8046",
+   "medvol": 11237,
+   "atr_tick": 11.9,
+   "bias": "neutral"
+  },
+  {
+   "code": "CHF",
+   "name": "友達期貨",
+   "sym": "2409",
+   "medvol": 8977,
+   "atr_tick": 6.4,
+   "bias": "neutral"
+  },
+  {
+   "code": "QZF",
+   "name": "力積電期貨",
+   "sym": "6770",
+   "medvol": 7715,
+   "atr_tick": 8.1,
+   "bias": "neutral"
+  },
+  {
+   "code": "CYF",
+   "name": "南亞科期貨",
+   "sym": "2408",
+   "medvol": 5491,
+   "atr_tick": 10.6,
+   "bias": "neutral"
+  },
+  {
+   "code": "DIF",
+   "name": "旺宏期貨",
+   "sym": "2337",
+   "medvol": 4833,
+   "atr_tick": 9.5,
+   "bias": "neutral"
+  },
+  {
+   "code": "PBF",
+   "name": "小型環球晶期貨",
+   "sym": "6488",
+   "medvol": 4241,
+   "atr_tick": 9.8,
+   "bias": "neutral"
+  },
+  {
+   "code": "PLF",
+   "name": "合晶期貨",
+   "sym": "6182",
+   "medvol": 4153,
+   "atr_tick": 10.5,
+   "bias": "neutral"
+  },
+  {
+   "code": "OLF",
+   "name": "小型大立光期貨",
+   "sym": "3008",
+   "medvol": 4052,
+   "atr_tick": 13.3,
+   "bias": "neutral"
+  },
+  {
+   "code": "LUF",
+   "name": "臻鼎-KY期貨",
+   "sym": "4958",
+   "medvol": 3330,
+   "atr_tick": 10.9,
+   "bias": "neutral"
+  },
+  {
+   "code": "UHF",
+   "name": "小型奇鋐期貨",
+   "sym": "3017",
+   "medvol": 2991,
+   "atr_tick": 8.9,
+   "bias": "neutral"
+  },
+  {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "medvol": 2694,
+   "atr_tick": 7.5,
+   "bias": "neutral"
+  },
+  {
+   "code": "OZF",
+   "name": "日月光投控期貨",
+   "sym": "3711",
+   "medvol": 2604,
+   "atr_tick": 7.6,
+   "bias": "neutral"
+  },
+  {
+   "code": "CLF",
+   "name": "兆豐金期貨",
+   "sym": "2886",
+   "medvol": 2463,
+   "atr_tick": 6.2,
+   "bias": "neutral"
+  },
+  {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "medvol": 2135,
+   "atr_tick": 7.2,
+   "bias": "neutral"
+  },
+  {
+   "code": "DPF",
+   "name": "第一金期貨",
+   "sym": "2892",
+   "medvol": 1921,
+   "atr_tick": 6.1,
+   "bias": "neutral"
+  },
+  {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "medvol": 1683,
+   "atr_tick": 8.1,
+   "bias": "neutral"
+  },
+  {
+   "code": "DEF",
+   "name": "永豐金期貨",
+   "sym": "2890",
+   "medvol": 1665,
+   "atr_tick": 6.9,
+   "bias": "neutral"
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "medvol": 1521,
+   "atr_tick": 7.6,
+   "bias": "neutral"
+  },
+  {
+   "code": "QHF",
+   "name": "小型聯詠期貨",
+   "sym": "3034",
+   "medvol": 1406,
+   "atr_tick": 7.4,
+   "bias": "neutral"
+  },
+  {
+   "code": "KGF",
+   "name": "啟碁期貨",
+   "sym": "6285",
+   "medvol": 1144,
+   "atr_tick": 6.2,
+   "bias": "neutral"
+  }
+ ],
  "pending": [],
  "positions": [],
  "history": [],
@@ -21,6 +236,26 @@
    "avg_r": null
   },
   "ALL": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  }
+ },
+ "stats_mark": {
+  "foreign_streak_ge3": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  },
+  "swing_score_ge4": {
+   "trades": 0,
+   "wins": 0,
+   "total_r": 0,
+   "avg_r": null
+  },
+  "neither": {
    "trades": 0,
    "wins": 0,
    "total_r": 0,
