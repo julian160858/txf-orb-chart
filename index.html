@@ -84,7 +84,14 @@
       .card { margin-top: 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--surface); padding: 1rem 1.125rem; }
       /* 首屏即時訊號：ORB 與 SMC 並列，一眼判讀 */
       .live-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
-      .live-card { border-radius: 1rem; border: 2px solid var(--border); background: var(--surface); padding: 0.75rem 0.875rem; min-width: 0; }
+      .live-card { border-radius: 1rem; border: 2px solid var(--border); background: var(--surface); padding: 0.75rem 0.875rem; min-width: 0; cursor: pointer; }
+      .live-card:hover { border-color: var(--accent); }
+      .live-card[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .live-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .live-hint { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--dim); }
+      /* SMC／跳空檢視：不分日盤/夜盤/美股，隱藏 ORB 盤面分頁與訊號面板，只留現價與全盤連續圖 */
+      #app.strat-alt nav.tabs, #app.strat-alt .signal-card, #app.strat-alt .entry-banner, #app.strat-alt footer { display: none; }
+      #txfHist.strat-alt th:nth-child(2), #txfHist.strat-alt td:nth-child(2) { display: none; }
       .live-card.long { border-color: var(--up); background: var(--up-bg); }
       .live-card.short { border-color: var(--down); background: var(--down-bg); }
       .live-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -548,13 +555,20 @@
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
-      <div class="live-strip" aria-label="即時訊號狀態（ORB、SMC 與跳空順勢並列）">
-        <section class="live-card" id="orbLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">ORB</span><span class="live-title">載入中…</span></div></section>
-        <section class="live-card" id="smcLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
-        <section class="live-card" id="gapLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">跳空順勢並行</span><span class="live-title">載入中…</span></div></section>
+      <p class="live-hint">點按卡片切換策略檢視（ORB 分日盤／夜盤／美股開盤；SMC 全盤連續、跳空順勢不分盤面）</p>
+      <div class="live-strip" role="group" aria-label="即時訊號狀態，點按切換策略（ORB、SMC 與跳空順勢）">
+        <section class="live-card" id="orbLiveCard" data-strategy="orb" role="button" tabindex="0" aria-pressed="true" aria-label="切換到 ORB 檢視" aria-live="polite"><div class="live-head"><span class="live-badge">ORB</span><span class="live-title">載入中…</span></div></section>
+        <section class="live-card" id="smcLiveCard" data-strategy="smc" role="button" tabindex="0" aria-pressed="false" aria-label="切換到 SMC 並行檢視" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
+        <section class="live-card" id="gapLiveCard" data-strategy="gap" role="button" tabindex="0" aria-pressed="false" aria-label="切換到跳空順勢並行檢視" aria-live="polite"><div class="live-head"><span class="live-badge">跳空順勢並行</span><span class="live-title">載入中…</span></div></section>
       </div>
+      <section class="card" id="txfStratNote" hidden>
+        <div id="stratNoteSmc" hidden><h2 style="margin:0;font-size:1.125rem">SMC 並行（全盤連續，不分盤面）</h2>
+        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖為最近全盤連續 15 分 K（無 ORB 區間標示），歷史紀錄只顯示 SMC。</p></div>
+        <div id="stratNoteGap" hidden><h2 style="margin:0;font-size:1.125rem">跳空順勢並行（不分盤面）</h2>
+        <p class="live-meta">每日 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、停損 3×ATR15、停利 5.4×ATR15、13:30 前出場，2026-12-28 起前向並行記錄，只通知記錄不下單；單筆風險約本金 5.1%、回測做多側為負。下方圖為最近全盤連續 15 分 K（無 ORB 區間標示），歷史紀錄只顯示跳空順勢。</p></div>
+      </section>
       <div id="app"><p class="loading">載入行情中…</p></div>
-      <section id="txfHist"><h2>歷史交易紀錄</h2>
+      <section id="txfHist"><h2 id="txfHistTitle">歷史交易紀錄（ORB）</h2>
       <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。美股假日前夕／提前收盤只加「事件」標記並行記錄，原版規則不變、不跳過訊號，累積樣本再評估。另有 SMC 平台中央組並行記錄（15分K、OB邊緣限價、SL 1.5×、TP 2R、k=1，2026-12-28 起前向，R 含成本 16 點；回測逐筆已匯入歷史紀錄（來源標「回測」，與前向分開、統計卡標組成筆數；2026-11-16～12-24 重跑 18 筆，原掃描 11/13 起 19 筆 R +0.604 為挑選灌水、最早逐筆已逾保存期）），只並行驗證、不改主推，累積 20–30 筆再評估。另有跳空順勢並行組（日盤 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、SL 3×ATR15、TP 5.4×ATR15、13:30 前出場，2026-12-28 起前向，R 含成本 16 點；回測 29 筆 R +0.312 已匯入歷史紀錄（來源標「回測」、價格為換月回溯調整口徑，急跌段樣本、做多側為負、單筆風險約本金 5.1%，與前向分開）；日線代理 134 筆 R +0.195 非可交易口徑未匯入），只並行驗證、不改主推，累積 20–30 筆再評估。</p>
       <div class="chip-row" id="txfHistSrc"></div>
       <div class="chip-row" id="txfHistSess"></div>
@@ -1657,6 +1671,8 @@
       function render() {
         renderStatus();
         var app = document.getElementById("app");
+        var strat = window.txfStrategy || "orb";
+        app.className = strat === "orb" ? "" : "strat-alt";
         if (state.loading) { app.innerHTML = '<p class="loading">載入行情中…</p>'; return; }
         var nowEpoch = Math.floor(Date.now() / 1000);
         var enriched = enrich(mergedBars(), nowEpoch);
@@ -1677,7 +1693,8 @@
         var rangeIdx = enriched.findIndex(function (b) { return b.t >= win.rangeStart; });
         var end = enriched.length;
         if (rangeIdx >= 0 && rangeIdx < enriched.length - 56) end = Math.min(enriched.length, rangeIdx + 44);
-        var visibleBars = enriched.slice(Math.max(0, end - 56), end);
+        // SMC／跳空不分盤面：圖顯示最近全盤連續 56 根，不綁 ORB 時段
+        var visibleBars = strat === "orb" ? enriched.slice(Math.max(0, end - 56), end) : enriched.slice(-56);
         var latestBar = enriched[enriched.length - 1];
         var quote = state.quote;
         var change = quote && quote.refPrice ? quote.lastPrice - quote.refPrice : null;
@@ -1740,13 +1757,13 @@
 
         // Chart (width filled in after insert)
         h += '<section class="card chart-card"><div class="legend">' +
-          '<span><i style="background:var(--range)"></i>開盤區間</span>' +
+          (strat === "orb" ? '<span><i style="background:var(--range)"></i>開盤區間</span>' : '<span style="font-weight:700">' + (strat === "smc" ? "SMC 全盤連續 15 分 K" : "跳空順勢 · 全盤連續 15 分 K") + "</span>") +
           '<span><i style="background:var(--ema20)"></i>EMA20</span>' +
           '<span><i style="background:var(--ema60)"></i>EMA60</span>' +
           '<span><i style="background:var(--vwap)"></i>VWAP</span>' +
-          (win.signal ? '<span style="color:' + (win.signal.direction === "long" ? "var(--up)" : "var(--down)") + ';font-weight:700">' +
+          (strat === "orb" && win.signal ? '<span style="color:' + (win.signal.direction === "long" ? "var(--up)" : "var(--down)") + ';font-weight:700">' +
             (win.signal.direction === "long" ? "▲" : "▼") + " 進場 " + fmtTime(win.signal.entryTime) + "（圖上標籤）</span>" : "") +
-          (win.signal && win.signal.position && (win.signal.position.state === "stop" || win.signal.position.state === "target")
+          (strat === "orb" && win.signal && win.signal.position && (win.signal.position.state === "stop" || win.signal.position.state === "target")
             ? '<span style="color:' + (win.signal.position.state === "stop" ? "var(--down)" : "var(--up)") + ';font-weight:700">' +
               (win.signal.position.state === "stop" ? "✕ 已停損 " : "✓ 已停利 ") + fmtTime(win.signal.position.triggerBarStart) + " K（圖上標籤）</span>"
             : win.signal && win.signal.position
@@ -1802,7 +1819,8 @@
 
         var wrap = document.getElementById("chartWrap");
         var width = wrap.clientWidth || 360;
-        var chart = chartSvg(visibleBars, win, quote ? quote.lastPrice : null, width);
+        var chartWin = strat === "orb" ? win : { rangeHigh: null, rangeLow: null, signal: null, rangeStart: visibleBars.length ? visibleBars[0].t : 0, windowEnd: visibleBars.length ? visibleBars[visibleBars.length - 1].t : 0 };
+        var chart = chartSvg(visibleBars, chartWin, quote ? quote.lastPrice : null, width);
         var sel = chart.sel;
         var selHtml = "";
         if (sel) {
@@ -1830,6 +1848,7 @@
         }
       }
 
+      window.__txfRerender = render;
       document.getElementById("refreshBtn").addEventListener("click", refresh);
       document.getElementById("notifyBtn").addEventListener("click", requestNotifyPermission);
       document.getElementById("signalTestBtn").addEventListener("click", function () {
@@ -1865,14 +1884,38 @@
 
       // ---------- 台指歷史交易紀錄 ----------
       (function(){
-        var src='forward',sess='all',data=null;
+        var src='forward',sess='all',data=null,strat='orb';
+        window.txfStrategy='orb';
+        var stratName={orb:'ORB',smc:'SMC 並行',gap:'跳空順勢並行'};
+        function setStrategy(v){
+          strat=v; window.txfStrategy=v;
+          document.querySelectorAll('.live-card[data-strategy]').forEach(function(c){
+            c.setAttribute('aria-pressed', c.getAttribute('data-strategy')===v ? 'true' : 'false');
+          });
+          var note=document.getElementById('txfStratNote');
+          if(note){ note.hidden = v==='orb';
+            document.getElementById('stratNoteSmc').hidden = v!=='smc';
+            document.getElementById('stratNoteGap').hidden = v!=='gap'; }
+          var hist=document.getElementById('txfHist');
+          if(hist) hist.className = v==='orb' ? '' : 'strat-alt';
+          if(window.__txfRerender) window.__txfRerender();
+          render();
+        }
+        document.querySelectorAll('.live-card[data-strategy]').forEach(function(c){
+          c.addEventListener('click',function(){ setStrategy(c.getAttribute('data-strategy')); });
+          c.addEventListener('keydown',function(e){
+            if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setStrategy(c.getAttribute('data-strategy')); }
+          });
+        });
         var srcs=[['forward','前向（含觀察）'],['backtest','回測'],['all','合併']];
         var sesss=[['all','全部'],['day','日盤'],['night','夜盤'],['us','美股開盤']];
         var sessName={day:'日盤',night:'夜盤15:00',us:'美股開盤'};
         var srcName={forward:'登記前向',observed:'未登記觀察',backtest:'回測'};
         function chips(id,items,cur,fn){var el=document.getElementById(id);el.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.className='chip'+(it[0]===cur?' on':'');b.textContent=it[1];b.onclick=function(){fn(it[0]);render();};el.appendChild(b);});}
         function filt(){return (data?data.trades:[]).filter(function(t){
-          if(sess!=='all'&&t.session!==sess)return false;
+          if(strat==='orb'){ if(t.version!=='orig'&&t.version!=='B')return false; }
+          else if(t.version!==strat)return false;
+          if(strat==='orb'&&sess!=='all'&&t.session!==sess)return false;
           if(src==='forward')return t.source!=='backtest';
           if(src==='backtest')return t.source==='backtest';
           return true;});}
@@ -1886,16 +1929,27 @@
         function evOf(t){if(t.event_tag)return{tag:t.event_tag,detail:t.event_detail||''};var c=(data&&data.event_calendar)||[];for(var i=0;i<c.length;i++){if(c[i].date===t.date&&c[i].session===t.session)return c[i];}return null;}
         function render(){
           chips('txfHistSrc',srcs,src,function(v){src=v;});
-          chips('txfHistSess',sesss,sess,function(v){sess=v;});
+          // SMC／跳空不分日盤/夜盤/美股：隱藏時段篩選
+          var sessEl=document.getElementById('txfHistSess');
+          if(sessEl) sessEl.style.display = strat==='orb' ? '' : 'none';
+          if(strat==='orb') chips('txfHistSess',sesss,sess,function(v){sess=v;});
+          var titleEl=document.getElementById('txfHistTitle');
+          if(titleEl) titleEl.textContent='歷史交易紀錄（'+stratName[strat]+(strat==='orb'?'':'，不分盤面')+'）';
           var list=filt();
           var comp=src==='all'?'（回測＋前向，組成見逐筆來源）':src==='forward'?'（登記前向＋未登記觀察）':'（回測）';
           var evList=list.filter(function(t){return t.version==='orig'&&t.status==='traded'&&evOf(t);});
           var evR=evList.reduce(function(a,t){return a+(t.r||0);},0);
-          document.getElementById('txfHistStats').innerHTML=['orig','B'].map(function(ver){
+          var orbStats=['orig','B'].map(function(ver){
             var st=stat(list,ver);
             return '<div class="card"><span>'+(ver==='orig'?'原版':'B版')+comp+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+'</div>';
-          }).join('')+(function(){var st=stat(list,'smc');var exp=list.filter(function(x){return x.version==='smc'&&x.status==='expired_smc';}).length;var bt=list.filter(function(x){return x.version==='smc'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp2=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';return '<div class="card"><span>SMC並行組'+comp2+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 掛單失效 '+exp+' · R含成本</div>';})()+(function(){var st=stat(list,'gap');var bt=list.filter(function(x){return x.version==='gap'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp3=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';var lg=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='long';});var sh=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='short';});function avg(a){return a.length?fmtR(a.reduce(function(s,x){return s+(x.r||0);},0)/a.length):'—';}return '<div class="card"><span>跳空順勢並行組'+comp3+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 多 '+lg.length+' 筆均 '+avg(lg)+'／空 '+sh.length+' 筆均 '+avg(sh)+' · R含成本</div>';})()+'<div class="card"><span>事件標記（原版'+comp+'）</span><b>'+fmtR(evR)+'</b>'+evList.length+' 筆 · 假日前夕／提前收盤，只標記不改規則</div>';
-          var rows=list.slice().sort(function(a,b){return (b.date+b.session).localeCompare(a.date+a.session);});
+          }).join('');
+          var smcStats=(function(){var st=stat(list,'smc');var exp=list.filter(function(x){return x.version==='smc'&&x.status==='expired_smc';}).length;var bt=list.filter(function(x){return x.version==='smc'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp2=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';return '<div class="card"><span>SMC並行組'+comp2+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 掛單失效 '+exp+' · R含成本</div>';})();
+          var gapStats=(function(){var st=stat(list,'gap');var bt=list.filter(function(x){return x.version==='gap'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp3=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';var lg=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='long';});var sh=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='short';});function avg(a){return a.length?fmtR(a.reduce(function(s,x){return s+(x.r||0);},0)/a.length):'—';}return '<div class="card"><span>跳空順勢並行組'+comp3+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 多 '+lg.length+' 筆均 '+avg(lg)+'／空 '+sh.length+' 筆均 '+avg(sh)+' · R含成本</div>';})();
+          var evStats='<div class="card"><span>事件標記（原版'+comp+'）</span><b>'+fmtR(evR)+'</b>'+evList.length+' 筆 · 假日前夕／提前收盤，只標記不改規則</div>';
+          document.getElementById('txfHistStats').innerHTML = strat==='orb' ? orbStats+evStats : strat==='smc' ? smcStats : gapStats;
+          var rows=list.slice().sort(function(a,b){
+            var ka=a.date+(strat==='orb'?a.session:(a.entry_time||'')), kb=b.date+(strat==='orb'?b.session:(b.entry_time||''));
+            return kb.localeCompare(ka);});
           document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
             var res=t.status==='expired_smc'?'掛單失效':t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':t.reason==='gap_stop'?'跳空停損':'時間出場';
             return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
