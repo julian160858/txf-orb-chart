@@ -632,6 +632,7 @@
 <header>
   <h1>股期波段</h1>
   <div class="sub">紙上前向測試，只通知記錄、不下單。雙策略並行分開記錄：MA10回檔+大盤過濾、MA排列突破+大盤過濾，只做多，訊號隔日開盤進場參考，停損 2×日ATR、停利 3R、最長持有 10 交易日。現股日線代理計算（股期有基差）。<br>
+  標記欄並行記錄（不改選池/訊號/推播）：外資連買≥3天、三面分≥4、外資持股比 5 日升&gt;0.1pp（回測 259 筆 R+0.346、與連買聯集 +0.353）紅色標籤，累積前向 30 筆再評估。<br>
   <span id="swMeta">載入中…</span></div>
 </header>
 <main>
@@ -2183,6 +2184,12 @@ function swMarks(s){
   const t=[];
   if(s.foreign_streak_ge3) t.push(`<span class="tag mark">外資連買${s.foreign_streak}天</span>`);
   if(s.swing_score!=null) t.push(`<span class="tag${s.swing_score_ge4?' mark':''}">三面分${s.swing_score}</span>`);
+  if(s.foreign_hold_delta!=null){
+    const d=Number(s.foreign_hold_delta);
+    const title=`外資持股比 ${s.foreign_hold_pct??'—'}%（${s.foreign_hold_date||''}，5日變化）`;
+    t.push(`<span class="tag${s.foreign_hold_delta_gt01?' mark':''}" title="${title}">外資持股比${d>0?'+':''}${d.toFixed(2)}pp</span>`);
+  }
+  if(s.swing_score_plus_hold_ge5) t.push(`<span class="tag mark">三面+持股比${s.swing_score_plus_hold}</span>`);
   return t.length?t.join(' '):'—';
 }
 function swPendingTable(rows){
