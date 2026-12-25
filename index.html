@@ -83,7 +83,7 @@
       .notify-hint { flex: 1 1 16rem; margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); }
       .card { margin-top: 1rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--surface); padding: 1rem 1.125rem; }
       /* 首屏即時訊號：ORB 與 SMC 並列，一眼判讀 */
-      .live-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+      .live-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
       .live-card { border-radius: 1rem; border: 2px solid var(--border); background: var(--surface); padding: 0.75rem 0.875rem; min-width: 0; }
       .live-card.long { border-color: var(--up); background: var(--up-bg); }
       .live-card.short { border-color: var(--down); background: var(--down-bg); }
@@ -543,18 +543,19 @@
       <div id="tab-txf">
       <div class="head">
         <div>
-          <h1>台指期近月 <span class="num">TXF</span><span class="sub">15 分 K · ORB 趨勢版＋SMC 並行</span></h1>
+          <h1>台指期近月 <span class="num">TXF</span><span class="sub">15 分 K · ORB 趨勢版＋SMC／跳空順勢並行</span></h1>
           <p>微台 TMF 同價 · 台北時間</p>
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
-      <div class="live-strip" aria-label="即時訊號狀態（ORB 與 SMC 並列）">
+      <div class="live-strip" aria-label="即時訊號狀態（ORB、SMC 與跳空順勢並列）">
         <section class="live-card" id="orbLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">ORB</span><span class="live-title">載入中…</span></div></section>
         <section class="live-card" id="smcLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
+        <section class="live-card" id="gapLiveCard" aria-live="polite"><div class="live-head"><span class="live-badge">跳空順勢並行</span><span class="live-title">載入中…</span></div></section>
       </div>
       <div id="app"><p class="loading">載入行情中…</p></div>
       <section id="txfHist"><h2>歷史交易紀錄</h2>
-      <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。美股假日前夕／提前收盤只加「事件」標記並行記錄，原版規則不變、不跳過訊號，累積樣本再評估。另有 SMC 平台中央組並行記錄（15分K、OB邊緣限價、SL 1.5×、TP 2R、k=1，2026-12-28 起前向，R 含成本 16 點；回測逐筆已匯入歷史紀錄（來源標「回測」，與前向分開、統計卡標組成筆數；2026-11-16～12-24 重跑 18 筆，原掃描 11/13 起 19 筆 R +0.604 為挑選灌水、最早逐筆已逾保存期）），只並行驗證、不改主推，累積 20–30 筆再評估。</p>
+      <p class="sub" style="color:var(--dim);line-height:1.7;margin:0">ORB 趨勢版原版與 B 版（回測進場）並行。前向＝登記前向測試＋未登記觀察（逐筆標記）；回測＝2026-11-05～12-15、42 訊號、微台 1 口含成本。R 為毛 R（停利 +1.8R／停損 -1R），損益含成本。美股假日前夕／提前收盤只加「事件」標記並行記錄，原版規則不變、不跳過訊號，累積樣本再評估。另有 SMC 平台中央組並行記錄（15分K、OB邊緣限價、SL 1.5×、TP 2R、k=1，2026-12-28 起前向，R 含成本 16 點；回測逐筆已匯入歷史紀錄（來源標「回測」，與前向分開、統計卡標組成筆數；2026-11-16～12-24 重跑 18 筆，原掃描 11/13 起 19 筆 R +0.604 為挑選灌水、最早逐筆已逾保存期）），只並行驗證、不改主推，累積 20–30 筆再評估。另有跳空順勢並行組（日盤 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、SL 3×ATR15、TP 5.4×ATR15、13:30 前出場，2026-12-28 起前向，R 含成本 16 點；回測 29 筆 R +0.312 已匯入歷史紀錄（來源標「回測」、價格為換月回溯調整口徑，急跌段樣本、做多側為負、單筆風險約本金 5.1%，與前向分開）；日線代理 134 筆 R +0.195 非可交易口徑未匯入），只並行驗證、不改主推，累積 20–30 筆再評估。</p>
       <div class="chip-row" id="txfHistSrc"></div>
       <div class="chip-row" id="txfHistSess"></div>
       <div class="stats" id="txfHistStats"></div>
@@ -1893,11 +1894,11 @@
           document.getElementById('txfHistStats').innerHTML=['orig','B'].map(function(ver){
             var st=stat(list,ver);
             return '<div class="card"><span>'+(ver==='orig'?'原版':'B版')+comp+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+'</div>';
-          }).join('')+(function(){var st=stat(list,'smc');var exp=list.filter(function(x){return x.version==='smc'&&x.status==='expired_smc';}).length;var bt=list.filter(function(x){return x.version==='smc'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp2=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';return '<div class="card"><span>SMC並行組'+comp2+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 掛單失效 '+exp+' · R含成本</div>';})()+'<div class="card"><span>事件標記（原版'+comp+'）</span><b>'+fmtR(evR)+'</b>'+evList.length+' 筆 · 假日前夕／提前收盤，只標記不改規則</div>';
+          }).join('')+(function(){var st=stat(list,'smc');var exp=list.filter(function(x){return x.version==='smc'&&x.status==='expired_smc';}).length;var bt=list.filter(function(x){return x.version==='smc'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp2=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';return '<div class="card"><span>SMC並行組'+comp2+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 掛單失效 '+exp+' · R含成本</div>';})()+(function(){var st=stat(list,'gap');var bt=list.filter(function(x){return x.version==='gap'&&x.source==='backtest'&&x.status==='traded';}).length;var fw=st.n-bt;var comp3=src==='all'?'（回測 '+bt+' 筆＋前向 '+fw+' 筆）':src==='backtest'?'（回測 '+bt+' 筆）':'（前向 '+fw+' 筆）';var lg=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='long';});var sh=list.filter(function(x){return x.version==='gap'&&x.status==='traded'&&x.direction==='short';});function avg(a){return a.length?fmtR(a.reduce(function(s,x){return s+(x.r||0);},0)/a.length):'—';}return '<div class="card"><span>跳空順勢並行組'+comp3+'</span><b>'+fmtR(st.R)+'</b>'+st.n+' 筆 · '+st.w+' 勝 '+st.l+' 敗 · 平均 '+fmtR(st.avg)+(st.hasPnl?' · 損益 NT$'+st.pnl.toLocaleString():'')+' · 多 '+lg.length+' 筆均 '+avg(lg)+'／空 '+sh.length+' 筆均 '+avg(sh)+' · R含成本</div>';})()+'<div class="card"><span>事件標記（原版'+comp+'）</span><b>'+fmtR(evR)+'</b>'+evList.length+' 筆 · 假日前夕／提前收盤，只標記不改規則</div>';
           var rows=list.slice().sort(function(a,b){return (b.date+b.session).localeCompare(a.date+a.session);});
           document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
-            var res=t.status==='expired_smc'?'掛單失效':t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':'時間出場';
-            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
+            var res=t.status==='expired_smc'?'掛單失效':t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':t.reason==='gap_stop'?'跳空停損':'時間出場';
+            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
           }).join('')||'<tr><td colspan="13">此篩選無紀錄</td></tr>';
         }
         fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});
@@ -1932,6 +1933,37 @@
         }
         renderSmcLive();
         setInterval(renderSmcLive,60000);
+        // 首屏跳空順勢卡：持倉/最近判定/無訊號，每 60 秒更新
+        function renderGapLive(){
+          fetch('gap_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+            var el=document.getElementById('gapLiveCard');if(!el)return;
+            var x=d.position, ev=d.last_eval;
+            if(x){
+              var long=x.direction==='long';
+              el.className='live-card '+(long?'long':'short');
+              el.innerHTML='<div class="live-head"><span class="live-badge">跳空順勢並行</span>'+
+                '<span class="live-title">持倉中 · '+(long?'做多':'做空')+'</span>'+
+                '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
+                '<dl class="live-nums num">'+
+                '<div><dt>進場 08:45</dt><dd>'+x.entry.toLocaleString()+'</dd></div>'+
+                '<div><dt>停損</dt><dd style="color:var(--down)">'+x.stop.toLocaleString()+'</dd></div>'+
+                '<div><dt>停利</dt><dd style="color:var(--up)">'+x.target.toLocaleString()+'</dd></div></dl>'+
+                '<p class="live-meta num">跳空 '+(x.gap_pts>0?'+':'')+x.gap_pts+' 點（'+x.gap_atr+'×ATR15，前收 '+x.prev_close.toLocaleString()+'）· 風險約 NT$'+x.risk_ntd.toLocaleString()+' · 13:30 前出場</p>';
+            }else{
+              el.className='live-card';
+              el.innerHTML='<div class="live-head"><span class="live-badge">跳空順勢並行</span>'+
+                '<span class="live-title">無訊號</span>'+
+                '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
+                '<p class="live-meta">'+(ev?('最近判定 '+ev.date+'：跳空 '+(ev.gap_pts>0?'+':'')+ev.gap_pts+' 點（'+ev.gap_atr+'×ATR15）'+(ev.signal?'，已達門檻（已出場）':'，未達 1×ATR15 門檻')):((d.start||'')+' 起前向並行記錄'))+'</p>';
+            }
+          }).catch(function(){
+            var el=document.getElementById('gapLiveCard');if(!el)return;
+            el.className='live-card';
+            el.innerHTML='<div class="live-head"><span class="live-badge">跳空順勢並行</span><span class="live-title">狀態載入失敗</span></div><p class="live-meta">gap_live.json 讀取失敗，稍後自動重試。</p>';
+          });
+        }
+        renderGapLive();
+        setInterval(renderGapLive,60000);
         render();
       })();
     </script>

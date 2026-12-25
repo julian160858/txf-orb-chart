@@ -1,0 +1,49 @@
+{
+ "updated": "2026-12-25 18:19",
+ "basis": "txf",
+ "start": "2026-12-28",
+ "params": {
+  "entry": "日盤08:45開盤 vs 前日日盤收盤跳空>=1xATR15順勢",
+  "atr_period": 14,
+  "gap_mult": 1.0,
+  "sl_mult": 3.0,
+  "tp_mult": 5.4,
+  "tp_r": 1.8,
+  "exit_by": "13:30收盤"
+ },
+ "backtest_ref": {
+  "n": 29,
+  "win_rate": 51.7,
+  "r_expectancy": 0.312,
+  "period": "2026-11-03~12-23 台指日盤可交易口徑，急跌段、做多側為負",
+  "daily_proxy": "日線代理134筆 R+0.195（非可交易）"
+ },
+ "note": "跳空順勢並行記錄（只通知、不下單、不改主推）；R含成本16點、單筆風險約3xATR15；累積20–30筆再評估。",
+ "last_bar": "2026-12-25 04:45",
+ "last_eval": null,
+ "position": null,
+ "history": [],
+ "stats": {
+  "n": 0,
+  "wins": 0,
+  "total_r": 0,
+  "pnl": 0,
+  "total_r_close": 0,
+  "avg_r": null,
+  "long": {
+   "n": 0,
+   "wins": 0,
+   "total_r": 0,
+   "pnl": 0,
+   "total_r_close": 0
+  },
+  "short": {
+   "n": 0,
+   "wins": 0,
+   "total_r": 0,
+   "pnl": 0,
+   "total_r_close": 0
+  },
+  "orb_same": 0
+ }
+}
