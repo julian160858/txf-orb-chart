@@ -1885,10 +1885,14 @@
       // ---------- 台指歷史交易紀錄 ----------
       (function(){
         var src='forward',sess='all',data=null,strat='orb';
+        var srcBy={orb:'forward',smc:'all',gap:'all'}; // 各策略記住來源篩選；SMC/跳空預設合併（目前只有回測）
         window.txfStrategy='orb';
         var stratName={orb:'ORB',smc:'SMC 並行',gap:'跳空順勢並行'};
         function setStrategy(v){
-          strat=v; window.txfStrategy=v;
+          srcBy[strat]=src; strat=v; window.txfStrategy=v; src=srcBy[v]||src;
+          // SMC／跳空前向 12/28 才開始、目前只有回測紀錄：若目前來源篩選在新策略下無紀錄，
+          // 自動切到「合併」，避免歷史區變空表看起來沒連動
+          if(data&&filt().length===0&&(data.trades||[]).some(function(t){return t.version===v;})) src='all';
           document.querySelectorAll('.live-card[data-strategy]').forEach(function(c){
             c.setAttribute('aria-pressed', c.getAttribute('data-strategy')===v ? 'true' : 'false');
           });
@@ -1953,7 +1957,7 @@
           document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
             var res=t.status==='expired_smc'?'掛單失效':t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':t.reason==='gap_stop'?'跳空停損':'時間出場';
             return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
-          }).join('')||'<tr><td colspan="13">此篩選無紀錄</td></tr>';
+          }).join('')||'<tr><td colspan="13">'+(strat!=='orb'&&src==='forward'?stratName[strat]+'前向尚無紀錄（2026-12-28 起並行記錄），點「合併」可看回測紀錄':'此篩選無紀錄')+'</td></tr>';
         }
         fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});
         // 首屏 SMC 卡（與 ORB 並列）：掛單/持倉/無訊號，每 60 秒更新
