@@ -436,6 +436,12 @@
       #tab-flow footer,#tab-dealer footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media (max-width:640px){#tab-flow section,#tab-dealer section{padding:0.875rem 0.75rem}.tab-btn{font-size:0.9375rem;padding:0.6rem 0.25rem}}
       .dealer-mobile-help,.dealer-mobile-extra{display:none}
+      #dealerHistory{margin-top:1rem}
+      #dealerHistory .dealer-hist-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:0.75rem;margin-top:0.5rem}
+      #dealerHistory table{width:100%;border-collapse:collapse;font-size:0.875rem;font-variant-numeric:tabular-nums}
+      #dealerHistory th,#dealerHistory td{padding:0.5rem 0.625rem;text-align:right;white-space:nowrap;line-height:1.45}
+      #dealerHistory th:first-child,#dealerHistory td:first-child{text-align:left}
+      #dealerHistory thead th{background:var(--surface-alt);color:var(--dim);font-weight:700;font-size:0.8125rem;border-bottom:2px solid var(--border)}
       @media (max-width:640px){
         #tab-dealer header{padding:0.75rem 0.25rem 0.25rem}
         #tab-dealer h1{font-size:1.25rem;margin-bottom:0.125rem}
@@ -467,7 +473,8 @@
         #dealerSummaryCards{order:12;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin-bottom:0!important}
         #dealerSummaryCards .flow-card{padding:0.5rem 0.625rem;font-size:0.8125rem;line-height:1.45}
         #dealerSummaryCards .flow-card b{font-size:0.9375rem;line-height:1.5;word-break:keep-all}
-        .dealer-mobile-help{order:13;display:block;margin-top:1rem;border-top:1px solid var(--border);padding-top:0.625rem;color:var(--dim);font-size:0.875rem;line-height:1.7}
+        #dealerHistory{order:13}
+        .dealer-mobile-help{order:14;display:block;margin-top:1rem;border-top:1px solid var(--border);padding-top:0.625rem;color:var(--dim);font-size:0.875rem;line-height:1.7}
         .dealer-mobile-help summary{color:var(--text);font-weight:700;cursor:pointer;padding:0.25rem 0}
       }
 
@@ -659,7 +666,7 @@
       </div>
       <div id="tab-dealer" hidden>
 <header><h1>莊家損益與 GEX（近似版）</h1>
-<div class="sub"><span class="dealer-explain">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。GEX 壓力區＝現價上方正 GEX 最大履約價 ±100 點，支撐區＝現價下方同定義。<br></span><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
+<div class="sub"><span class="dealer-explain">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。Call Wall＝現價上方 call GEX 評分最高履約價、Put Wall＝現價下方 put GEX 評分最高者（排除 ATM，分數＝該邊 GEX×exp(−距離/(0.5×日ATR14))，遠牆打折；舊版淨 GEX 上下取最大，下方常選到 call 堆積而非 put 支撐，已修正）。Pin Zone＝Put Wall 與 Call Wall 之間走廊，中心＝最大賺錢點。Wall/Pin 為地圖層，不進任何進出場規則。下方「OI 快照歷史」為每日盤後快照（dealer_history.json），看 wall/pin 逐日移動。<br></span><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
 <main><section>
 <div class="sub" id="dealerSummaryMeta" style="font-weight:700"></div>
 <div class="flow-grid" id="dealerSummaryCards" style="margin-bottom:0.75rem"></div>
@@ -677,13 +684,14 @@
 <div class="dealer-chart-box" id="dealerOiBox"><canvas id="dealerOi"></canvas></div>
 <div class="flow-grid" id="dealerCards2"></div>
 <div class="flow-grid dealer-mobile-extra" id="dealerMobileExtra"></div>
+<div id="dealerHistory"></div>
 <details class="dealer-mobile-help"><summary>怎麼看・假設與口徑</summary>
 <p>綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。橫軸＝結算點位，縱軸＝莊家損益（億），曲線在 0 以上＝莊家賺錢。</p>
 <p>假設莊家賣出全部未平倉，損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。</p>
-<p>最大賺錢點用盤後未平倉計算；別站若用盤中成交量推估即時未平倉，數字會不同，盤後以期交所公布為準。GEX 壓力／支撐區＝現價上方／下方正 GEX 最大履約價 ±100 點。</p>
+<p>最大賺錢點用盤後未平倉計算；別站若用盤中成交量推估即時未平倉，數字會不同，盤後以期交所公布為準。Call Wall＝現價上方 call GEX 評分最高履約價、Put Wall＝現價下方 put GEX 評分最高者（排除 ATM，距離以 0.5×日ATR14 衰減打折）；Pin Zone＝兩牆之間走廊、中心＝最大賺錢點。Wall/Pin 只當地圖，不進進出場規則。OI 快照歷史為每日盤後快照，看牆位逐日移動。</p>
 </details>
 </section></main>
-<footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
+<footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。Call/Put Wall 以分拆 GEX 評分（call 只取現價上方、put 只取下方、排除 ATM、距離 0.5×日ATR14 衰減），Pin Zone 為兩牆走廊；OI 快照歷史每日盤後存檔。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
       </div>
     </main>
     <script>
@@ -2369,7 +2377,7 @@ window.flowRefresh=refresh;refresh();setInterval(refresh,30000);window.addEventL
 </script>
 <script>
 (function(){
-let D=null,idx=0,spot=null,spotTime=null,rangeMode='near';
+let D=null,idx=0,spot=null,spotTime=null,rangeMode='near',HIST=null;
 const $=id=>document.getElementById(id);
 const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=v=>(v>=0?'+':'')+fmt(v);
@@ -2400,6 +2408,42 @@ function pill(c,text,x,y,color,W){
  c.fillStyle=color;c.beginPath();c.roundRect(x,y-11,w,22,11);c.fill();
  c.fillStyle='#fff';c.fillText(text,x+7,y+4);return w;
 }
+// Wall 評分（地圖層，不進規則）：call 只取現價上方 call GEX、put 只取下方 put GEX，
+// 排除 ATM（距現價最近履約價），score=GEX×exp(-距離/(0.5×日ATR14))。
+// 與 dealer.py pick_wall 同一公式（那邊以盤後現價代理算快照、這邊以即時現價重算），改一邊須同步。
+function computeWalls(s,refSpot,atr){
+ const callRows=s.gex_call_by_strike,putRows=s.gex_put_by_strike;
+ if(!callRows||!putRows||refSpot==null)return null;
+ const pick=(rows,side)=>{
+  let atm=null,atmDist=Infinity;
+  rows.forEach(o=>{const d=Math.abs(o[0]-refSpot);if(d<atmDist){atmDist=d;atm=o[0];}});
+  let best=null;
+  rows.forEach(o=>{
+   const k=o[0],g=o[1];
+   if(k===atm||g<=0)return;
+   if(side==='call'&&!(k>refSpot))return;
+   if(side==='put'&&!(k<refSpot))return;
+   const dist=Math.abs(k-refSpot);
+   const score=g*(atr?Math.exp(-dist/(0.5*atr)):1);
+   if(!best||score>best.score)best={strike:k,gex:g,score:score,dist:dist,dist_atr:atr?dist/atr:null};
+  });
+  return best;
+ };
+ const callWall=pick(callRows,'call'),putWall=pick(putRows,'put');
+ return {callWall:callWall,putWall:putWall,
+  pinZone:(callWall&&putWall)?[putWall.strike,callWall.strike]:null};
+}
+function renderHistory(s){
+ const el=$('dealerHistory');if(!el)return;
+ const kind=(s.label||'').split(' ')[0];
+ const rows=((HIST&&HIST.snapshots)||[]).filter(x=>x.kind===kind).slice(-10).reverse();
+ if(!rows.length){el.innerHTML='<div class="sub" style="font-weight:700">OI 快照歷史（'+kind+'）</div><div class="sub">尚無快照，盤後更新後開始累積。</div>';return;}
+ const wallCell=w=>w?fmt(w.strike):'—';
+ el.innerHTML='<div class="sub" style="font-weight:700">OI 快照歷史（'+kind+'，近 '+rows.length+' 筆盤後快照，地圖層不進規則）</div>'+
+  '<div class="dealer-hist-wrap"><table><thead><tr><th>日期</th><th>合約</th><th>現價代理</th><th>最大賺錢點</th><th>Call Wall</th><th>Put Wall</th><th>Pin Zone</th><th>P/C 未平倉比</th></tr></thead><tbody>'+
+  rows.map(x=>'<tr><td>'+x.date+'</td><td>'+x.month+'</td><td>'+fmt(x.spot_ref)+'</td><td>'+fmt(x.max_pain)+'</td><td>'+wallCell(x.call_wall)+'</td><td>'+wallCell(x.put_wall)+'</td><td>'+(x.pin_zone?fmt(x.pin_zone[0])+'–'+fmt(x.pin_zone[1]):'—')+'</td><td>'+(x.pc_oi_ratio==null?'—':x.pc_oi_ratio+'%')+'</td></tr>').join('')+
+  '</tbody></table></div>';
+}
 function draw(){
  if(!D)return;const s=D.series[idx];if(!s)return;
  const cur=s.curve;
@@ -2417,12 +2461,24 @@ function draw(){
      edgeText='區間外（距最近邊界 '+fmt(d)+' 點）';}
  }
  const gex=s.gex_total,flip=s.gamma_flip;
- // GEX 壓力/支撐區：現價上方/下方正 GEX 最大履約價 ±100 點（gamma 釘住區）
+ // Call/Put Wall：分拆 GEX 評分（call 上方/put 下方/排除 ATM/0.5×日ATR 距離衰減），
+ // 以即時現價重算；舊資料無分拆 GEX 時退回淨 GEX 上下最大（舊口徑，僅過渡）
  const refSpot=spot!=null?spot:s.spot_ref;
- const gRowsAll=s.gex_by_strike||[];
- const wallAbove=gRowsAll.filter(o=>o[0]>refSpot&&o[1]>0).sort((a,b)=>b[1]-a[1])[0];
- const wallBelow=gRowsAll.filter(o=>o[0]<refSpot&&o[1]>0).sort((a,b)=>b[1]-a[1])[0];
- const wallText=(w)=>w?fmt(w[0]-100)+'–'+fmt(w[0]+100)+'（'+fmt(w[0])+'，GEX +'+w[1].toFixed(1)+' 億）':'無';
+ const atr=D.atr_daily||null;
+ const walls=computeWalls(s,refSpot,atr);
+ let callWall=walls&&walls.callWall,putWall=walls&&walls.putWall,pinZone=walls&&walls.pinZone;
+ if(!walls){
+  const gRowsAll=s.gex_by_strike||[];
+  const a=gRowsAll.filter(o=>o[0]>refSpot&&o[1]>0).sort((x,y)=>y[1]-x[1])[0];
+  const b=gRowsAll.filter(o=>o[0]<refSpot&&o[1]>0).sort((x,y)=>y[1]-x[1])[0];
+  callWall=a?{strike:a[0],gex:a[1],score:null,dist:a[0]-refSpot,dist_atr:null}:null;
+  putWall=b?{strike:b[0],gex:b[1],score:null,dist:refSpot-b[0],dist_atr:null}:null;
+  pinZone=(callWall&&putWall)?[putWall.strike,callWall.strike]:null;
+ }
+ const wallAbove=callWall?[callWall.strike,callWall.gex]:null;
+ const wallBelow=putWall?[putWall.strike,putWall.gex]:null;
+ const wallText=(w)=>w?fmt(w.strike)+'（距現價 '+fmt(w.dist)+' 點'+(w.dist_atr!=null?'／'+w.dist_atr.toFixed(2)+'×日ATR':'')+'，GEX '+w.gex.toFixed(2)+' 億'+(w.score!=null?'，評分 '+w.score.toFixed(2):'')+'）':'無';
+ const pinText=pinZone?fmt(pinZone[0])+'–'+fmt(pinZone[1])+'（寬 '+fmt(pinZone[1]-pinZone[0])+' 點'+(atr?'／'+((pinZone[1]-pinZone[0])/atr).toFixed(2)+'×日ATR':'')+'，中心 ★'+fmt(maxPain)+(spot!=null?(spot>=pinZone[0]&&spot<=pinZone[1]?'，現價在區內':'，現價在區外'):'')+'）':'無';
  $('dealerBig').innerHTML=s.label+'（到期 '+(s.expiry||'—')+'）：莊家在 <span style="color:#30a46c">'+ivText+'</span> 賺錢，'+
   '最大賺錢點 <span style="color:#8e4ec6">'+fmt(maxPain)+'（'+sgn(maxPnl)+' 億）</span>'+
   (spot?'；現價 '+fmt(spot)+' 在'+(inIv?'區間內':'區間外')+'，距最大點 '+sgn(spot-maxPain)+' 點':'');
@@ -2434,13 +2490,15 @@ function draw(){
   card('現價位置',edgeText)+
   card('GEX 總量',(gex==null?'—':sgn(gex)+' 億/1%'+(gex>=0?'（正，壓波動）':'（負，放大波動）')))+
   card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+' 點）':''):'無交界')+
-  card('GEX 壓力區（現價上方）',wallText(wallAbove))+
-  card('GEX 支撐區（現價下方）',wallText(wallBelow));
+  card('Call Wall（現價上方）',wallText(callWall))+
+  card('Put Wall（現價下方）',wallText(putWall))+
+  card('Pin Zone（兩牆走廊）',pinText);
  $('dealerMobileExtra').innerHTML=
   card('現價位置',edgeText)+
   card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+'）':''):'無交界')+
-  card('GEX 壓力區',wallText(wallAbove))+
-  card('GEX 支撐區',wallText(wallBelow));
+  card('Call Wall',wallText(callWall))+
+  card('Put Wall',wallText(putWall));
+ renderHistory(s);
  $('dealerCards2').innerHTML=
   card('Call 未平倉',fmt(s.oi_call))+card('Put 未平倉',fmt(s.oi_put))+
   card('P/C 未平倉比',s.pc_oi_ratio+'%')+card('P/C 成交量比',s.pc_vol_ratio+'%');
@@ -2450,7 +2508,8 @@ function draw(){
    const dir=spot>maxPain?'往下靠向':'往上靠向';
    $('dealerRead').innerHTML='判讀：現價 '+fmt(spot)+' 在莊家'+(inIv?'<span style="color:#30a46c">賺錢區間內</span>':'<span style="color:#e5484d">賺錢區間外</span>')+
     '；結算'+dir+' ★'+fmt(maxPain)+'，莊家賺越多（最多 +'+fmt(maxPnl,1)+' 億）；'+
-    (spot<=iv[1]?'漲過 '+fmt(iv[1])+' 莊家開始虧錢。':'跌回 '+fmt(iv[1])+' 以下莊家回到賺錢。');
+    (spot<=iv[1]?'漲過 '+fmt(iv[1])+' 莊家開始虧錢。':'跌回 '+fmt(iv[1])+' 以下莊家回到賺錢。')+
+    (pinZone?' Pin Zone '+fmt(pinZone[0])+'–'+fmt(pinZone[1])+'，現價在'+(spot>=pinZone[0]&&spot<=pinZone[1]?'區內':'區外')+'（地圖層，不進規則）。':'');
  }else $('dealerRead').textContent='判讀：現價載入中…';
  // x 範圍：近看=現價±1800（並確保最大點入鏡），全範圍=整條曲線
  let x0,x1;
@@ -2473,6 +2532,14 @@ function draw(){
  for(let i=0;i<vis.length-1;i++){const a=vis[i],b=vis[i+1];
    c.fillStyle=(a[3]+b[3])>0?'rgba(48,164,108,0.13)':'rgba(229,72,77,0.12)';
    c.fillRect(X(Math.max(a[0],x0)),T,Math.max(1,X(Math.min(b[0],x1))-X(Math.max(a[0],x0))),H-T-B);}
+ // Pin Zone 走廊（紫底，put wall–call wall；地圖層）
+ if(pinZone){
+   const pxa=Math.max(X(pinZone[0]),L),pxb=Math.min(X(pinZone[1]),W-R);
+   if(pxb>pxa){c.fillStyle='rgba(142,78,198,0.10)';c.fillRect(pxa,T,pxb-pxa,H-T-B);
+     c.font='11.5px sans-serif';c.fillStyle='#8e4ec6';
+     const pt='Pin Zone '+fmt(pinZone[0])+'–'+fmt(pinZone[1]);
+     c.fillText(pt,Math.min(Math.max(pxa+4,L+4),W-R-c.measureText(pt).width-4),H-B-6);}
+ }
  // y 格線：挑整數步距
  const rawStep=(y1-y0)/4,ystep=[1,2,5,10,20,50].find(v=>v>=rawStep)||50;
  c.font='12px sans-serif';
@@ -2533,7 +2600,7 @@ function draw(){
    cg.font='12px sans-serif';
    [gmax,0,-gmax].forEach(v=>{cg.fillStyle=fg;cg.fillText((v>0?'+':'')+v.toFixed(1),8,gy(v)+4);});
    cg.strokeStyle=fg;cg.lineWidth=1.4;cg.beginPath();cg.moveTo(L,gy(0));cg.lineTo(WG-R,gy(0));cg.stroke();
-   // 壓力區（紅底）/支撐區（綠底）帶狀標示
+   // Call Wall（紅底）/Put Wall（綠底）±100 點帶狀標示
    [[wallAbove,'rgba(229,72,77,0.16)'],[wallBelow,'rgba(48,164,108,0.18)']].forEach(([w,col])=>{
      if(!w)return;const xa=Math.max(X(w[0]-100),L),xb=Math.min(X(w[0]+100),WG-R);
      if(xb>xa){cg.fillStyle=col;cg.fillRect(xa,GT,xb-xa,HG-GT-GB);}});
@@ -2552,9 +2619,9 @@ function draw(){
      pill(cg,mob?'Flip '+fmt(flip):'Gamma Flip '+fmt(flip),X(flip)-(mob?42:60),mob?GT+52:GT+4,'#8e4ec6',WG);
    }
    if(wallAbove&&wallAbove[0]>=x0&&wallAbove[0]<=x1)
-     pill(cg,(mob?'壓力 ':'壓力區 ')+fmt(wallAbove[0]),X(wallAbove[0])-50,mob?GT+4:GT+26,'#c92a2a',WG);
+     pill(cg,'Call Wall '+fmt(wallAbove[0]),X(wallAbove[0])-50,mob?GT+4:GT+26,'#c92a2a',WG);
    if(wallBelow&&wallBelow[0]>=x0&&wallBelow[0]<=x1)
-     pill(cg,(mob?'支撐 ':'支撐區 ')+fmt(wallBelow[0]),X(wallBelow[0])-50,mob?GT+28:GT+26,'#1e7a4c',WG);
+     pill(cg,'Put Wall '+fmt(wallBelow[0]),X(wallBelow[0])-50,mob?GT+28:GT+26,'#1e7a4c',WG);
    if(spot!=null&&spot>=x0&&spot<=x1){
      cg.strokeStyle='#0090ff';cg.lineWidth=2.6;
      cg.beginPath();cg.moveTo(X(spot),GT);cg.lineTo(X(spot),HG-GB);cg.stroke();
@@ -2583,7 +2650,8 @@ function draw(){
 async function refresh(){
  try{
   const r=await fetch('dealer_data.json?t='+Date.now());D=await r.json();
-  $('dealerMeta').textContent='損益曲線/GEX 未平倉日期：'+D.date+'（期交所盤後）・產生時間 '+D.generated;
+  try{const rh=await fetch('dealer_history.json?t='+Date.now());HIST=rh.ok?await rh.json():null;}catch(e){HIST=null;}
+  $('dealerMeta').textContent='損益曲線/GEX 未平倉日期：'+D.date+'（期交所盤後）・產生時間 '+D.generated+(D.atr_daily?'・日ATR14 '+fmt(D.atr_daily)+'（'+(D.atr_date||'')+'，wall 距離衰減尺度 0.5×ATR）':'');
   const sm=D.summary;
   if(sm){
    $('dealerSummaryMeta').textContent='盤後籌碼摘要：'+sm.date+'（來源：'+(sm.source_label||sm.source)+'，更新 '+sm.updated+'）'+(sm.date!==D.date?'；曲線仍為 '+D.date+' 版，期交所公布後更新':'');
