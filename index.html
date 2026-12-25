@@ -435,6 +435,41 @@
       #tab-flow .flow-card b,#tab-dealer .flow-card b{display:block;font-size:1.25rem;color:var(--text)}
       #tab-flow footer,#tab-dealer footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media (max-width:640px){#tab-flow section,#tab-dealer section{padding:0.875rem 0.75rem}.tab-btn{font-size:0.9375rem;padding:0.6rem 0.25rem}}
+      .dealer-mobile-help,.dealer-mobile-extra{display:none}
+      @media (max-width:640px){
+        #tab-dealer header{padding:0.75rem 0.25rem 0.25rem}
+        #tab-dealer h1{font-size:1.25rem;margin-bottom:0.125rem}
+        #tab-dealer .dealer-explain{display:none}
+        #tab-dealer .sub{font-size:0.8125rem;line-height:1.55}
+        #tab-dealer section{display:flex;flex-direction:column;padding:0.75rem;margin-top:0.5rem}
+        #dealerBtns{order:1;display:grid!important;grid-template-columns:repeat(3,1fr);gap:0.375rem!important;margin-bottom:0.625rem!important}
+        #dealerBtns .tab-btn{padding:0.55rem 0.125rem!important;font-size:0.875rem;white-space:nowrap;word-break:keep-all}
+        #dealerRead{order:2;background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.625rem 0.75rem;font-size:1rem!important;line-height:1.6!important;margin:0 0 0.625rem!important}
+        #dealerBig{display:none}
+        #dealerCards{order:3;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin:0 0 0.625rem!important}
+        #dealerCards .flow-card{padding:0.5rem 0.625rem;font-size:0.8125rem;line-height:1.45}
+        #dealerCards .flow-card b{font-size:1.0625rem;white-space:nowrap}
+        #dealerCards .flow-card:nth-child(4),#dealerCards .flow-card:nth-child(6),#dealerCards .flow-card:nth-child(7),#dealerCards .flow-card:nth-child(8){display:none}
+        .dealer-range-row{order:4;margin-bottom:0.375rem!important}
+        .dealer-range-row .sub{display:none}
+        .dealer-range-row .tab-btn{flex:1 1 0!important;padding:0.5rem 0.25rem!important;white-space:nowrap;word-break:keep-all}
+        #dealerChartBox{order:5;height:320px!important}
+        #dealerGexBox{order:6;height:200px!important;margin-top:0.75rem}
+        .dealer-gex-note{order:7;margin-top:0.5rem!important}
+        #dealerOiBox{order:8;height:180px!important;margin-top:0.75rem}
+        #dealerCards2{order:9;grid-template-columns:repeat(2,1fr);gap:0.5rem}
+        #dealerCards2 .flow-card{padding:0.5rem 0.625rem;font-size:0.8125rem}
+        #dealerCards2 .flow-card b{font-size:1.0625rem}
+        .dealer-mobile-extra{order:10;display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin-top:0.5rem}
+        .dealer-mobile-extra .flow-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:0.75rem;padding:0.5rem 0.625rem;font-size:0.8125rem;color:var(--dim);line-height:1.45}
+        .dealer-mobile-extra .flow-card b{display:block;font-size:1rem;color:var(--text)}
+        #dealerSummaryMeta{order:11;margin-top:1rem}
+        #dealerSummaryCards{order:12;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin-bottom:0!important}
+        #dealerSummaryCards .flow-card{padding:0.5rem 0.625rem;font-size:0.8125rem;line-height:1.45}
+        #dealerSummaryCards .flow-card b{font-size:0.9375rem;line-height:1.5;word-break:keep-all}
+        .dealer-mobile-help{order:13;display:block;margin-top:1rem;border-top:1px solid var(--border);padding-top:0.625rem;color:var(--dim);font-size:0.875rem;line-height:1.7}
+        .dealer-mobile-help summary{color:var(--text);font-weight:700;cursor:pointer;padding:0.25rem 0}
+      }
 
       #txfHist{margin-top:1rem;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.125rem 1.25rem}
       #txfHist h2{font-size:1.125rem;margin:0 0 .5rem}
@@ -624,7 +659,7 @@
       </div>
       <div id="tab-dealer" hidden>
 <header><h1>莊家損益與 GEX（近似版）</h1>
-<div class="sub">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。GEX 壓力區＝現價上方正 GEX 最大履約價 ±100 點，支撐區＝現價下方同定義。<br><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
+<div class="sub"><span class="dealer-explain">綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。假設莊家站在散戶對面、賣出全部未平倉：損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。口徑說明：最大賺錢點用盤後未平倉計算（權利金多寡只平移損益、不改變最大點位置）；若別站顯示不同，多半是用盤中成交量推估即時未平倉，數字會隨盤中量移動，盤後以期交所公布未平倉為準。GEX 壓力區＝現價上方正 GEX 最大履約價 ±100 點，支撐區＝現價下方同定義。<br></span><span id="dealerMeta">載入中…</span>（頁面版本 2026-12-22 12:35 固定高度版）</div></header>
 <main><section>
 <div class="sub" id="dealerSummaryMeta" style="font-weight:700"></div>
 <div class="flow-grid" id="dealerSummaryCards" style="margin-bottom:0.75rem"></div>
@@ -632,15 +667,21 @@
 <div class="flow-big" id="dealerBig" style="font-size:1.25rem;line-height:1.6">—</div>
 <div class="flow-grid" id="dealerCards" style="margin-bottom:0.75rem"></div>
 <div id="dealerRead" style="font-size:1.0625rem;font-weight:700;line-height:1.7;margin:0.25rem 0 0.5rem">—</div>
-<div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:0.25rem">
+<div class="dealer-range-row" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:0.25rem">
 <button type="button" class="tab-btn active" id="dealerNear" style="flex:0 1 auto;padding:0.4rem 0.9rem">近看（現價附近）</button>
 <button type="button" class="tab-btn" id="dealerFull" style="flex:0 1 auto;padding:0.4rem 0.9rem">全範圍</button>
 <span class="sub">橫軸＝結算點位，縱軸＝莊家損益（億）；曲線在 0 以上＝莊家賺錢</span></div>
 <div class="dealer-chart-box" id="dealerChartBox"><canvas id="dealerChart"></canvas></div>
-<div class="sub" style="margin-top:0.75rem">GEX（莊家 gamma 曝險）：<b>正 GEX＝莊家避險壓抑波動（漲賣跌買），負 GEX＝放大波動（漲追買跌追賣）</b>；Gamma Flip 是正負交界。符號採市場慣例 call 正、put 負，與損益圖假設不同，僅供參考。</div>
+<div class="sub dealer-gex-note" style="margin-top:0.75rem">GEX（莊家 gamma 曝險）：<b>正 GEX＝莊家避險壓抑波動（漲賣跌買），負 GEX＝放大波動（漲追買跌追賣）</b>；Gamma Flip 是正負交界。符號採市場慣例 call 正、put 負，與損益圖假設不同，僅供參考。</div>
 <div class="dealer-chart-box" id="dealerGexBox"><canvas id="dealerGex"></canvas></div>
 <div class="dealer-chart-box" id="dealerOiBox"><canvas id="dealerOi"></canvas></div>
 <div class="flow-grid" id="dealerCards2"></div>
+<div class="flow-grid dealer-mobile-extra" id="dealerMobileExtra"></div>
+<details class="dealer-mobile-help"><summary>怎麼看・假設與口徑</summary>
+<p>綠底＝莊家賺錢區間、紅底＝虧錢區間，★＝最大賺錢位置，藍線＝目前台指期。橫軸＝結算點位，縱軸＝莊家損益（億），曲線在 0 以上＝莊家賺錢。</p>
+<p>假設莊家賣出全部未平倉，損益＝收取權利金（結算價）−結算賠付。實際持有者不明、未平倉為盤後資料，數字為估計；Max Pain 磁吸效應證據薄弱，當地圖看、不要當訊號。</p>
+<p>最大賺錢點用盤後未平倉計算；別站若用盤中成交量推估即時未平倉，數字會不同，盤後以期交所公布為準。GEX 壓力／支撐區＝現價上方／下方正 GEX 最大履約價 ±100 點。</p>
+</details>
 </section></main>
 <footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
       </div>
@@ -2333,8 +2374,9 @@ const $=id=>document.getElementById(id);
 const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=v=>(v>=0?'+':'')+fmt(v);
 const DEALER_H={dealerChart:340,dealerGex:180,dealerOi:160};
+const DEALER_H_M={dealerChart:320,dealerGex:200,dealerOi:180};
 function setup(cv){const box=cv.parentElement,r=box.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
- const H=DEALER_H[cv.id]||340,W=Math.max(280,r.width);
+ const W=Math.max(280,r.width),H=(W<640?DEALER_H_M[cv.id]:DEALER_H[cv.id])||340;
  box.style.height=H+'px';
  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  cv.style.width='100%';cv.style.height='100%';
@@ -2394,6 +2436,11 @@ function draw(){
   card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+' 點）':''):'無交界')+
   card('GEX 壓力區（現價上方）',wallText(wallAbove))+
   card('GEX 支撐區（現價下方）',wallText(wallBelow));
+ $('dealerMobileExtra').innerHTML=
+  card('現價位置',edgeText)+
+  card('Gamma Flip',flip?fmt(flip)+(spot?'（距現價 '+sgn(flip-spot)+'）':''):'無交界')+
+  card('GEX 壓力區',wallText(wallAbove))+
+  card('GEX 支撐區',wallText(wallBelow));
  $('dealerCards2').innerHTML=
   card('Call 未平倉',fmt(s.oi_call))+card('Put 未平倉',fmt(s.oi_put))+
   card('P/C 未平倉比',s.pc_oi_ratio+'%')+card('P/C 成交量比',s.pc_vol_ratio+'%');
@@ -2420,7 +2467,7 @@ function draw(){
  const cv=$('dealerChart'),[c,W,H]=setup(cv);
  const dark=document.documentElement.dataset.theme==='dark';
  const fg=dark?'#e8e8e8':'#222',grid=dark?'#444':'#ddd';
- const L=56,R=10,T=34,B=30,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ const mob=W<640,L=mob?46:56,R=mob?6:10,T=mob?66:34,B=30,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
  c.clearRect(0,0,W,H);
  // 賺/虧底色（只依總損益正負）
  for(let i=0;i<vis.length-1;i++){const a=vis[i],b=vis[i+1];
@@ -2435,7 +2482,7 @@ function draw(){
    c.fillStyle=fg;c.fillText((v>0?'+':'')+v+'億',6,y+4);}
  c.fillStyle=fg;c.fillText('損益 0',L+4,Y(0)-6);
  // x 刻度
- const xstep=(x1-x0)>6000?2000:(x1-x0)>4200?1000:500;
+ const xstep=mob?((x1-x0)>6000?2000:1000):((x1-x0)>6000?2000:(x1-x0)>4200?1000:500);
  c.fillStyle=fg;
  for(let v=Math.ceil(x0/xstep)*xstep;v<=x1;v+=xstep){
    c.strokeStyle=grid;c.lineWidth=1;c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),H-B);c.stroke();
@@ -2450,14 +2497,14 @@ function draw(){
  c.fillStyle='rgba(229,72,77,0.32)';c.fill();
  c.strokeStyle=dark?'#ffd60a':'#8a6d00';c.lineWidth=3.2;c.lineJoin='round';c.beginPath();
  vis.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[3])):c.moveTo(X(p[0]),Y(p[3])));c.stroke();c.restore();
- if(yClipped){c.font='11.5px sans-serif';c.fillStyle='#e5484d';c.fillText('↓ 虧損更深處未完整顯示（切「全範圍」看）',L+4,H-B-6);}
+ if(yClipped){c.font='11.5px sans-serif';c.fillStyle='#e5484d';c.fillText(mob?'↓ 虧損更深處未顯示':'↓ 虧損更深處未完整顯示（切「全範圍」看）',L+4,mob?H-B-58:H-B-6);}
  // 區間邊界（在畫面內才標，標籤放底部交錯避免重疊）
  let bi=0;
  intervals.forEach(iv=>iv.forEach(v=>{
    if(v<x0||v>x1)return;
    c.strokeStyle='#30a46c';c.setLineDash([5,4]);c.lineWidth=1.6;
    c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),H-B);c.stroke();c.setLineDash([]);
-   pill(c,'邊界 '+fmt(v),X(v)-42,H-B-16-(bi++%2)*26,'#1e7a4c',W);
+   pill(c,mob?fmt(v):'邊界 '+fmt(v),X(v)-(mob?28:42),H-B-16-(bi++%2)*26,'#1e7a4c',W);
  }));
  // 最大賺錢點
  if(maxPain>=x0&&maxPain<=x1){
@@ -2466,13 +2513,13 @@ function draw(){
    c.beginPath();c.moveTo(mx,T);c.lineTo(mx,H-B);c.stroke();c.setLineDash([]);
    c.fillStyle='#8e4ec6';c.beginPath();c.arc(mx,my,7,0,7);c.fill();
    c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
-   pill(c,'★最大賺錢 '+fmt(maxPain)+'（+'+fmt(maxPnl,1)+'億）',mx-85,Math.max(T+2,my-24),'#8e4ec6',W);
+   pill(c,mob?'★'+fmt(maxPain)+' +'+fmt(maxPnl,1)+'億':'★最大賺錢 '+fmt(maxPain)+'（+'+fmt(maxPnl,1)+'億）',mx-(mob?62:85),mob?39:Math.max(T+2,my-24),'#8e4ec6',W);
  }
  // 現價
  if(spot!=null&&spot>=x0&&spot<=x1){
    c.strokeStyle='#0090ff';c.lineWidth=3;
    c.beginPath();c.moveTo(X(spot),T);c.lineTo(X(spot),H-B);c.stroke();
-   pill(c,'現價 '+fmt(spot)+(spotTime?' '+new Date((spotTime+8*3600)*1000).toISOString().slice(11,16):''),X(spot)-45,T+2,'#0071cc',W);
+   pill(c,'現價 '+fmt(spot)+(spotTime&&!mob?' '+new Date((spotTime+8*3600)*1000).toISOString().slice(11,16):''),X(spot)-45,mob?13:T+2,'#0071cc',W);
  }
  // GEX 副圖（同 x 範圍）
  const cvG=$('dealerGex'),[cg,WG,HG]=setup(cvG);
@@ -2482,7 +2529,7 @@ function draw(){
    const gmax=Math.max(...gexRows.map(o=>Math.abs(o[1])),0.01);
    const GT=30,GB=26,gy=v=>GT+(gmax-v)/(2*gmax)*(HG-GT-GB);
    cg.font='bold 12.5px sans-serif';cg.fillStyle=fg;
-   cg.fillText('GEX（億/指數1%）　綠柱=正（壓波動）　紅柱=負（放大波動）',L,16);
+   cg.fillText(mob?'GEX（億/1%）綠正紅負':'GEX（億/指數1%）　綠柱=正（壓波動）　紅柱=負（放大波動）',L,16);
    cg.font='12px sans-serif';
    [gmax,0,-gmax].forEach(v=>{cg.fillStyle=fg;cg.fillText((v>0?'+':'')+v.toFixed(1),8,gy(v)+4);});
    cg.strokeStyle=fg;cg.lineWidth=1.4;cg.beginPath();cg.moveTo(L,gy(0));cg.lineTo(WG-R,gy(0));cg.stroke();
@@ -2502,12 +2549,12 @@ function draw(){
    if(flip&&flip>=x0&&flip<=x1){
      cg.strokeStyle='#8e4ec6';cg.setLineDash([5,4]);cg.lineWidth=2;
      cg.beginPath();cg.moveTo(X(flip),GT);cg.lineTo(X(flip),HG-GB);cg.stroke();cg.setLineDash([]);
-     pill(cg,'Gamma Flip '+fmt(flip),X(flip)-60,GT+4,'#8e4ec6',WG);
+     pill(cg,mob?'Flip '+fmt(flip):'Gamma Flip '+fmt(flip),X(flip)-(mob?42:60),mob?GT+52:GT+4,'#8e4ec6',WG);
    }
    if(wallAbove&&wallAbove[0]>=x0&&wallAbove[0]<=x1)
-     pill(cg,'壓力區 '+fmt(wallAbove[0]),X(wallAbove[0])-50,GT+26,'#c92a2a',WG);
+     pill(cg,(mob?'壓力 ':'壓力區 ')+fmt(wallAbove[0]),X(wallAbove[0])-50,mob?GT+4:GT+26,'#c92a2a',WG);
    if(wallBelow&&wallBelow[0]>=x0&&wallBelow[0]<=x1)
-     pill(cg,'支撐區 '+fmt(wallBelow[0]),X(wallBelow[0])-50,GT+26,'#1e7a4c',WG);
+     pill(cg,(mob?'支撐 ':'支撐區 ')+fmt(wallBelow[0]),X(wallBelow[0])-50,mob?GT+28:GT+26,'#1e7a4c',WG);
    if(spot!=null&&spot>=x0&&spot<=x1){
      cg.strokeStyle='#0090ff';cg.lineWidth=2.6;
      cg.beginPath();cg.moveTo(X(spot),GT);cg.lineTo(X(spot),HG-GB);cg.stroke();
