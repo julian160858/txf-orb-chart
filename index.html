@@ -2335,6 +2335,7 @@ function swMarks(s){
     const title=`外資持股比 ${s.foreign_hold_pct??'—'}%（${s.foreign_hold_date||''}，5日變化）`;
     t.push(`<span class="tag${s.foreign_hold_delta_gt01?' mark':''}" title="${title}">外資持股比${d>0?'+':''}${d.toFixed(2)}pp</span>`);
   }
+  if(s.vol_weight!=null) t.push(`<span class="tag" title="波動目標權重=clip(1%/ATR%,0.25,2)，只標記不改訊號">波動權重${s.vol_weight}・建議${s.vol_suggested_contracts}口</span>`);
   if(s.swing_score_plus_hold_ge5) t.push(`<span class="tag mark">三面+持股比${s.swing_score_plus_hold}</span>`);
   return t.length?t.join(' '):'—';
 }
@@ -3178,8 +3179,8 @@ window.addEventListener('resize',draw);
     var el=document.getElementById('txfSwingLive');
     var lines=d.strategies.map(function(s){
       var st='空手';
-      if(s.position)st='持倉 '+(s.position.direction==='long'?'做多':'做空')+' 進場 '+s.position.entry+'（'+s.position.entry_time+'）停損 '+s.position.stop+(s.position.target?' 停利 '+s.position.target:' 追蹤出場');
-      else if(s.pending)st='待進場 '+(s.pending.direction==='long'?'做多':'做空')+' 訊號 '+s.pending.signal_time+' 次根開盤進場 停損參考 '+s.pending.stop_ref;
+      if(s.position)st='持倉 '+(s.position.direction==='long'?'做多':'做空')+' 進場 '+s.position.entry+'（'+s.position.entry_time+'）停損 '+s.position.stop+(s.position.target?' 停利 '+s.position.target:' 追蹤出場')+(s.position.vol_weight!=null?' 波動權重'+s.position.vol_weight+'・建議'+s.position.vol_suggested_micro+'口微台':'');
+      else if(s.pending)st='待進場 '+(s.pending.direction==='long'?'做多':'做空')+' 訊號 '+s.pending.signal_time+' 次根開盤進場 停損參考 '+s.pending.stop_ref+(s.pending.vol_weight!=null?' 波動權重'+s.pending.vol_weight+'・建議'+s.pending.vol_suggested_micro+'口微台':'');
       return '<div style="white-space:nowrap;overflow-x:auto"><b>'+s.label+'</b>：'+st+'｜前向累計 '+s.stats.n+' 筆 '+(s.stats.total_r>=0?'+':'')+s.stats.total_r+'R</div>';
     });
     el.innerHTML=lines.join('')+'<div>前向起始 '+d.start_date+'，更新 '+d.generated+'；'+d.note+'</div>';
