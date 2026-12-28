@@ -612,7 +612,7 @@
       </div>
       <section class="card" id="txfStratNote" hidden>
         <div id="stratNoteSmc" hidden><h2 style="margin:0;font-size:1.125rem">SMC 並行（全盤連續，不分盤面）</h2>
-        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖自動聚焦 setup 附近 K 棒，圖上標 OB 區、限價/進場・停損・停利線與 setup/進出場點（無 setup 時無標記），歷史紀錄只顯示 SMC。</p></div>
+        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖自動聚焦結構附近 K 棒，圖上標 swing 高低連線（HH/HL/LH/LL）、CHoCH 觸發點、BOS 待確認與失效價位、OB 區與預估限價/停損/停利（setup 成立後改實際值），歷史紀錄只顯示 SMC。</p></div>
         <div id="stratNoteGap" hidden><h2 style="margin:0;font-size:1.125rem">跳空順勢並行（不分盤面）</h2>
         <p class="live-meta">每日 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、停損 3×ATR15、停利 5.4×ATR15、13:30 前出場，2026-12-28 起前向並行記錄，只通知記錄不下單；單筆風險約本金 5.1%、回測做多側為負。下方圖自動聚焦今日進出場 K 棒，圖上標前收、進場・停損・停利線與進出場點（無跳空訊號時無標記），歷史紀錄只顯示跳空順勢。</p></div>
       </section>
@@ -1185,12 +1185,11 @@
         if (win.signal) { hi = Math.max(hi, win.signal.target, win.signal.stop); lo = Math.min(lo, win.signal.target, win.signal.stop); }
         if (overlay) {
           (overlay.lines || []).forEach(function (ln) { hi = Math.max(hi, ln.p); lo = Math.min(lo, ln.p); });
-          if (overlay.empty) {
-            var ew = overlay.empty.length * 15 + 36;
-            var ex = margin.left + Math.max(2, (plotW - ew) / 2);
-            s += '<rect x="' + ex + '" y="' + (margin.top + 8) + '" width="' + ew + '" height="30" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>';
-            s += '<text x="' + (ex + ew / 2) + '" y="' + (margin.top + 28) + '" text-anchor="middle" font-size="15" font-weight="800" fill="var(--dim)">' + overlay.empty + "</text>";
-          }
+          (overlay.swings || []).forEach(function (sw) {
+            if (sw.t >= bars[0].t && sw.t <= bars[bars.length - 1].t) {
+              hi = Math.max(hi, sw.p); lo = Math.min(lo, sw.p);
+            }
+          });
           if (overlay.zone) { hi = Math.max(hi, overlay.zone.hi); lo = Math.min(lo, overlay.zone.lo); }
         }
         if (lastPrice !== null) { hi = Math.max(hi, lastPrice); lo = Math.min(lo, lastPrice); }
@@ -1335,6 +1334,31 @@
           function xOfT(t) {
             if (t === null || t === undefined) return margin.left;
             return Math.max(margin.left, Math.min(margin.left + plotW, margin.left + band * indexOfTime(t)));
+          }
+          if (overlay.empty) {
+            var ew = overlay.empty.length * 15 + 36;
+            var ex = margin.left + Math.max(2, (plotW - ew) / 2);
+            s += '<rect x="' + ex + '" y="' + (margin.top + 8) + '" width="' + ew + '" height="30" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>';
+            s += '<text x="' + (ex + ew / 2) + '" y="' + (margin.top + 28) + '" text-anchor="middle" font-size="15" font-weight="800" fill="var(--dim)">' + overlay.empty + "</text>";
+          }
+          if (overlay.swings && overlay.swings.length) {
+            var swIn = overlay.swings.filter(function (sw) {
+              return sw.t >= bars[0].t - 900 && sw.t <= bars[bars.length - 1].t + 900;
+            });
+            if (swIn.length > 1) {
+              s += '<polyline points="' + swIn.map(function (sw) {
+                return xOfT(sw.t).toFixed(1) + "," + y(sw.p).toFixed(1);
+              }).join(" ") + '" fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="6 3" opacity="0.85"/>';
+            }
+            swIn.forEach(function (sw) {
+              var sx = xOfT(sw.t), sy = y(sw.p);
+              s += '<circle cx="' + sx + '" cy="' + sy + '" r="4" fill="var(--surface)" stroke="var(--dim)" stroke-width="2"/>';
+              var lab = (sw.tag ? sw.tag + " " : "") + fmtNum(sw.p);
+              var lx = Math.max(margin.left + 34, Math.min(margin.left + plotW - 34, sx));
+              var ly = sw.kind === "high" ? Math.max(margin.top + 12, sy - 9)
+                                          : Math.min(margin.top + priceH - 3, sy + 17);
+              s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="3.5">' + lab + "</text>";
+            });
           }
           if (overlay.zone) {
             var zx0 = xOfT(overlay.zone.fromT), zy0 = y(overlay.zone.hi), zy1 = y(overlay.zone.lo);
@@ -1804,16 +1828,62 @@
         var dirC = function (d) { return d === "long" ? "var(--up)" : "var(--down)"; };
         if (strat === "smc") {
           var d = window.__smcLive; if (!d) return null;
+          var st = d.structure || null;
           var x = d.position || d.pending;
           var hist = d.history || [];
           if (!x && hist.length) x = hist[hist.length - 1];
-          if (!x) return { lines: [], points: [], empty: "目前無 setup" };
+          var ov = { lines: [], points: [], swings: [] };
+          // 結構層：swing 高低連線＋HH/HL/LH/LL 標記
+          if (st) {
+            [["swing_highs", "high", "H"], ["swing_lows", "low", "L"]].forEach(function (cfg) {
+              var arr = st[cfg[0]] || [];
+              arr.forEach(function (sw, i) {
+                var tag = i === 0 ? cfg[2]
+                  : (sw.p > arr[i - 1].p ? "H" : "L") + cfg[2];
+                ov.swings.push({ t: parseTpe(sw.t), p: sw.p, kind: cfg[1], tag: tag });
+              });
+            });
+            ov.swings.sort(function (a, b) { return a.t - b.t; });
+          }
+          var chochT = st && st.choch ? parseTpe(st.choch.t) : null;
+          if (st && st.stage && st.direction) {
+            var sdir = st.direction, sCol = dirC(sdir);
+            if (chochT) ov.points.push({ t: chochT, p: st.choch.close, kind: "setup", dir: sdir,
+              color: sCol, label: (sdir === "long" ? "▲ CHoCH " : "▼ CHoCH ") + fmtTime(chochT) +
+                (sdir === "long" ? " 突破" : " 跌破") + fmtNum(st.choch.level) });
+            if (st.bos_level != null) ov.lines.push({ p: st.bos_level,
+              label: st.bos_status === "confirmed" ? "BOS已確認" : "BOS待確認",
+              color: sCol, fromT: chochT, toT: null });
+            if (st.invalidation != null) ov.lines.push({ p: st.invalidation, label: "失效",
+              color: dirC(sdir === "long" ? "short" : "long"), fromT: chochT, toT: null });
+            // setup 未成立時畫 OB 預估；已成立改畫實際 setup（下方）
+            if (!x && st.ob_estimate) {
+              var oe = st.ob_estimate;
+              ov.zone = { lo: oe.ob[0], hi: oe.ob[1], color: "var(--range)",
+                fromT: parseTpe(oe.ob_time),
+                label: "OB預估 " + fmtNum(oe.ob[0]) + "–" + fmtNum(oe.ob[1]) };
+              if (oe.entry !== st.bos_level) ov.lines.push({ p: oe.entry, label: "預估限價", color: "var(--text)", fromT: chochT, toT: null });
+              else ov.lines.forEach(function (ln) { if (ln.p === oe.entry) ln.label += "＝預估限價"; });
+              ov.lines.push({ p: oe.stop, label: "預估停損", color: "var(--down)", fromT: chochT, toT: null });
+              ov.lines.push({ p: oe.target, label: "預估停利", color: "var(--up)", fromT: chochT, toT: null });
+            }
+          }
+          if (!x) {
+            if (!ov.lines.length && !ov.points.length) {
+              ov.empty = "目前無 setup" + (st && st.trend
+                ? "（結構" + (st.trend === "long" ? "多頭" : "空頭") + "）" : "");
+            }
+            ov.focus = chochT ? [chochT] : [];
+            ov.focusPadBefore = 18;
+            ov.open = !!(st && st.stage);
+            ov.structure = st;
+            return ov;
+          }
           var setupT = parseTpe(x.setup_time), entryT = parseTpe(x.entry_time), exitT = parseTpe(x.exit_time);
-          var ov = { lines: [
-            { p: x.entry, label: d.position ? "進場" : d.pending ? "限價" : "限價", color: "var(--text)", fromT: setupT, toT: null },
+          ov.lines.push(
+            { p: x.entry, label: d.position ? "進場" : "限價", color: "var(--text)", fromT: setupT, toT: null },
             { p: x.stop, label: "停損", color: "var(--down)", fromT: setupT, toT: null },
-            { p: x.target, label: "停利", color: "var(--up)", fromT: setupT, toT: null }
-          ], points: [] };
+            { p: x.target, label: "停利", color: "var(--up)", fromT: setupT, toT: null });
           if (x.ob) ov.zone = { lo: x.ob[0], hi: x.ob[1], color: "var(--range)", fromT: setupT,
             label: "OB區 " + fmtNum(x.ob[0]) + "–" + fmtNum(x.ob[1]) };
           if (setupT) ov.points.push({ t: setupT, p: x.entry, kind: "setup", dir: x.direction, color: dirC(x.direction),
@@ -1823,9 +1893,10 @@
           if (exitT && x.exit != null) ov.points.push({ t: exitT, p: x.exit, kind: "exit", state: x.reason,
             color: x.reason === "stop" ? "var(--down)" : "var(--up)",
             label: (x.reason === "stop" ? "✕ 已停損 " : x.reason === "target" ? "✓ 已停利 " : "出場 ") + fmtTime(exitT) + " · " + fmtNum(x.exit) });
-          ov.focus = [setupT, entryT, exitT].filter(function (t) { return t; });
-          ov.focusPadBefore = 12;
+          ov.focus = [chochT, setupT, entryT, exitT].filter(function (t) { return t; });
+          ov.focusPadBefore = 18;
           ov.open = !!d.position;
+          ov.structure = st;
           return ov;
         }
         if (strat === "gap") {
@@ -1958,9 +2029,9 @@
         h += '<section class="card chart-card"><div class="legend">' +
           (strat === "orb" ? '<span><i style="background:var(--range)"></i>開盤區間</span>' : '<span style="font-weight:700">' + (strat === "smc" ? "SMC 全盤連續 15 分 K" : "跳空順勢 · 全盤連續 15 分 K") + "</span>" +
             (overlay && !overlay.empty
-              ? (strat === "smc" ? '<span><i style="background:var(--range)"></i>OB區</span><span>圖已聚焦 setup 附近 ' + visibleBars.length + ' 根，限價/進場・停損・停利線與 setup/進出場點見圖上標籤</span>'
+              ? (strat === "smc" ? '<span><i style="background:var(--range)"></i>OB區</span><span>結構標記：swing 高低連線、CHoCH 觸發點、BOS 待確認/失效線、預估限價/停損/停利（setup 成立後改實際值），聚焦 ' + visibleBars.length + ' 根</span>'
                                  : '<span><i style="background:var(--range)"></i>前收</span><span>圖已聚焦今日進出場 ' + visibleBars.length + ' 根，進場・停損・停利線與進出場點見圖上標籤</span>')
-              : '<span style="font-weight:700">目前無 ' + (strat === "smc" ? "setup" : "跳空訊號") + "，顯示最近 " + visibleBars.length + " 根（出現時自動聚焦並畫標記）</span>")) +
+              : '<span style="font-weight:700">目前無 ' + (strat === "smc" ? "setup（圖上為 swing 結構）" : "跳空訊號") + "，顯示最近 " + visibleBars.length + " 根</span>")) +
           '<span><i style="background:var(--ema20)"></i>EMA20</span>' +
           '<span><i style="background:var(--ema60)"></i>EMA60</span>' +
           '<span><i style="background:var(--vwap)"></i>VWAP</span>' +
