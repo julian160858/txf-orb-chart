@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:25:12+08:00",
+ "updated": "2026-12-28T10:26:12+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -1105,6 +1105,40 @@
    "groups": [
     "BASE",
     "A"
+   ]
+  },
+  {
+   "code": "SLF",
+   "name": "小型技嘉期貨",
+   "sym": "2376",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:25",
+   "entry_time": "10:26",
+   "entry": 245.0,
+   "stop": 242.59,
+   "target": 249.34,
+   "atr": 2.41,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.2,
+   "prev_week_high": 246.0,
+   "prev_week_low": 235.0,
+   "big_tf_aligned": false,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
    ]
   },
   {
@@ -5689,6 +5723,40 @@
      "groups": [
       "BASE",
       "A"
+     ]
+    },
+    {
+     "code": "SLF",
+     "name": "小型技嘉期貨",
+     "sym": "2376",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:25",
+     "entry_time": "10:26",
+     "entry": 245.0,
+     "stop": 242.59,
+     "target": 249.34,
+     "atr": 2.41,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.2,
+     "prev_week_high": 246.0,
+     "prev_week_low": 235.0,
+     "big_tf_aligned": false,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
      ]
     },
     {
