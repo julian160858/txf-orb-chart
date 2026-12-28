@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:46:14+08:00",
+ "updated": "2026-12-28T10:53:13+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -617,7 +617,7 @@
    "prev_vol_lots": 1824,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "NDF",
@@ -1152,6 +1152,41 @@
    "entry": 560.0,
    "stop": 550.99,
    "target": 576.22,
+   "atr": 9.01,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 550.99,
+   "r": -1.0,
+   "atr_tick": 10.5,
+   "prev_week_high": 583.0,
+   "prev_week_low": 515.0,
+   "big_tf_aligned": false,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 0
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  },
+  {
+   "code": "PBF",
+   "name": "小型環球晶期貨",
+   "sym": "6488",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:52",
+   "entry_time": "10:53",
+   "entry": 550.0,
+   "stop": 540.99,
+   "target": 566.22,
    "atr": 9.01,
    "status": "open",
    "exit_time": null,
@@ -5874,6 +5909,41 @@
      "stop": 550.99,
      "target": 576.22,
      "atr": 9.01,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 550.99,
+     "r": -1.0,
+     "atr_tick": 10.5,
+     "prev_week_high": 583.0,
+     "prev_week_low": 515.0,
+     "big_tf_aligned": false,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 0
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
+    {
+     "code": "PBF",
+     "name": "小型環球晶期貨",
+     "sym": "6488",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:52",
+     "entry_time": "10:53",
+     "entry": 550.0,
+     "stop": 540.99,
+     "target": 566.22,
+     "atr": 9.01,
      "status": "open",
      "exit_time": null,
      "exit_price": null,
@@ -6041,16 +6111,16 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 47,
+    "trades": 48,
     "wins": 28,
-    "total_r": 18.4,
-    "avg_r": 0.391
+    "total_r": 17.4,
+    "avg_r": 0.363
    },
    "A": {
-    "trades": 31,
+    "trades": 32,
     "wins": 19,
-    "total_r": 14.82,
-    "avg_r": 0.478
+    "total_r": 13.82,
+    "avg_r": 0.432
    },
    "B": {
     "trades": 24,
@@ -6108,10 +6178,10 @@
      "avg_r": 0.509
     },
     "not_aligned": {
-     "trades": 39,
+     "trades": 40,
      "wins": 23,
-     "total_r": 14.33,
-     "avg_r": 0.367
+     "total_r": 13.33,
+     "avg_r": 0.333
     }
    },
    "HYB": {
@@ -6172,7 +6242,7 @@
     "total_r": -1.2,
     "avg_r": -0.3,
     "losses": 3,
-    "open": 0
+    "open": 1
    },
    "cumulative": {
     "trades": 4,
@@ -6180,7 +6250,7 @@
     "total_r": -1.2,
     "avg_r": -0.3,
     "losses": 3,
-    "open": 0
+    "open": 1
    },
    "daily": {
     "2026-12-24": {
@@ -6197,7 +6267,7 @@
      "total_r": -1.2,
      "avg_r": -0.3,
      "losses": 3,
-     "open": 0
+     "open": 1
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
