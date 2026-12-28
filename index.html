@@ -2058,11 +2058,13 @@
                 '<div><dt>停利</dt><dd style="color:var(--up)">'+x.target.toLocaleString()+'</dd></div></dl>'+
                 '<p class="live-meta num">跳空 '+(x.gap_pts>0?'+':'')+x.gap_pts+' 點（'+x.gap_atr+'×ATR15，前收 '+x.prev_close.toLocaleString()+'）· 風險約 NT$'+x.risk_ntd.toLocaleString()+' · 13:30 前出場</p>';
             }else{
+              var hist=(d.history||[]).filter(function(h){return ev&&h.date===ev.date;});
+              var last=hist.length?hist[hist.length-1]:null;
               el.className='live-card';
               el.innerHTML='<div class="live-head"><span class="live-badge">跳空順勢並行</span>'+
-                '<span class="live-title">無訊號</span>'+
+                '<span class="live-title">'+(last?('已出場 · '+(last.direction==='long'?'做多':'做空')+' '+(last.reason==='stop'?'停損':last.reason==='target'?'停利':'時間出場')):'無訊號')+'</span>'+
                 '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
-                '<p class="live-meta">'+(ev?('最近判定 '+ev.date+'：跳空 '+(ev.gap_pts>0?'+':'')+ev.gap_pts+' 點（'+ev.gap_atr+'×ATR15）'+(ev.signal?'，已達門檻（已出場）':'，未達 1×ATR15 門檻')):((d.start||'')+' 起前向並行記錄'))+'</p>';
+                '<p class="live-meta num">'+(last?('進場 '+last.entry.toLocaleString()+' → 出場 '+last.exit.toLocaleString()+'（'+(last.exit_time||'')+'），'+last.r+'R · 跳空 '+last.gap_pts+' 點（'+last.gap_atr+'×ATR15）'):(ev?('最近判定 '+ev.date+'：跳空 '+(ev.gap_pts>0?'+':'')+ev.gap_pts+' 點（'+ev.gap_atr+'×ATR15），未達 1×ATR15 門檻'):((d.start||'')+' 起前向並行記錄')))+'</p>';
             }
           }).catch(function(){
             var el=document.getElementById('gapLiveCard');if(!el)return;
