@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:37:12+08:00",
+ "updated": "2026-12-28T09:38:11+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -681,6 +681,40 @@
    ]
   },
   {
+   "code": "DQF",
+   "name": "群創期貨",
+   "sym": "3481",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:37",
+   "status": "no_entry_bar",
+   "atr_tick": 9.1,
+   "prev_week_high": 32.95,
+   "prev_week_low": 29.9,
+   "big_tf_aligned": null,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 0
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": null
+  },
+  {
    "code": "CYF",
    "name": "南亞科期貨",
    "sym": "2408",
@@ -763,6 +797,41 @@
    "no_chase": false,
    "notify_time": "09:35:07",
    "no_chase_r": null
+  },
+  {
+   "code": "CHF",
+   "name": "友達期貨",
+   "sym": "2409",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:37",
+   "entry_time": "09:38",
+   "entry": 20.4,
+   "stop": 20.65,
+   "target": 19.95,
+   "atr": 0.25,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.0,
+   "prev_week_high": 23.3,
+   "prev_week_low": 20.8,
+   "big_tf_aligned": true,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 0
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "DIF",
@@ -937,10 +1006,10 @@
    "stop": 261.31,
    "target": 246.44,
    "atr": 5.31,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "09:37",
+   "exit_price": 261.31,
+   "r": -1.0,
    "atr_tick": 6.9,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
@@ -5049,6 +5118,40 @@
      ]
     },
     {
+     "code": "DQF",
+     "name": "群創期貨",
+     "sym": "3481",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:37",
+     "status": "no_entry_bar",
+     "atr_tick": 9.1,
+     "prev_week_high": 32.95,
+     "prev_week_low": 29.9,
+     "big_tf_aligned": null,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 0
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": null
+    },
+    {
      "code": "CYF",
      "name": "南亞科期貨",
      "sym": "2408",
@@ -5131,6 +5234,41 @@
      "no_chase": false,
      "notify_time": "09:35:07",
      "no_chase_r": null
+    },
+    {
+     "code": "CHF",
+     "name": "友達期貨",
+     "sym": "2409",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:37",
+     "entry_time": "09:38",
+     "entry": 20.4,
+     "stop": 20.65,
+     "target": 19.95,
+     "atr": 0.25,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.0,
+     "prev_week_high": 23.3,
+     "prev_week_low": 20.8,
+     "big_tf_aligned": true,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 0
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "DIF",
@@ -5305,10 +5443,10 @@
      "stop": 261.31,
      "target": 246.44,
      "atr": 5.31,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "09:37",
+     "exit_price": 261.31,
+     "r": -1.0,
      "atr_tick": 6.9,
      "prev_week_high": 301.0,
      "prev_week_low": 266.5,
@@ -5361,10 +5499,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 54,
+    "trades": 55,
     "wins": 29,
-    "total_r": 18.45,
-    "avg_r": 0.342
+    "total_r": 17.45,
+    "avg_r": 0.317
    },
    "A": {
     "trades": 35,
@@ -5373,10 +5511,10 @@
     "avg_r": 0.461
    },
    "B": {
-    "trades": 32,
+    "trades": 33,
     "wins": 10,
-    "total_r": -8.32,
-    "avg_r": -0.26
+    "total_r": -9.32,
+    "avg_r": -0.282
    },
    "AB": {
     "trades": 22,
@@ -5410,10 +5548,10 @@
    },
    "HYB": {
     "aligned": {
-     "trades": 7,
+     "trades": 8,
      "wins": 3,
-     "total_r": 0.91,
-     "avg_r": 0.13
+     "total_r": -0.09,
+     "avg_r": -0.011
     },
     "not_aligned": {
      "trades": 47,
