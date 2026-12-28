@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 09:05",
+ "updated": "2026-12-28 09:26",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -19,7 +19,7 @@
   "daily_proxy": "日線代理134筆 R+0.195（非可交易）"
  },
  "note": "跳空順勢並行記錄（只通知、不下單、不改主推）；R含成本16點、單筆風險約3xATR15；累積20–30筆再評估。",
- "last_bar": "2026-12-28 08:45",
+ "last_bar": "2026-12-28 09:00",
  "last_eval": {
   "date": "2026-12-28",
   "prev_close": 38301,
@@ -29,31 +29,38 @@
   "gap_atr": -3.1,
   "signal": true
  },
- "position": {
-  "date": "2026-12-28",
-  "direction": "short",
-  "entry_time": "2026-12-28 08:45",
-  "entry": 37968.0,
-  "stop": 38289.9,
-  "target": 37388.6,
-  "gap_pts": -333.0,
-  "gap_atr": -3.1,
-  "atr15": 107.3,
-  "prev_close": 38301,
-  "risk_pts": 321.9,
-  "risk_ntd": 3219,
-  "status": "open",
-  "orb_dir": null,
-  "orb_same_dir": null
- },
- "history": [],
+ "position": null,
+ "history": [
+  {
+   "date": "2026-12-28",
+   "direction": "short",
+   "entry_time": "2026-12-28 08:45",
+   "entry": 37968.0,
+   "stop": 38289.9,
+   "target": 37388.6,
+   "gap_pts": -333.0,
+   "gap_atr": -3.1,
+   "atr15": 107.3,
+   "prev_close": 38301,
+   "risk_pts": 321.9,
+   "risk_ntd": 3219,
+   "status": "closed",
+   "orb_dir": null,
+   "orb_same_dir": null,
+   "exit_time": "2026-12-28 09:00",
+   "exit": 38289.9,
+   "reason": "stop",
+   "r": -1.05,
+   "pnl": -3379
+  }
+ ],
  "stats": {
-  "n": 0,
+  "n": 1,
   "wins": 0,
-  "total_r": 0,
-  "pnl": 0,
+  "total_r": -1.05,
+  "pnl": -3379,
   "total_r_close": 0,
-  "avg_r": null,
+  "avg_r": -1.05,
   "long": {
    "n": 0,
    "wins": 0,
@@ -62,10 +69,10 @@
    "total_r_close": 0
   },
   "short": {
-   "n": 0,
+   "n": 1,
    "wins": 0,
-   "total_r": 0,
-   "pnl": 0,
+   "total_r": -1.05,
+   "pnl": -3379,
    "total_r_close": 0
   },
   "orb_same": 0
