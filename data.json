@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:32:11+08:00",
+ "updated": "2026-12-28T09:33:13+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -646,20 +646,62 @@
  ],
  "signals": [
   {
+   "code": "UHF",
+   "name": "小型奇鋐期貨",
+   "sym": "3017",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:32",
+   "status": "no_entry_bar",
+   "atr_tick": 8.7,
+   "prev_week_high": 2575.0,
+   "prev_week_low": 2115.0,
+   "big_tf_aligned": null,
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": null,
+   "deviation_atr": null,
+   "no_chase": null,
+   "notify_time": null,
+   "no_chase_r": null
+  },
+  {
    "code": "KGF",
    "name": "啟碁期貨",
    "sym": "6285",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:31",
-   "status": "no_entry_bar",
+   "entry_time": "09:32",
+   "entry": 256.0,
+   "stop": 261.31,
+   "target": 246.44,
+   "atr": 5.31,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.9,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "big_tf_aligned": null,
-   "composite_score": 2,
+   "big_tf_aligned": true,
+   "composite_score": 3,
    "composite_parts": {
-    "big_tf": 0,
+    "big_tf": 1,
     "gap_chase": 0,
     "foreign": 1,
     "trust": 1
@@ -4726,20 +4768,62 @@
    "kind": "forward",
    "signals": [
     {
+     "code": "UHF",
+     "name": "小型奇鋐期貨",
+     "sym": "3017",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:32",
+     "status": "no_entry_bar",
+     "atr_tick": 8.7,
+     "prev_week_high": 2575.0,
+     "prev_week_low": 2115.0,
+     "big_tf_aligned": null,
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": null,
+     "deviation_atr": null,
+     "no_chase": null,
+     "notify_time": null,
+     "no_chase_r": null
+    },
+    {
      "code": "KGF",
      "name": "啟碁期貨",
      "sym": "6285",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:31",
-     "status": "no_entry_bar",
+     "entry_time": "09:32",
+     "entry": 256.0,
+     "stop": 261.31,
+     "target": 246.44,
+     "atr": 5.31,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.9,
      "prev_week_high": 301.0,
      "prev_week_low": 266.5,
-     "big_tf_aligned": null,
-     "composite_score": 2,
+     "big_tf_aligned": true,
+     "composite_score": 3,
      "composite_parts": {
-      "big_tf": 0,
+      "big_tf": 1,
       "gap_chase": 0,
       "foreign": 1,
       "trust": 1
@@ -5118,11 +5202,11 @@
    "settled_dates": [
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23",
-    "2026-12-28"
+    "2026-12-23"
    ],
    "pending_dates": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "note": "股期口徑：訊號判定維持現股代理（規則/推播不變），盤後以期交所逐筆股期真價重算進場/停損/停利/R（毛R，未扣成本，與現股前向同口徑）。現股代理高估主推期望約一倍（回測股期R+0.118 vs 代理+0.229），績效判讀以股期口徑為準；逐筆未公布日期待補算。"
   }
