@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:53:13+08:00",
+ "updated": "2026-12-28T11:05:20+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -89,7 +89,7 @@
    "prev_vol_lots": 57869,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "FZF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 50501,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "FTF",
@@ -137,7 +137,7 @@
    "prev_vol_lots": 55535,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "DQF",
@@ -161,7 +161,7 @@
    "prev_vol_lots": 59598,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "CYF",
@@ -185,7 +185,7 @@
    "prev_vol_lots": 48396,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QZF",
@@ -209,7 +209,7 @@
    "prev_vol_lots": 44022,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "CHF",
@@ -233,7 +233,7 @@
    "prev_vol_lots": 78271,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QEF",
@@ -257,7 +257,7 @@
    "prev_vol_lots": 15618,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "PUF",
@@ -281,7 +281,7 @@
    "prev_vol_lots": 4798,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "DIF",
@@ -305,7 +305,7 @@
    "prev_vol_lots": 19423,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "CAF",
@@ -329,7 +329,7 @@
    "prev_vol_lots": 94673,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QSF",
@@ -353,7 +353,7 @@
    "prev_vol_lots": 22360,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "MBF",
@@ -377,7 +377,7 @@
    "prev_vol_lots": 24082,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "SFF",
@@ -401,7 +401,7 @@
    "prev_vol_lots": 3255,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "HSF",
@@ -425,7 +425,7 @@
    "prev_vol_lots": 42659,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "UHF",
@@ -449,7 +449,7 @@
    "prev_vol_lots": 3034,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QGF",
@@ -473,7 +473,7 @@
    "prev_vol_lots": 7227,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "PLF",
@@ -497,7 +497,7 @@
    "prev_vol_lots": 8093,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "PBF",
@@ -521,7 +521,7 @@
    "prev_vol_lots": 2983,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "DPF",
@@ -545,7 +545,7 @@
    "prev_vol_lots": 18449,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "SLF",
@@ -569,7 +569,7 @@
    "prev_vol_lots": 11727,
    "prev_week_high": 246.0,
    "prev_week_low": 235.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "KGF",
@@ -593,7 +593,7 @@
    "prev_vol_lots": 43206,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QRF",
@@ -617,7 +617,7 @@
    "prev_vol_lots": 1824,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "NDF",
@@ -641,7 +641,7 @@
    "prev_vol_lots": 11966,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 8
+   "day_bars": 9
   }
  ],
  "signals": [
@@ -1257,10 +1257,10 @@
    "stop": 242.59,
    "target": 249.34,
    "atr": 2.41,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "11:05",
+   "exit_price": 249.34,
+   "r": 1.8,
    "atr_tick": 6.2,
    "prev_week_high": 246.0,
    "prev_week_low": 235.0,
@@ -6013,10 +6013,10 @@
      "stop": 242.59,
      "target": 249.34,
      "atr": 2.41,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "11:05",
+     "exit_price": 249.34,
+     "r": 1.8,
      "atr_tick": 6.2,
      "prev_week_high": 246.0,
      "prev_week_low": 235.0,
@@ -6137,10 +6137,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 64,
-    "wins": 30,
-    "total_r": 11.25,
-    "avg_r": 0.176
+    "trades": 65,
+    "wins": 31,
+    "total_r": 13.05,
+    "avg_r": 0.201
    },
    "A": {
     "trades": 42,
@@ -6192,10 +6192,10 @@
      "avg_r": -0.435
     },
     "not_aligned": {
-     "trades": 50,
-     "wins": 27,
-     "total_r": 17.34,
-     "avg_r": 0.347
+     "trades": 51,
+     "wins": 28,
+     "total_r": 19.14,
+     "avg_r": 0.375
     }
    },
    "MOM": {
