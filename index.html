@@ -3609,27 +3609,35 @@ window.addEventListener('resize',draw);
     if(focusT!=null){
       var fi=0,bd=1e18;
       liveBars.forEach(function(b,i){var d=Math.abs(b.t-focusT);if(d<bd){bd=d;fi=i;}});
-      var maxBars=W<640?36:52, before=W<640?12:20;
+      var maxBars=W<640?24:34, before=W<640?8:12;
       var start=Math.max(0,Math.min(fi-before,liveBars.length-maxBars));
       bars=liveBars.slice(start,start+maxBars);
       if(bars.length&&bars[bars.length-1].t<liveBars[liveBars.length-1].t&&fi>=start+maxBars-4)
         bars=liveBars.slice(-maxBars);
     }else{
-      bars=liveBars.slice(W<640?-48:-72);
+      bars=liveBars.slice(W<640?-32:-44);
     }
     var padL=10,padR=78,padT=24,padB=40,cw=W-padL-padR,ch=H-padT-padB;
     var lo=Infinity,hi=-Infinity;
     bars.forEach(function(b){lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
+    /* y 軸 robust 上限：單根極端影線/跳空棒不撐寬全圖（K 棒擠壓主因），
+       取高低價 97/3 百分位封頂，極端棒頂端裁切；現價/進場/停損必入軸 */
+    if(bars.length>=16){
+      var hs=bars.map(function(b){return b.h;}).sort(function(a,b){return a-b;}),
+          ls=bars.map(function(b){return b.l;}).sort(function(a,b){return a-b;}),
+          qi=Math.floor(0.97*(bars.length-1));
+      hi=Math.min(hi,hs[qi]); lo=Math.max(lo,ls[bars.length-1-qi]);
+    }
     if(spotPx!=null){lo=Math.min(lo,spotPx);hi=Math.max(hi,spotPx);}
     var px=pos||pend, barLo=lo,barHi=hi;
     if(px)[px.entry,px.stop,px.trail_stop,px.stop_ref].forEach(function(v){
       if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
-    /* 停利太遠不撐開 y 軸，改邊緣箭頭標籤（見下方 lines 過濾） */
+    /* 停利太遠不撐開 y 軸（只容許軸外 15% 內納入），改邊緣箭頭標籤 */
     if(px){var tv=px.target!=null?px.target:px.target_ref;
-      if(tv!=null&&tv>=barLo-(barHi-barLo)*0.35&&tv<=barHi+(barHi-barLo)*0.35){
+      if(tv!=null&&tv>=barLo-(barHi-barLo)*0.15&&tv<=barHi+(barHi-barLo)*0.15){
         lo=Math.min(lo,tv);hi=Math.max(hi,tv);}}
-    /* 價格軸上下各留 8% 邊距，最高/最低 K 棒與標籤不貼邊裁切 */
-    var pad=(hi-lo)*0.08||100;lo-=pad;hi+=pad;
+    /* 價格軸上下各留 5% 邊距，標籤不貼邊裁切 */
+    var pad=(hi-lo)*0.05||100;lo-=pad;hi+=pad;
     var X=function(i){return padL+cw*(i+0.5)/bars.length;},
         Y=function(v){return padT+ch*(hi-v)/(hi-lo);};
     ctx.strokeStyle=dark?'#3a3f4a':'#e2e2e2';ctx.fillStyle=dark?'#c9ccd4':'#555';
