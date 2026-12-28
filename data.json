@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:36:14+08:00",
+ "updated": "2026-12-28T09:37:12+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -646,40 +646,6 @@
  ],
  "signals": [
   {
-   "code": "CCF",
-   "name": "聯電期貨",
-   "sym": "2303",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:35",
-   "status": "no_entry_bar",
-   "atr_tick": 10.0,
-   "prev_week_high": 88.6,
-   "prev_week_low": 81.3,
-   "big_tf_aligned": null,
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": null,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": null
-  },
-  {
    "code": "FZF",
    "name": "華邦電期貨",
    "sym": "2344",
@@ -715,54 +681,28 @@
    ]
   },
   {
-   "code": "DQF",
-   "name": "群創期貨",
-   "sym": "3481",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:35",
-   "status": "no_entry_bar",
-   "atr_tick": 9.1,
-   "prev_week_high": 32.95,
-   "prev_week_low": 29.9,
-   "big_tf_aligned": null,
-   "composite_score": -1,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": 0
-   },
-   "event_day": [],
-   "market_or_aligned": null,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": null
-  },
-  {
    "code": "CYF",
    "name": "南亞科期貨",
    "sym": "2408",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:35",
-   "status": "no_entry_bar",
+   "entry_time": "09:36",
+   "entry": 260.0,
+   "stop": 264.33,
+   "target": 252.2,
+   "atr": 4.33,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 9.9,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "big_tf_aligned": null,
-   "composite_score": 2,
+   "big_tf_aligned": true,
+   "composite_score": 3,
    "composite_parts": {
-    "big_tf": 0,
+    "big_tf": 1,
     "gap_chase": 0,
     "foreign": 1,
     "trust": 1
@@ -831,14 +771,22 @@
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:35",
-   "status": "no_entry_bar",
+   "entry_time": "09:36",
+   "entry": 57.5,
+   "stop": 58.18,
+   "target": 56.27,
+   "atr": 0.68,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 9.7,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "big_tf_aligned": null,
-   "composite_score": 1,
+   "big_tf_aligned": true,
+   "composite_score": 2,
    "composite_parts": {
-    "big_tf": 0,
+    "big_tf": 1,
     "gap_chase": 0,
     "foreign": 1,
     "trust": 0
@@ -857,6 +805,83 @@
    "no_chase": null,
    "notify_time": null,
    "no_chase_r": null
+  },
+  {
+   "code": "QSF",
+   "name": "小型南電期貨",
+   "sym": "8046",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:35",
+   "entry_time": "09:36",
+   "entry": 431.0,
+   "stop": 440.4,
+   "target": 414.07,
+   "atr": 9.4,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 13.1,
+   "prev_week_high": 534.0,
+   "prev_week_low": 423.5,
+   "big_tf_aligned": false,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 433.5,
+   "deviation_atr": -0.266,
+   "no_chase": false,
+   "notify_time": "09:37:07",
+   "no_chase_r": null
+  },
+  {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:35",
+   "entry_time": "09:36",
+   "entry": 45.25,
+   "stop": 45.63,
+   "target": 44.56,
+   "atr": 0.38,
+   "status": "stop",
+   "exit_time": "09:36",
+   "exit_price": 45.63,
+   "r": -1.0,
+   "atr_tick": 7.8,
+   "prev_week_high": 48.95,
+   "prev_week_low": 44.5,
+   "big_tf_aligned": false,
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "UHF",
@@ -4989,40 +5014,6 @@
    "kind": "forward",
    "signals": [
     {
-     "code": "CCF",
-     "name": "聯電期貨",
-     "sym": "2303",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "09:35",
-     "status": "no_entry_bar",
-     "atr_tick": 10.0,
-     "prev_week_high": 88.6,
-     "prev_week_low": 81.3,
-     "big_tf_aligned": null,
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": null,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": null,
-     "deviation_atr": null,
-     "no_chase": null,
-     "notify_time": null,
-     "no_chase_r": null
-    },
-    {
      "code": "FZF",
      "name": "華邦電期貨",
      "sym": "2344",
@@ -5058,54 +5049,28 @@
      ]
     },
     {
-     "code": "DQF",
-     "name": "群創期貨",
-     "sym": "3481",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "09:35",
-     "status": "no_entry_bar",
-     "atr_tick": 9.1,
-     "prev_week_high": 32.95,
-     "prev_week_low": 29.9,
-     "big_tf_aligned": null,
-     "composite_score": -1,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": 0
-     },
-     "event_day": [],
-     "market_or_aligned": null,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": null,
-     "deviation_atr": null,
-     "no_chase": null,
-     "notify_time": null,
-     "no_chase_r": null
-    },
-    {
      "code": "CYF",
      "name": "南亞科期貨",
      "sym": "2408",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:35",
-     "status": "no_entry_bar",
+     "entry_time": "09:36",
+     "entry": 260.0,
+     "stop": 264.33,
+     "target": 252.2,
+     "atr": 4.33,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 9.9,
      "prev_week_high": 308.5,
      "prev_week_low": 263.0,
-     "big_tf_aligned": null,
-     "composite_score": 2,
+     "big_tf_aligned": true,
+     "composite_score": 3,
      "composite_parts": {
-      "big_tf": 0,
+      "big_tf": 1,
       "gap_chase": 0,
       "foreign": 1,
       "trust": 1
@@ -5174,14 +5139,22 @@
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:35",
-     "status": "no_entry_bar",
+     "entry_time": "09:36",
+     "entry": 57.5,
+     "stop": 58.18,
+     "target": 56.27,
+     "atr": 0.68,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 9.7,
      "prev_week_high": 63.9,
      "prev_week_low": 57.9,
-     "big_tf_aligned": null,
-     "composite_score": 1,
+     "big_tf_aligned": true,
+     "composite_score": 2,
      "composite_parts": {
-      "big_tf": 0,
+      "big_tf": 1,
       "gap_chase": 0,
       "foreign": 1,
       "trust": 0
@@ -5200,6 +5173,83 @@
      "no_chase": null,
      "notify_time": null,
      "no_chase_r": null
+    },
+    {
+     "code": "QSF",
+     "name": "小型南電期貨",
+     "sym": "8046",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:35",
+     "entry_time": "09:36",
+     "entry": 431.0,
+     "stop": 440.4,
+     "target": 414.07,
+     "atr": 9.4,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 13.1,
+     "prev_week_high": 534.0,
+     "prev_week_low": 423.5,
+     "big_tf_aligned": false,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 433.5,
+     "deviation_atr": -0.266,
+     "no_chase": false,
+     "notify_time": "09:37:07",
+     "no_chase_r": null
+    },
+    {
+     "code": "HSF",
+     "name": "長榮航期貨",
+     "sym": "2618",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:35",
+     "entry_time": "09:36",
+     "entry": 45.25,
+     "stop": 45.63,
+     "target": 44.56,
+     "atr": 0.38,
+     "status": "stop",
+     "exit_time": "09:36",
+     "exit_price": 45.63,
+     "r": -1.0,
+     "atr_tick": 7.8,
+     "prev_week_high": 48.95,
+     "prev_week_low": 44.5,
+     "big_tf_aligned": false,
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "UHF",
@@ -5311,10 +5361,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 53,
+    "trades": 54,
     "wins": 29,
-    "total_r": 19.45,
-    "avg_r": 0.367
+    "total_r": 18.45,
+    "avg_r": 0.342
    },
    "A": {
     "trades": 35,
@@ -5323,10 +5373,10 @@
     "avg_r": 0.461
    },
    "B": {
-    "trades": 31,
+    "trades": 32,
     "wins": 10,
-    "total_r": -7.32,
-    "avg_r": -0.236
+    "total_r": -8.32,
+    "avg_r": -0.26
    },
    "AB": {
     "trades": 22,
@@ -5366,10 +5416,10 @@
      "avg_r": 0.13
     },
     "not_aligned": {
-     "trades": 46,
+     "trades": 47,
      "wins": 26,
-     "total_r": 18.54,
-     "avg_r": 0.403
+     "total_r": 17.54,
+     "avg_r": 0.373
     }
    },
    "MOM": {
@@ -5391,17 +5441,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 1,
+    "recorded": 2,
     "settled": 0,
-    "avg_deviation_atr": 0.0,
+    "avg_deviation_atr": -0.133,
     "over_threshold": 0,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 12,
+    "recorded": 13,
     "settled": 11,
-    "avg_deviation_atr": 0.229,
+    "avg_deviation_atr": 0.191,
     "over_threshold": 3,
     "total_r": -7.01,
     "no_chase_total_r": -4.01
@@ -5416,7 +5466,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 1
+    "open": 3
    },
    "cumulative": {
     "trades": 0,
@@ -5424,7 +5474,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 1
+    "open": 3
    },
    "daily": {
     "2026-12-24": {
@@ -5441,7 +5491,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 1
+     "open": 3
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
