@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 19:02",
+ "generated": "2026-12-28 20:02",
  "date": "2026-12-28",
  "start_date": "2026-12-24",
  "basis": "txf",
@@ -9,8 +9,8 @@
   "close": 37980.0
  },
  "last_h60": {
-  "time": "2026-12-28 18:00",
-  "close": 37820.0
+  "time": "2026-12-28 19:00",
+  "close": 37765.0
  },
  "strategies": [
   {
@@ -60,7 +60,7 @@
     "risk_ntd": 3825,
     "vol_weight": 1.47,
     "vol_suggested_micro": 1,
-    "bars_held": 2,
+    "bars_held": 3,
     "extreme": 37579.0,
     "trail_stop": null
    },
@@ -92,7 +92,7 @@
     "risk_ntd": 3825,
     "vol_weight": 1.47,
     "vol_suggested_micro": 1,
-    "bars_held": 2,
+    "bars_held": 3,
     "extreme": 37579.0,
     "trail_stop": 37961.5
    },
