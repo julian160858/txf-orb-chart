@@ -612,9 +612,9 @@
       </div>
       <section class="card" id="txfStratNote" hidden>
         <div id="stratNoteSmc" hidden><h2 style="margin:0;font-size:1.125rem">SMC 並行（全盤連續，不分盤面）</h2>
-        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖為最近全盤連續 15 分 K（無 ORB 區間標示），歷史紀錄只顯示 SMC。</p></div>
+        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖為最近全盤連續 15 分 K，圖上標 OB 區、限價/進場・停損・停利線與 setup/進出場點（無 setup 時無標記），歷史紀錄只顯示 SMC。</p></div>
         <div id="stratNoteGap" hidden><h2 style="margin:0;font-size:1.125rem">跳空順勢並行（不分盤面）</h2>
-        <p class="live-meta">每日 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、停損 3×ATR15、停利 5.4×ATR15、13:30 前出場，2026-12-28 起前向並行記錄，只通知記錄不下單；單筆風險約本金 5.1%、回測做多側為負。下方圖為最近全盤連續 15 分 K（無 ORB 區間標示），歷史紀錄只顯示跳空順勢。</p></div>
+        <p class="live-meta">每日 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、停損 3×ATR15、停利 5.4×ATR15、13:30 前出場，2026-12-28 起前向並行記錄，只通知記錄不下單；單筆風險約本金 5.1%、回測做多側為負。下方圖為最近全盤連續 15 分 K，圖上標前收、進場・停損・停利線與進出場點（無跳空訊號時無標記），歷史紀錄只顯示跳空順勢。</p></div>
       </section>
       <div id="app"><p class="loading">載入行情中…</p></div>
       <section id="txfHist"><h2 id="txfHistTitle">歷史交易紀錄（ORB）</h2>
@@ -1162,7 +1162,7 @@
         return 5000;
       }
 
-      function chartSvg(bars, win, lastPrice, width) {
+      function chartSvg(bars, win, lastPrice, width, overlay) {
         if (!bars.length) return '<div style="height:12rem;display:flex;align-items:center;justify-content:center;font-size:.875rem;color:var(--dim)">尚無 K 棒資料</div>';
         var height = width < 480 ? 330 : 430;
         var margin = { top: 12, right: 62, bottom: 24, left: 6 };
@@ -1183,6 +1183,10 @@
         if (win.rangeHigh !== null) hi = Math.max(hi, win.rangeHigh);
         if (win.rangeLow !== null) lo = Math.min(lo, win.rangeLow);
         if (win.signal) { hi = Math.max(hi, win.signal.target, win.signal.stop); lo = Math.min(lo, win.signal.target, win.signal.stop); }
+        if (overlay) {
+          (overlay.lines || []).forEach(function (ln) { hi = Math.max(hi, ln.p); lo = Math.min(lo, ln.p); });
+          if (overlay.zone) { hi = Math.max(hi, overlay.zone.hi); lo = Math.min(lo, overlay.zone.lo); }
+        }
         if (lastPrice !== null) { hi = Math.max(hi, lastPrice); lo = Math.min(lo, lastPrice); }
         var pad = (hi - lo) * 0.07 || 50;
         lo -= pad; hi += pad;
@@ -1318,6 +1322,46 @@
             s += '<text x="' + (exitPillX + exitPillW / 2) + '" y="' + (exitPillY + 16) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + exitColor + '" class="num">' + exitLabel + "</text>";
           }
           s += "</g>";
+        }
+
+        // SMC／跳空 overlay：OB 區、限價/進場/停損/停利水平線、setup/進場/出場點
+        if (overlay) {
+          function xOfT(t) {
+            if (t === null || t === undefined) return margin.left;
+            return Math.max(margin.left, Math.min(margin.left + plotW, margin.left + band * indexOfTime(t)));
+          }
+          if (overlay.zone) {
+            var zx0 = xOfT(overlay.zone.fromT), zy0 = y(overlay.zone.hi), zy1 = y(overlay.zone.lo);
+            s += '<rect x="' + zx0 + '" y="' + zy0 + '" width="' + Math.max(0, margin.left + plotW - zx0) + '" height="' + Math.max(1, zy1 - zy0) + '" fill="' + overlay.zone.color + '" opacity="0.13"/>';
+            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy0 + '" y2="' + zy0 + '" stroke="' + overlay.zone.color + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
+            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy1 + '" y2="' + zy1 + '" stroke="' + overlay.zone.color + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
+            s += '<text x="' + Math.min(zx0 + 4, margin.left + plotW - 150) + '" y="' + (zy0 - 4) + '" font-size="12" font-weight="700" fill="' + overlay.zone.color + '" class="num">' + overlay.zone.label + "</text>";
+          }
+          (overlay.lines || []).forEach(function (ln) {
+            var lx0 = xOfT(ln.fromT);
+            var lx1 = ln.toT ? Math.max(lx0, xOfT(ln.toT)) : margin.left + plotW;
+            s += '<line x1="' + lx0 + '" x2="' + lx1 + '" y1="' + y(ln.p) + '" y2="' + y(ln.p) + '" stroke="' + ln.color + '" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.9"/>';
+            s += '<text x="' + (margin.left + plotW + 6) + '" y="' + (y(ln.p) + 4) + '" font-size="12" fill="' + ln.color + '" class="num">' + ln.label + " " + fmtNum(ln.p) + "</text>";
+          });
+          (overlay.points || []).forEach(function (pt) {
+            var px = xOfT(pt.t), py = y(pt.p);
+            s += '<line x1="' + px + '" x2="' + px + '" y1="' + margin.top + '" y2="' + (margin.top + priceH) + '" stroke="' + pt.color + '" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.85"/>';
+            if (pt.kind === "exit") {
+              s += '<circle cx="' + px + '" cy="' + py + '" r="9" fill="' + pt.color + '" stroke="var(--surface)" stroke-width="2"/>';
+              s += '<text x="' + px + '" y="' + (py + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">' + (pt.state === "stop" ? "✕" : "✓") + "</text>";
+            } else if (pt.kind === "setup") {
+              var tri = pt.dir === "long" ? "M" + px + "," + (py + 10) + " l-8,12 l16,0 z" : "M" + px + "," + (py - 10) + " l-8,-12 l16,0 z";
+              s += '<path d="' + tri + '" fill="' + pt.color + '" stroke="var(--surface)" stroke-width="1.5"/>';
+            } else {
+              s += '<circle cx="' + px + '" cy="' + py + '" r="7" fill="' + pt.color + '" stroke="var(--surface)" stroke-width="2"/>';
+              s += '<circle cx="' + px + '" cy="' + py + '" r="2.4" fill="#ffffff"/>';
+            }
+            var pillW = pt.label.length * 7.4 + 18;
+            var pillX = Math.max(margin.left + 2, Math.min(margin.left + plotW - pillW - 2, px - pillW / 2));
+            var pillY = py - 42 > margin.top ? py - 42 : Math.min(margin.top + priceH - 24, py + 16);
+            s += '<rect x="' + pillX + '" y="' + pillY + '" width="' + pillW + '" height="24" rx="7" fill="var(--surface)" stroke="' + pt.color + '" stroke-width="1.8"/>';
+            s += '<text x="' + (pillX + pillW / 2) + '" y="' + (pillY + 16) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + pt.color + '" class="num">' + pt.label + "</text>";
+          });
         }
         if (lastPrice !== null && lastPrice >= lo && lastPrice <= hi) {
           s += '<line x1="' + margin.left + '" x2="' + (margin.left + plotW) + '" y1="' + y(lastPrice) + '" y2="' + y(lastPrice) + '" stroke="var(--dim)" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>';
@@ -1725,6 +1769,62 @@
           '<p class="live-meta">' + cur.headline + (cur.note ? "。" + cur.note : "") + "</p>";
       }
 
+
+      // SMC／跳空圖上標記：資料由卡片 fetch 存入 window.__smcLive/__gapLive
+      function parseTpe(s) {
+        if (!s) return null;
+        var m = String(s).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+        if (!m) return null;
+        return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5]) / 1000;
+      }
+      function stratOverlay(strat) {
+        var dirC = function (d) { return d === "long" ? "var(--up)" : "var(--down)"; };
+        if (strat === "smc") {
+          var d = window.__smcLive; if (!d) return null;
+          var x = d.position || d.pending;
+          var hist = d.history || [];
+          if (!x && hist.length) x = hist[hist.length - 1];
+          if (!x) return null;
+          var setupT = parseTpe(x.setup_time), entryT = parseTpe(x.entry_time), exitT = parseTpe(x.exit_time);
+          var ov = { lines: [
+            { p: x.entry, label: d.position ? "進場" : d.pending ? "限價" : "限價", color: "var(--text)", fromT: setupT, toT: null },
+            { p: x.stop, label: "停損", color: "var(--down)", fromT: setupT, toT: null },
+            { p: x.target, label: "停利", color: "var(--up)", fromT: setupT, toT: null }
+          ], points: [] };
+          if (x.ob) ov.zone = { lo: x.ob[0], hi: x.ob[1], color: "var(--range)", fromT: setupT,
+            label: "OB區 " + fmtNum(x.ob[0]) + "–" + fmtNum(x.ob[1]) };
+          if (setupT) ov.points.push({ t: setupT, p: x.entry, kind: "setup", dir: x.direction, color: dirC(x.direction),
+            label: (x.direction === "long" ? "▲" : "▼") + " SMC setup " + fmtTime(setupT) });
+          if (entryT) ov.points.push({ t: entryT, p: x.entry, kind: "entry", dir: x.direction, color: dirC(x.direction),
+            label: (x.direction === "long" ? "▲ 進場 " : "▼ 進場 ") + fmtTime(entryT) + " · " + fmtNum(x.entry) });
+          if (exitT && x.exit != null) ov.points.push({ t: exitT, p: x.exit, kind: "exit", state: x.reason,
+            color: x.reason === "stop" ? "var(--down)" : "var(--up)",
+            label: (x.reason === "stop" ? "✕ 已停損 " : x.reason === "target" ? "✓ 已停利 " : "出場 ") + fmtTime(exitT) + " · " + fmtNum(x.exit) });
+          return ov;
+        }
+        if (strat === "gap") {
+          var g = window.__gapLive; if (!g) return null;
+          var gx = g.position;
+          var gh = g.history || [];
+          if (!gx && gh.length) gx = gh[gh.length - 1];
+          if (!gx) return null;
+          var gEntryT = parseTpe(gx.entry_time), gExitT = parseTpe(gx.exit_time);
+          var gov = { lines: [
+            { p: gx.entry, label: "進場", color: "var(--text)", fromT: gEntryT, toT: null },
+            { p: gx.stop, label: "停損", color: "var(--down)", fromT: gEntryT, toT: null },
+            { p: gx.target, label: "停利", color: "var(--up)", fromT: gEntryT, toT: null }
+          ], points: [] };
+          if (gx.prev_close != null) gov.lines.push({ p: gx.prev_close, label: "前收", color: "var(--range)", fromT: gEntryT, toT: null });
+          if (gEntryT) gov.points.push({ t: gEntryT, p: gx.entry, kind: "entry", dir: gx.direction, color: dirC(gx.direction),
+            label: (gx.direction === "long" ? "▲ 跳空做多 " : "▼ 跳空做空 ") + fmtTime(gEntryT) + " · " + fmtNum(gx.entry) + (gx.gap_pts != null ? "（跳空" + (gx.gap_pts > 0 ? "+" : "") + gx.gap_pts + "點" + (gx.gap_atr != null ? " " + gx.gap_atr + "×ATR" : "") + "）" : "") });
+          if (gExitT && gx.exit != null) gov.points.push({ t: gExitT, p: gx.exit, kind: "exit", state: gx.reason,
+            color: gx.reason === "stop" ? "var(--down)" : "var(--up)",
+            label: (gx.reason === "stop" ? "✕ 已停損 " : gx.reason === "target" ? "✓ 已停利 " : "出場 ") + fmtTime(gExitT) + " · " + fmtNum(gx.exit) });
+          return gov;
+        }
+        return null;
+      }
+
       function render() {
         renderStatus();
         var app = document.getElementById("app");
@@ -1805,7 +1905,11 @@
 
         // Chart (width filled in after insert)
         h += '<section class="card chart-card"><div class="legend">' +
-          (strat === "orb" ? '<span><i style="background:var(--range)"></i>開盤區間</span>' : '<span style="font-weight:700">' + (strat === "smc" ? "SMC 全盤連續 15 分 K" : "跳空順勢 · 全盤連續 15 分 K") + "</span>") +
+          (strat === "orb" ? '<span><i style="background:var(--range)"></i>開盤區間</span>' : '<span style="font-weight:700">' + (strat === "smc" ? "SMC 全盤連續 15 分 K" : "跳空順勢 · 全盤連續 15 分 K") + "</span>" +
+            (stratOverlay(strat)
+              ? (strat === "smc" ? '<span><i style="background:var(--range)"></i>OB區</span><span>限價/進場・停損・停利線與 setup/進出場點見圖上標籤</span>'
+                                 : '<span><i style="background:var(--range)"></i>前收</span><span>進場・停損・停利線與進出場點見圖上標籤</span>')
+              : '<span>目前無 ' + (strat === "smc" ? "setup" : "跳空訊號") + "，圖上暫無標記（出現時自動畫 OB區/進場/停損/停利）</span>")) +
           '<span><i style="background:var(--ema20)"></i>EMA20</span>' +
           '<span><i style="background:var(--ema60)"></i>EMA60</span>' +
           '<span><i style="background:var(--vwap)"></i>VWAP</span>' +
@@ -1877,7 +1981,7 @@
         var wrap = document.getElementById("chartWrap");
         var width = wrap.clientWidth || 360;
         var chartWin = strat === "orb" ? win : { rangeHigh: null, rangeLow: null, signal: null, rangeStart: visibleBars.length ? visibleBars[0].t : 0, windowEnd: visibleBars.length ? visibleBars[visibleBars.length - 1].t : 0 };
-        var chart = chartSvg(visibleBars, chartWin, quote ? quote.lastPrice : null, width);
+        var chart = chartSvg(visibleBars, chartWin, quote ? quote.lastPrice : null, width, strat === "orb" ? null : stratOverlay(strat));
         var sel = chart.sel;
         var selHtml = "";
         if (sel) {
@@ -2020,7 +2124,7 @@
         loadHist();setInterval(loadHist,60000);
         // 首屏 SMC 卡（與 ORB 並列）：掛單/持倉/無訊號，每 60 秒更新
         function renderSmcLive(){
-          fetch('smc_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+          fetch('smc_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){window.__smcLive=d;if(window.txfStrategy==='smc'&&window.__txfRerender)window.__txfRerender();
             var el=document.getElementById('smcLiveCard');if(!el)return;
             var x=d.position||d.pending;
             if(x){
@@ -2051,7 +2155,7 @@
         setInterval(renderSmcLive,60000);
         // 首屏跳空順勢卡：持倉/最近判定/無訊號，每 60 秒更新
         function renderGapLive(){
-          fetch('gap_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+          fetch('gap_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){window.__gapLive=d;if(window.txfStrategy==='gap'&&window.__txfRerender)window.__txfRerender();
             var el=document.getElementById('gapLiveCard');if(!el)return;
             var x=d.position, ev=d.last_eval;
             if(x){
