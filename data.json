@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:39:12+08:00",
+ "updated": "2026-12-28T09:41:11+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -972,10 +972,10 @@
    "stop": 2295.32,
    "target": 2210.43,
    "atr": 30.32,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "09:40",
+   "exit_price": 2295.32,
+   "r": -1.0,
    "atr_tick": 8.7,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
@@ -1000,7 +1000,7 @@
    "deviation_atr": null,
    "no_chase": null,
    "notify_time": null,
-   "no_chase_r": null
+   "no_chase_r": -1.0
   },
   {
    "code": "KGF",
@@ -5417,10 +5417,10 @@
      "stop": 2295.32,
      "target": 2210.43,
      "atr": 30.32,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "09:40",
+     "exit_price": 2295.32,
+     "r": -1.0,
      "atr_tick": 8.7,
      "prev_week_high": 2575.0,
      "prev_week_low": 2115.0,
@@ -5445,7 +5445,7 @@
      "deviation_atr": null,
      "no_chase": null,
      "notify_time": null,
-     "no_chase_r": null
+     "no_chase_r": -1.0
     },
     {
      "code": "KGF",
@@ -5515,28 +5515,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 55,
+    "trades": 56,
     "wins": 29,
-    "total_r": 17.45,
-    "avg_r": 0.317
+    "total_r": 16.45,
+    "avg_r": 0.294
    },
    "A": {
-    "trades": 35,
+    "trades": 36,
     "wins": 20,
-    "total_r": 16.15,
-    "avg_r": 0.461
+    "total_r": 15.15,
+    "avg_r": 0.421
    },
    "B": {
-    "trades": 33,
+    "trades": 34,
     "wins": 10,
-    "total_r": -9.32,
-    "avg_r": -0.282
+    "total_r": -10.32,
+    "avg_r": -0.304
    },
    "AB": {
-    "trades": 22,
+    "trades": 23,
     "wins": 7,
-    "total_r": -5.35,
-    "avg_r": -0.243
+    "total_r": -6.35,
+    "avg_r": -0.276
    }
   },
   "MOM": {
@@ -5570,10 +5570,10 @@
      "avg_r": -0.011
     },
     "not_aligned": {
-     "trades": 47,
+     "trades": 48,
      "wins": 26,
-     "total_r": 17.54,
-     "avg_r": 0.373
+     "total_r": 16.54,
+     "avg_r": 0.345
     }
    },
    "MOM": {
