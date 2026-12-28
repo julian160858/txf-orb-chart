@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:42:11+08:00",
+ "updated": "2026-12-28T09:43:11+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -895,10 +895,10 @@
    "stop": 440.4,
    "target": 414.07,
    "atr": 9.4,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "09:42",
+   "exit_price": 440.4,
+   "r": -1.0,
    "atr_tick": 13.1,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
@@ -923,7 +923,7 @@
    "deviation_atr": -0.266,
    "no_chase": false,
    "notify_time": "09:37:07",
-   "no_chase_r": null
+   "no_chase_r": -1.0
   },
   {
    "code": "HSF",
@@ -1001,6 +1001,41 @@
    "no_chase": null,
    "notify_time": null,
    "no_chase_r": -1.0
+  },
+  {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:42",
+   "entry_time": "09:43",
+   "entry": 843.0,
+   "stop": 832.24,
+   "target": 862.37,
+   "atr": 10.76,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.3,
+   "prev_week_high": 867.0,
+   "prev_week_low": 717.0,
+   "big_tf_aligned": false,
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
   },
   {
    "code": "KGF",
@@ -5340,10 +5375,10 @@
      "stop": 440.4,
      "target": 414.07,
      "atr": 9.4,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "09:42",
+     "exit_price": 440.4,
+     "r": -1.0,
      "atr_tick": 13.1,
      "prev_week_high": 534.0,
      "prev_week_low": 423.5,
@@ -5368,7 +5403,7 @@
      "deviation_atr": -0.266,
      "no_chase": false,
      "notify_time": "09:37:07",
-     "no_chase_r": null
+     "no_chase_r": -1.0
     },
     {
      "code": "HSF",
@@ -5448,6 +5483,41 @@
      "no_chase_r": -1.0
     },
     {
+     "code": "QGF",
+     "name": "小型瑞昱期貨",
+     "sym": "2379",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:42",
+     "entry_time": "09:43",
+     "entry": 843.0,
+     "stop": 832.24,
+     "target": 862.37,
+     "atr": 10.76,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.3,
+     "prev_week_high": 867.0,
+     "prev_week_low": 717.0,
+     "big_tf_aligned": false,
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
+    {
      "code": "KGF",
      "name": "啟碁期貨",
      "sym": "6285",
@@ -5515,28 +5585,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 57,
+    "trades": 58,
     "wins": 29,
-    "total_r": 15.45,
-    "avg_r": 0.271
+    "total_r": 14.45,
+    "avg_r": 0.249
    },
    "A": {
-    "trades": 36,
+    "trades": 37,
     "wins": 20,
-    "total_r": 15.15,
-    "avg_r": 0.421
+    "total_r": 14.15,
+    "avg_r": 0.382
    },
    "B": {
-    "trades": 35,
+    "trades": 36,
     "wins": 10,
-    "total_r": -11.32,
-    "avg_r": -0.323
+    "total_r": -12.32,
+    "avg_r": -0.342
    },
    "AB": {
-    "trades": 23,
+    "trades": 24,
     "wins": 7,
-    "total_r": -6.35,
-    "avg_r": -0.276
+    "total_r": -7.35,
+    "avg_r": -0.306
    }
   },
   "MOM": {
@@ -5570,10 +5640,10 @@
      "avg_r": -0.121
     },
     "not_aligned": {
-     "trades": 48,
+     "trades": 49,
      "wins": 26,
-     "total_r": 16.54,
-     "avg_r": 0.345
+     "total_r": 15.54,
+     "avg_r": 0.317
     }
    },
    "MOM": {
@@ -5596,19 +5666,19 @@
    "threshold": 0.3,
    "today": {
     "recorded": 2,
-    "settled": 0,
+    "settled": 1,
     "avg_deviation_atr": -0.133,
     "over_threshold": 0,
-    "total_r": 0,
-    "no_chase_total_r": 0
+    "total_r": -1.0,
+    "no_chase_total_r": -1.0
    },
    "cumulative": {
     "recorded": 13,
-    "settled": 11,
+    "settled": 12,
     "avg_deviation_atr": 0.191,
     "over_threshold": 3,
-    "total_r": -7.01,
-    "no_chase_total_r": -4.01
+    "total_r": -8.01,
+    "no_chase_total_r": -5.01
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
@@ -5620,7 +5690,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 3
+    "open": 4
    },
    "cumulative": {
     "trades": 0,
@@ -5628,7 +5698,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 3
+    "open": 4
    },
    "daily": {
     "2026-12-24": {
@@ -5645,7 +5715,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 3
+     "open": 4
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
