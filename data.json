@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:31:12+08:00",
+ "updated": "2026-12-28T10:45:13+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -89,7 +89,7 @@
    "prev_vol_lots": 57869,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "FZF",
@@ -113,7 +113,7 @@
    "prev_vol_lots": 50501,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "FTF",
@@ -137,7 +137,7 @@
    "prev_vol_lots": 55535,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "DQF",
@@ -161,7 +161,7 @@
    "prev_vol_lots": 59598,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CYF",
@@ -209,7 +209,7 @@
    "prev_vol_lots": 44022,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CHF",
@@ -257,7 +257,7 @@
    "prev_vol_lots": 15618,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "PUF",
@@ -281,7 +281,7 @@
    "prev_vol_lots": 4798,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "DIF",
@@ -305,7 +305,7 @@
    "prev_vol_lots": 19423,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CAF",
@@ -353,7 +353,7 @@
    "prev_vol_lots": 22360,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "MBF",
@@ -377,7 +377,7 @@
    "prev_vol_lots": 24082,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "SFF",
@@ -449,7 +449,7 @@
    "prev_vol_lots": 3034,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QGF",
@@ -497,7 +497,7 @@
    "prev_vol_lots": 8093,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "PBF",
@@ -545,7 +545,7 @@
    "prev_vol_lots": 18449,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "SLF",
@@ -569,7 +569,7 @@
    "prev_vol_lots": 11727,
    "prev_week_high": 246.0,
    "prev_week_low": 235.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "KGF",
@@ -1132,6 +1132,33 @@
     "gap_chase": 0,
     "foreign": 1,
     "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": null,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  },
+  {
+   "code": "PBF",
+   "name": "小型環球晶期貨",
+   "sym": "6488",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "10:30",
+   "status": "no_entry_bar",
+   "atr_tick": 10.5,
+   "prev_week_high": 583.0,
+   "prev_week_low": 515.0,
+   "big_tf_aligned": null,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 0
    },
    "event_day": [],
    "market_or_aligned": null,
@@ -5818,6 +5845,33 @@
       "gap_chase": 0,
       "foreign": 1,
       "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": null,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
+    {
+     "code": "PBF",
+     "name": "小型環球晶期貨",
+     "sym": "6488",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "10:30",
+     "status": "no_entry_bar",
+     "atr_tick": 10.5,
+     "prev_week_high": 583.0,
+     "prev_week_low": 515.0,
+     "big_tf_aligned": null,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 0
      },
      "event_day": [],
      "market_or_aligned": null,
