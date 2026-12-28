@@ -535,6 +535,23 @@
       #tab-txfswing thead th{position:sticky;top:0;background:var(--surface-alt);color:var(--dim);font-size:0.8125rem}
       #tab-txfswing footer{color:var(--dim);font-size:0.8125rem;padding:0.5rem 0.25rem 1.5rem;line-height:1.85}
       @media(max-width:640px){#tab-txfswing section{padding:0.875rem 0.75rem}#txfSwingLiveBox{height:280px!important}#txfSwingChartBox{height:360px!important}#txfSwingPerfBox{height:300px!important}.tab-bar{flex-wrap:wrap}.tab-btn{flex:1 1 30%}}
+      /* 台指波段對齊當沖：首屏四策略卡，進場醒目、停損/停利分開標 */
+      #txfSwingCards.live-strip{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+      #txfSwingCards .live-badge{font-size:0.8125rem}
+      #txfSwingCards .swing-nums{grid-template-columns:1.35fr 1fr 1fr}
+      #txfSwingCards .swing-nums .entry-cell{outline:2px solid var(--accent);outline-offset:-2px}
+      #txfSwingCards .swing-nums .entry-cell dt:first-child{color:var(--text);font-weight:800;font-size:0.8125rem}
+      #txfSwingCards .swing-nums .entry-price{font-size:1.375rem;font-weight:800;line-height:1.25}
+      #txfSwingCards .live-card.long .entry-price{color:var(--up)}
+      #txfSwingCards .live-card.short .entry-price{color:var(--down)}
+      #txfSwingCards .swing-nums .when{font-size:0.75rem;color:var(--dim);white-space:nowrap;word-break:keep-all}
+      #txfSwingCards .stop-v{color:var(--down)}
+      #txfSwingCards .target-v{color:var(--up)}
+      #txfSwingCards .live-meta b{color:var(--text)}
+      #tab-txfswing td.entry-cell{font-weight:800;font-size:1.0625rem}
+      #tab-txfswing .src-tag{display:inline-block;padding:.125rem .5rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);font-size:.8125rem;white-space:nowrap;word-break:keep-all}
+      #tab-txfswing .src-tag.fwd{border-color:var(--accent);font-weight:800}
+      @media(max-width:640px){#txfSwingCards.live-strip{grid-template-columns:1fr}#txfSwingCards .swing-nums .entry-price{font-size:1.25rem}}
 
       /* P0+P1 閱讀/可用性（2026-12-27） */
       .tab-bar{position:sticky;top:0;z-index:40;background:var(--bg);padding:0.5rem 0}
@@ -637,25 +654,30 @@
 <header><h1>台指期貨波段</h1>
 <div class="sub"><b>即時／前向：台指期貨口徑（含夜盤）</b>；<b>歷史回測：加權指數代理（不含夜盤）</b>，兩口徑價格與訊號時點不同、不可直接相比。微台 1 口含成本，只記錄不下單，真錢前先紙上前向累積 20 筆。<br><span id="txfSwingMeta">載入中…</span></div></header>
 <main>
-<section><h2>前向記錄（台指期貨・今日訊號／持倉）</h2>
-<div class="sub" id="txfSwingLive">載入中…</div>
+<p class="live-hint">點按卡片切換策略檢視（下方圖表、統計與歷史紀錄同步切換）；進場方向／價格／時間醒目標示，停損與停利分開標。</p>
+<div class="live-strip" id="txfSwingCards" role="group" aria-label="四策略即時狀態，點按切換策略檢視">
+<section class="live-card" aria-live="polite"><div class="live-head"><span class="live-badge">台指波段</span><span class="live-title">載入中…</span></div></section>
+</div>
+<div class="sub" id="txfSwingLiveMeta" style="margin-top:0.5rem">前向記錄載入中…</div>
+<section><h2 id="txfSwingLiveTitle">前向走勢（台指期貨・60 分 K）</h2>
 <div class="sub" id="txfSwingSpot" style="margin:0.5rem 0">台指期現價載入中…</div>
 <div id="txfSwingLiveBox"><canvas id="txfSwingLiveChart"></canvas></div>
-<div class="sub">台指期貨日夜連續 60 分 K（種子＋鉅亨 1 分 K，約延遲 1 分鐘，每 60 秒更新）；藍線＝現價，持倉／待進場的進場・停損・停利以水平線標示。</div></section>
-<section><h2>策略</h2><div class="chip-row" id="txfSwingBtns"></div>
+<div class="sub">台指期貨日夜連續 60 分 K（種子＋鉅亨 1 分 K，約延遲 1 分鐘，每 60 秒更新），只顯示上方選取策略：<b>▲／▼＋粗實線＝進場（標方向、價格、時間）</b>，綠虛線＝停損，紅點劃線＝停利（追蹤版標追蹤停損），藍線＝現價，●＝前向已出場。</div></section>
+<section><h2 id="txfSwingStatTitle">策略統計（歷史回測・加權指數）</h2>
 <details><summary style="cursor:pointer;font-weight:700;min-height:2.5rem">策略說明（展開）</summary><p class="sub" id="txfSwingDesc" style="margin:0"></p></details>
 <div class="stats" id="txfSwingStats"></div></section>
-<section><h2>走勢與進出場訊號（歷史回測・加權指數）</h2>
+<section><h2 id="txfSwingChartTitle">走勢與進出場訊號（歷史回測・加權指數）</h2>
 <div class="chip-row" id="txfSwingRange" aria-label="走勢圖顯示範圍"></div>
 <div class="sub legend">▲ 做多進場　▼ 做空進場　● 出場（紅賺綠賠，K 棒紅漲綠跌）</div>
 <div id="txfSwingChartBox"><canvas id="txfSwingChart"></canvas><div id="txfSwingTip" hidden></div></div>
 <div class="sub" id="txfSwingHover">移動滑鼠或點按圖表，查看日期、價格與進出場訊號。</div></section>
-<section><h2>績效表現（歷史回測・加權指數，全期間累計損益）</h2>
+<section><h2 id="txfSwingPerfTitle">績效表現（歷史回測・加權指數，全期間累計損益）</h2>
 <div class="sub" style="margin-bottom:0.5rem">依出場時間累計，微台 1 口含成本；紅色區間為最大回撤。</div>
 <div id="txfSwingPerfBox"><canvas id="txfSwingPerf"></canvas></div>
 <div class="sub" id="txfSwingPerfInfo"></div></section>
-<section><h2>歷史回測紀錄（加權指數）</h2>
-<div class="wrap"><table><thead><tr><th>進場時間</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場時間</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfSwingBody"></tbody></table></div></section>
+<section><h2 id="txfSwingHistTitle">歷史紀錄</h2>
+<div class="chip-row" id="txfSwingHistSrc" aria-label="歷史紀錄來源篩選"></div>
+<div class="wrap"><table><thead><tr><th>來源</th><th>進場時間</th><th>方向</th><th>進場</th><th>停損</th><th>停利</th><th>出場時間</th><th>出場</th><th>結果</th><th>R</th><th>損益</th></tr></thead><tbody id="txfSwingBody"></tbody></table></div></section>
 </main>
 <footer>口徑：即時／前向判定用台指期貨（期交所日行情近月日線＋日夜連續 60 分 K，含夜盤）；歷史回測用 Yahoo 加權指數日線（10 年）／60 分 K（2 年）代理，不含夜盤，夜盤觸停損實際會更早出場，兩口徑不可直接相比；成本來回 14 點（手續費 NT$50/邊＋滑價 2 點/邊，微台 NT$10/點）。十年牛市灌水只做多績效，數字為回測、非未來保證。研究用途，非投資建議。</footer>
       </div>
@@ -3252,10 +3274,72 @@ window.addEventListener('resize',draw);
 })();
 (function(){
   var data=null, cur=0, rangeMonths=6, hoverIdx=-1, geom=null;
+  var liveData=null, histSrc='all', userSelected=false, autoSelected=false, lastLiveGen=null;
   var fmt=function(v){return v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:0});};
+  var fmtP=function(v){return v==null?'—':Number(v).toLocaleString('zh-TW',{maximumFractionDigits:1});};
   var fmtR=function(r){return (r>0?'+':'')+Number(r).toFixed(2)+'R';};
   var dstr=function(t){var d=new Date(t*1000);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();};
-  var reason={stop:'停損',target:'停利',time:'時間出場',trail:'追蹤出場'};
+  var reason={stop:'停損',target:'停利',time:'時間出場',trail:'追蹤出場',stop_gap:'跳空停損',target_gap:'跳空停利'};
+  function curId(){return data?data.strategies[cur].id:(liveData?liveData.strategies[cur].id:null);}
+  function liveStrat(id){if(!liveData)return null;
+    for(var i=0;i<liveData.strategies.length;i++)if(liveData.strategies[i].id===id)return liveData.strategies[i];
+    return null;}
+  function shortTime(t){return t?t.slice(5).replace('-','/'):'—';}
+  function selectStrategy(i,manual){
+    cur=i; if(manual)userSelected=true; hoverIdx=-1;
+    var tip=document.getElementById('txfSwingTip'); if(tip)tip.hidden=true;
+    renderCards(); render(); drawLive();
+  }
+  function renderCards(){
+    var box=document.getElementById('txfSwingCards'); if(!box)return;
+    if(!liveData){box.innerHTML='<section class="live-card" aria-live="polite"><div class="live-head"><span class="live-badge">台指波段</span><span class="live-title">載入中…</span></div></section>';return;}
+    var sel=curId();
+    box.innerHTML=liveData.strategies.map(function(s){
+      var p=s.position, pend=s.pending, x=p||pend;
+      var dir=x?x.direction:null, long=dir==='long';
+      var title=p?('持倉中 · '+(long?'做多':'做空')):(pend?('待進場 · '+(long?'做多':'做空')):'空手');
+      var nums='';
+      if(p){
+        nums='<dl class="live-nums swing-nums num">'
+          +'<div class="entry-cell"><dt>'+(long?'▲':'▼')+' 進場 '+(long?'做多':'做空')+'</dt><dd class="entry-price">'+fmtP(p.entry)+'</dd><dt class="when">'+shortTime(p.entry_time)+'</dt></div>'
+          +'<div><dt>停損</dt><dd class="stop-v">'+fmtP(p.stop)+'</dd><dt class="when">訊號 '+shortTime(p.signal_time)+'</dt></div>'
+          +'<div><dt>'+(p.target!=null?'停利':'追蹤停損')+'</dt><dd class="target-v">'+fmtP(p.target!=null?p.target:p.trail_stop)+'</dd><dt class="when">'+(p.target!=null?'3R':'3ATR 追蹤')+'</dt></div></dl>';
+      }else if(pend){
+        nums='<dl class="live-nums swing-nums num">'
+          +'<div class="entry-cell"><dt>'+(long?'▲':'▼')+' 待進場 '+(long?'做多':'做空')+'</dt><dd class="entry-price">次根開盤</dd><dt class="when">訊號 '+shortTime(pend.signal_time)+'</dt></div>'
+          +'<div><dt>停損參考</dt><dd class="stop-v">'+fmtP(pend.stop_ref)+'</dd><dt class="when">訊號收 '+fmtP(pend.signal_close)+'</dt></div>'
+          +'<div><dt>'+(pend.target_ref!=null?'停利參考':'追蹤出場')+'</dt><dd class="target-v">'+fmtP(pend.target_ref)+'</dd><dt class="when">'+(pend.target_ref!=null?'3R':'3ATR 追蹤')+'</dt></div></dl>';
+      }
+      var last=(s.history&&s.history.length)?s.history[s.history.length-1]:null;
+      var meta='';
+      if(x){
+        meta='風險約 <b>NT$'+fmt(x.risk_ntd)+'</b>/微台'
+          +(x.vol_weight!=null?' · 波動權重 '+x.vol_weight+'・建議 '+x.vol_suggested_micro+' 口微台':'')
+          +(p&&p.bars_held!=null?' · 已持 '+p.bars_held+' 根':'');
+      }else if(last){
+        meta='最近出場：'+(last.direction==='long'?'▲ 做多':'▼ 做空')+' 進場 <b>'+fmtP(last.entry)+'</b>（'+shortTime(last.entry_time)+'）→ 出場 '+fmtP(last.exit)+'（'+(reason[last.reason]||last.reason)+'，'+fmtR(last.r)+'）';
+      }else{
+        meta='目前無訊號 · 前向 '+(liveData.start_date||'')+' 起記錄';
+      }
+      meta+='<br>前向累計 '+s.stats.n+' 筆 '+(s.stats.total_r>=0?'+':'')+s.stats.total_r+'R';
+      return '<section class="live-card'+(dir?' '+(long?'long':'short'):'')+'" data-id="'+s.id+'" role="button" tabindex="0" aria-pressed="'+(s.id===sel)+'" aria-label="切換到 '+s.label+' 檢視" aria-live="polite">'
+        +'<div class="live-head"><span class="live-badge">'+s.label+'</span><span class="live-title">'+title+'</span></div>'
+        +nums+'<p class="live-meta num">'+meta+'</p></section>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.live-card[data-id]'),function(c){
+      function go(){
+        var id=c.getAttribute('data-id'), idx=-1;
+        if(data)data.strategies.forEach(function(s,i){if(s.id===id)idx=i;});
+        if(idx<0)liveData.strategies.forEach(function(s,i){if(s.id===id)idx=i;});
+        if(idx>=0)selectStrategy(idx,true);
+      }
+      c.addEventListener('click',go);
+      c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
+    });
+    var selS=liveStrat(sel);
+    var lt=document.getElementById('txfSwingLiveTitle');
+    if(lt&&selS)lt.textContent='前向走勢（'+selS.label+'・台指期貨 60 分 K）';
+  }
   function setup(cv,box){
     /* W/H 一律取容器 CSS 像素（固定高度），不讀 cv.width/height，
        避免 resize 重繪時把 backing store 尺寸再乘 DPR 而逐次放大裁切 */
@@ -3330,6 +3414,20 @@ window.addEventListener('resize',draw);
         ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
       }
     });
+    /* 最近一筆進場/出場直接標價格，不用 hover 才看得到 */
+    var visTrades=st.trades.filter(function(t){return t.entry_t>=t0&&t.entry_t<=t1;});
+    if(visTrades.length){
+      var lt2=visTrades[visTrades.length-1], lLong=lt2.direction==='long';
+      var lx=X(idxOf(lt2.entry_t)), ly=Y(lt2.entry);
+      ctx.font='bold 13px sans-serif';
+      var lab=(lLong?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(lt2.entry);
+      var tw2=ctx.measureText(lab).width+14;
+      var bx=Math.max(padL+2,Math.min(padL+cw-tw2-2,lx-tw2/2));
+      var by=lLong?Math.min(padT+ch-34,ly+34):Math.max(padT+4,ly-58);
+      ctx.fillStyle=lLong?'rgba(211,47,47,.92)':'rgba(46,125,50,.92)';
+      ctx.beginPath();ctx.roundRect(bx,by,tw2,24,6);ctx.fill();
+      ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(lab,bx+tw2/2,by+17);ctx.textAlign='left';
+    }
     if(hoverIdx>=0&&hoverIdx<bars.length){
       ctx.strokeStyle=dark?'#9db4d0':'#607d9b';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);
       ctx.beginPath();ctx.moveTo(X(hoverIdx),padT);ctx.lineTo(X(hoverIdx),padT+ch);ctx.stroke();ctx.setLineDash([]);
@@ -3395,9 +3493,9 @@ window.addEventListener('resize',draw);
     var span=st.timeframe==='daily'?86400*1.5:3600*1.5;
     st.trades.forEach(function(t){
       if(Math.abs(t.entry_t-b.t)<=span)
-        txt+='　｜'+(t.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmt(t.entry);
+        txt+='　｜'+(t.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(t.entry);
       if(Math.abs(t.exit_t-b.t)<=span)
-        txt+='　｜● 出場 '+fmt(t.exit)+'（'+(reason[t.reason]||t.reason)+'，'+fmtR(t.r)+'）';
+        txt+='　｜● 出場 '+fmtP(t.exit)+'（'+(reason[t.reason]||t.reason)+'，'+fmtR(t.r)+'）';
     });
     return txt;
   }
@@ -3420,11 +3518,10 @@ window.addEventListener('resize',draw);
   function render(){
     if(!data) return;
     var st=data.strategies[cur], sm=st.summary;
-    document.getElementById('txfSwingBtns').innerHTML=data.strategies.map(function(s,i){
-      return '<button type="button" class="chip'+(i===cur?' on':'')+'" data-i="'+i+'">'+s.label+'</button>';}).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('#txfSwingBtns .chip'),function(b){
-      b.addEventListener('click',function(){cur=Number(b.getAttribute('data-i'));hoverIdx=-1;
-        document.getElementById('txfSwingTip').hidden=true;render();});});
+    document.getElementById('txfSwingStatTitle').textContent='策略統計（'+st.label+'・歷史回測・加權指數）';
+    document.getElementById('txfSwingChartTitle').textContent='走勢與進出場訊號（'+st.label+'・歷史回測・加權指數）';
+    document.getElementById('txfSwingPerfTitle').textContent='績效表現（'+st.label+'・歷史回測・加權指數，全期間累計損益）';
+    document.getElementById('txfSwingHistTitle').textContent='歷史紀錄（'+st.label+'）';
     var ranges=[[6,'近6個月'],[3,'近3個月'],[12,'近1年'],[0,'全部']];
     document.getElementById('txfSwingRange').innerHTML=ranges.map(function(r){
       return '<button type="button" class="chip small'+(r[0]===rangeMonths?' on':'')+'" data-m="'+r[0]+'">'+r[1]+'</button>';}).join('');
@@ -3432,17 +3529,29 @@ window.addEventListener('resize',draw);
       b.addEventListener('click',function(){rangeMonths=Number(b.getAttribute('data-m'));hoverIdx=-1;
         document.getElementById('txfSwingTip').hidden=true;render();});});
     document.getElementById('txfSwingDesc').textContent=st.desc+'。'+sm.risk_note+'。';
+    var ls=liveStrat(st.id);
     document.getElementById('txfSwingStats').innerHTML=
-      '<div class="card">筆數<b>'+sm.n+'</b>'+sm.wins+' 勝 · 勝率 '+sm.win_rate+'%</div>'+
-      '<div class="card">平均 R<b>'+fmtR(sm.avg_r)+'</b>總 '+fmtR(sm.total_r)+'</div>'+
-      '<div class="card">損益（1微台）<b>NT$'+fmt(sm.pnl)+'</b>含成本</div>'+
-      '<div class="card">最大回撤<b>NT$'+fmt(sm.max_dd)+'</b>'+sm.risk_note+'</div>';
-    document.getElementById('txfSwingBody').innerHTML=st.trades.slice().reverse().map(function(t){
-      return '<tr><td>'+t.entry_time+'</td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+fmt(t.entry)+'</td><td>'+fmt(t.stop)+'</td><td>'+fmt(t.target)+'</td><td>'+t.exit_time+'</td><td>'+fmt(t.exit)+'</td><td>'+(reason[t.reason]||t.reason)+'</td><td>'+fmtR(t.r)+'</td><td>NT$'+fmt(t.pnl)+'</td></tr>';
-    }).join('');
+      '<div class="card">回測筆數<b>'+sm.n+'</b>'+sm.wins+' 勝 · 勝率 '+sm.win_rate+'%</div>'+
+      '<div class="card">回測平均 R<b>'+fmtR(sm.avg_r)+'</b>總 '+fmtR(sm.total_r)+'</div>'+
+      '<div class="card">回測損益（1微台）<b>NT$'+fmt(sm.pnl)+'</b>含成本</div>'+
+      '<div class="card">回測最大回撤<b>NT$'+fmt(sm.max_dd)+'</b>'+sm.risk_note+'</div>'+
+      '<div class="card">前向累計（台指期貨）<b>'+(ls?ls.stats.n:0)+' 筆</b>'+(ls?((ls.stats.total_r>=0?'+':'')+ls.stats.total_r+'R · NT$'+fmt(ls.stats.pnl)):'載入中')+'</div>';
+    var srcs=[['all','合併（前向＋回測）'],['fwd','前向'],['bt','回測']];
+    document.getElementById('txfSwingHistSrc').innerHTML=srcs.map(function(r){
+      return '<button type="button" class="chip small'+(r[0]===histSrc?' on':'')+'" data-src="'+r[0]+'">'+r[1]+'</button>';}).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#txfSwingHistSrc .chip'),function(b){
+      b.addEventListener('click',function(){histSrc=b.getAttribute('data-src');render();});});
+    var rows=[];
+    if(histSrc!=='bt'&&ls)(ls.history||[]).forEach(function(t){rows.push({src:'前向',fwd:true,t:t});});
+    if(histSrc!=='fwd')st.trades.forEach(function(t){rows.push({src:'回測',fwd:false,t:t});});
+    rows.sort(function(a,b){return (b.t.entry_t||0)-(a.t.entry_t||0);});
+    document.getElementById('txfSwingBody').innerHTML=rows.length?rows.map(function(r){
+      var t=r.t, lg=t.direction==='long';
+      return '<tr><td><span class="src-tag'+(r.fwd?' fwd':'')+'">'+r.src+'</span></td><td>'+t.entry_time+'</td><td>'+(lg?'▲ 做多':'▼ 做空')+'</td><td class="entry-cell">'+fmtP(t.entry)+'</td><td>'+fmtP(t.stop)+'</td><td>'+fmtP(t.target)+'</td><td>'+t.exit_time+'</td><td>'+fmtP(t.exit)+'</td><td>'+(reason[t.reason]||t.reason)+'</td><td>'+fmtR(t.r)+'</td><td>NT$'+fmt(t.pnl)+'</td></tr>';
+    }).join(''):'<tr><td colspan="11" style="text-align:left">前向尚無已結算紀錄（持倉／待進場見上方卡片）</td></tr>';
     draw(); drawPerf();
   }
-  window.txfSwingRefresh=function(){render();drawLive();refreshLive();};
+  window.txfSwingRefresh=function(){renderCards();render();drawLive();refreshLive();};
   var resizeTimer=null;
   window.addEventListener('resize',function(){
     clearTimeout(resizeTimer);
@@ -3455,7 +3564,7 @@ window.addEventListener('resize',draw);
   chartCv.addEventListener('pointerleave',function(){
     document.getElementById('txfSwingTip').hidden=true;});
 
-  var liveData=null, liveBars=[], spotPx=null, spotT=null;
+  var liveBars=[], spotPx=null, spotT=null;
   function aggLive(seedBars, mins){
     var m={};
     seedBars.forEach(function(r){m[r[0]]={t:r[0],o:r[1],h:r[2],l:r[3],c:r[4]};});
@@ -3493,16 +3602,26 @@ window.addEventListener('resize',draw);
         box=document.getElementById('txfSwingLiveBox');
     if(!cv||!liveBars.length)return;
     var g=setup(cv,box); if(!g)return;
-    var ctx=g.ctx,W=g.W,H=g.H,dark=g.dark,bars=liveBars;
+    var ctx=g.ctx,W=g.W,H=g.H,dark=g.dark;
+    var sel=liveStrat(curId()), pos=sel?sel.position:null, pend=sel?sel.pending:null;
+    /* 聚焦選取策略進場/訊號附近，進場根看得見；空手看最近 120 根 */
+    var bars=liveBars, focusT=pos?pos.entry_t:(pend?pend.signal_t:null);
+    if(focusT!=null){
+      var fi=0,bd=1e18;
+      liveBars.forEach(function(b,i){var d=Math.abs(b.t-focusT);if(d<bd){bd=d;fi=i;}});
+      var start=Math.max(0,fi-40);
+      if(liveBars.length-start>110)start=liveBars.length-110;
+      bars=liveBars.slice(start);
+    }else{
+      bars=liveBars.slice(-120);
+    }
     var padL=10,padR=78,padT=24,padB=40,cw=W-padL-padR,ch=H-padT-padB;
     var lo=Infinity,hi=-Infinity;
     bars.forEach(function(b){lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
     if(spotPx!=null){lo=Math.min(lo,spotPx);hi=Math.max(hi,spotPx);}
-    if(liveData)liveData.strategies.forEach(function(s){
-      var p=s.position||s.pending; if(!p)return;
-      [p.entry,p.stop,p.target,p.stop_ref,p.target_ref].forEach(function(v){
-        if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
-    });
+    var px=pos||pend;
+    if(px)[px.entry,px.stop,px.target,px.trail_stop,px.stop_ref,px.target_ref].forEach(function(v){
+      if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
     /* 價格軸上下各留 8% 邊距，最高/最低 K 棒與標籤不貼邊裁切 */
     var pad=(hi-lo)*0.08||100;lo-=pad;hi+=pad;
     var X=function(i){return padL+cw*(i+0.5)/bars.length;},
@@ -3518,19 +3637,74 @@ window.addEventListener('resize',draw);
       ctx.beginPath();ctx.moveTo(X(i),Y(b.h));ctx.lineTo(X(i),Y(b.l));ctx.stroke();
       var y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
       ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(2,y2-y1));});
-    function hline(v,col,label){
-      if(v==null||v<lo||v>hi)return;
-      ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.setLineDash([6,4]);
-      ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(padL+cw,Y(v));ctx.stroke();
-      ctx.setLineDash([]);ctx.fillStyle=col;ctx.font='bold 12px sans-serif';
-      ctx.fillText(label+' '+fmt(v),padL+4,Y(v)-5);
+    /* 進場粗實線、停損綠虛線、停利紅點劃線，標籤分開且防重疊 */
+    var lines=[];
+    if(pos){
+      lines.push({v:pos.entry,col:dark?'#f0b90b':'#b7791f',label:(pos.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(pos.entry),dash:[],w:3});
+      lines.push({v:pos.stop,col:'#2e7d32',label:'停損 '+fmtP(pos.stop),dash:[7,5],w:2});
+      if(pos.target!=null)lines.push({v:pos.target,col:'#d32f2f',label:'停利 '+fmtP(pos.target),dash:[12,4,3,4],w:2});
+      else if(pos.trail_stop!=null)lines.push({v:pos.trail_stop,col:'#d32f2f',label:'追蹤停損 '+fmtP(pos.trail_stop),dash:[12,4,3,4],w:2});
+    }else if(pend){
+      lines.push({v:pend.stop_ref,col:'#2e7d32',label:'停損參考 '+fmtP(pend.stop_ref),dash:[7,5],w:2});
+      if(pend.target_ref!=null)lines.push({v:pend.target_ref,col:'#d32f2f',label:'停利參考 '+fmtP(pend.target_ref),dash:[12,4,3,4],w:2});
     }
-    if(liveData)liveData.strategies.forEach(function(s){
-      if(s.position){hline(s.position.entry,'#1565c0',s.label+' 進場');
-        hline(s.position.stop,'#2e7d32',s.label+' 停損');
-        hline(s.position.target,'#d32f2f',s.label+' 停利');}
-      else if(s.pending){hline(s.pending.stop_ref,'#2e7d32',s.label+' 停損參考');
-        hline(s.pending.target_ref,'#d32f2f',s.label+' 停利參考');}
+    lines=lines.filter(function(L){return L.v!=null&&L.v>=lo&&L.v<=hi;});
+    lines.forEach(function(L){
+      ctx.strokeStyle=L.col;ctx.lineWidth=L.w;ctx.setLineDash(L.dash);
+      ctx.beginPath();ctx.moveTo(padL,Y(L.v));ctx.lineTo(padL+cw,Y(L.v));ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    var labYs=lines.map(function(L){return Y(L.v)-6;}).sort(function(a,b){return a-b;});
+    for(var li=1;li<labYs.length;li++)if(labYs[li]<labYs[li-1]+17)labYs[li]=labYs[li-1]+17;
+    var order=lines.map(function(L,i){return i;}).sort(function(a,b){return Y(lines[a].v)-Y(lines[b].v);});
+    order.forEach(function(oi,k){
+      var L=lines[oi];
+      ctx.font='bold 13px sans-serif';
+      var tw=ctx.measureText(L.label).width+12;
+      var ly=Math.max(padT+15,Math.min(padT+ch-4,labYs[k]));
+      ctx.fillStyle=dark?'rgba(11,14,20,.85)':'rgba(255,255,255,.88)';
+      ctx.beginPath();ctx.roundRect(padL+4,ly-15,tw,20,5);ctx.fill();
+      ctx.fillStyle=L.col;ctx.textAlign='left';
+      ctx.fillText(L.label,padL+10,ly);
+    });
+    function idxOfT(t){var best=-1,bd2=1e18;bars.forEach(function(b,i){var d=Math.abs(b.t-t);if(d<bd2){bd2=d;best=i;}});return best;}
+    function entryMarker(t,price,dir,label){
+      if(t==null||price==null)return;
+      var i=idxOfT(t); if(i<0)return;
+      var x=X(i),y=Y(price),lg=dir==='long',ms=W<640?11:14;
+      var cy=lg?Math.min(padT+ch-ms,y+30):Math.max(padT+ms,y-30);
+      ctx.beginPath();
+      if(lg){ctx.moveTo(x,cy-ms);ctx.lineTo(x-ms,cy+ms*0.8);ctx.lineTo(x+ms,cy+ms*0.8);}
+      else{ctx.moveTo(x,cy+ms);ctx.lineTo(x-ms,cy-ms*0.8);ctx.lineTo(x+ms,cy-ms*0.8);}
+      ctx.closePath();ctx.fillStyle=lg?'#d32f2f':'#2e7d32';ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+      ctx.font='bold 13px sans-serif';
+      var tw=ctx.measureText(label).width+14;
+      var bx=Math.max(padL+2,Math.min(padL+cw-tw-2,x-tw/2));
+      var by=lg?Math.min(padT+ch-28,cy+ms+6):Math.max(padT+2,cy-ms-32);
+      ctx.fillStyle=lg?'rgba(211,47,47,.94)':'rgba(46,125,50,.94)';
+      ctx.beginPath();ctx.roundRect(bx,by,tw,26,6);ctx.fill();
+      ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(label,bx+tw/2,by+18);ctx.textAlign='left';
+    }
+    if(pos)entryMarker(pos.entry_t,pos.entry,pos.direction,
+      (pos.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(pos.entry)+'（'+shortTime(pos.entry_time)+'）');
+    else if(pend)entryMarker(pend.signal_t,pend.signal_close,pend.direction,
+      (pend.direction==='long'?'▲ 做多訊號 ':'▼ 做空訊號 ')+shortTime(pend.signal_time)+'・次根開盤進場');
+    if(sel)(sel.history||[]).forEach(function(t){
+      if(t.entry_t>=bars[0].t){
+        var ei=idxOfT(t.entry_t),lg2=t.direction==='long';
+        ctx.beginPath();ctx.arc(X(ei),Y(t.entry),6,0,7);
+        ctx.fillStyle=lg2?'#d32f2f':'#2e7d32';ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+      }
+      if(t.exit_t>=bars[0].t){
+        var xi=idxOfT(t.exit_t);
+        ctx.beginPath();ctx.arc(X(xi),Y(t.exit),7,0,7);
+        ctx.fillStyle=t.r>0?'#d32f2f':'#2e7d32';ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+        ctx.font='bold 12px sans-serif';ctx.fillStyle=t.r>0?'#d32f2f':'#2e7d32';
+        ctx.fillText('出場 '+fmtP(t.exit),Math.min(padL+cw-86,X(xi)+10),Y(t.exit)-8);
+      }
     });
     if(spotPx!=null){ctx.strokeStyle='#0090ff';ctx.lineWidth=2.4;
       ctx.beginPath();ctx.moveTo(padL,Y(spotPx));ctx.lineTo(padL+cw,Y(spotPx));ctx.stroke();
@@ -3539,7 +3713,8 @@ window.addEventListener('resize',draw);
     ctx.fillStyle=dark?'#c9ccd4':'#555';ctx.font='13px sans-serif';
     for(var q=0;q<=4;q++){var ii=Math.round((bars.length-1)*q/4);
       ctx.textAlign=q===0?'left':(q===4?'right':'center');
-      ctx.fillText(dstr(bars[ii].t),X(ii),H-12);}
+      var bd3=new Date(bars[ii].t*1000);
+      ctx.fillText((bd3.getMonth()+1)+'/'+bd3.getDate()+' '+bd3.getHours()+':00',X(ii),H-12);}
     ctx.textAlign='left';
   }
   function refreshLive(){
@@ -3549,8 +3724,10 @@ window.addEventListener('resize',draw);
       fetch('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=1&symbol=TWF:TXF:FUTURES&from='+(now-2*86400)+'&to='+now)
         .then(function(r){return r.json();}).catch(function(){return null;}),
       fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES?t='+Date.now())
-        .then(function(r){return r.json();}).catch(function(){return null;})
+        .then(function(r){return r.json();}).catch(function(){return null;}),
+      fetch('txf_swing_live.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return null;})
     ]).then(function(res){
+      if(res[3])applyLive(res[3]);
       var mins=[];
       if(res[1]&&res[1].data&&res[1].data.t){
         var d=res[1].data;
@@ -3574,19 +3751,31 @@ window.addEventListener('resize',draw);
   window.txfSwingLiveRefresh=refreshLive;
   refreshLive(); setInterval(function(){
     if(!document.getElementById('tab-txfswing').hidden)refreshLive();},60000);
+  function applyLive(d){
+    var changed=d.generated!==lastLiveGen;
+    liveData=d; lastLiveGen=d.generated;
+    var el=document.getElementById('txfSwingLiveMeta');
+    if(el)el.textContent='更新 '+d.generated+'・前向起始 '+d.start_date+'・'+d.note;
+    /* 首次載入自動選有持倉/待進場的策略，進場一眼看到；使用者點過後不搶 */
+    if(!userSelected&&!autoSelected){
+      for(var i=0;i<d.strategies.length;i++){
+        if(d.strategies[i].position||d.strategies[i].pending){
+          var id=d.strategies[i].id, idx=i;
+          if(data)data.strategies.forEach(function(s,j){if(s.id===id)idx=j;});
+          cur=idx; autoSelected=true; break;
+        }
+      }
+    }
+    renderCards();
+    if(changed&&data)render();
+    drawLive();
+  }
   fetch('txf_swing_history.json').then(function(r){return r.json();}).then(function(d){data=d;
-    document.getElementById('txfSwingMeta').textContent=d.note+'（產生 '+d.generated+'）';render();
+    document.getElementById('txfSwingMeta').textContent=d.note+'（產生 '+d.generated+'）';
+    renderCards(); render(); drawLive();
   }).catch(function(){document.getElementById('txfSwingMeta').textContent='回測資料載入失敗';});
-  fetch('txf_swing_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){liveData=d;drawLive();
-    var el=document.getElementById('txfSwingLive');
-    var lines=d.strategies.map(function(s){
-      var st='空手';
-      if(s.position)st='持倉 '+(s.position.direction==='long'?'做多':'做空')+' 進場 '+s.position.entry+'（'+s.position.entry_time+'）停損 '+s.position.stop+(s.position.target?' 停利 '+s.position.target:' 追蹤出場')+(s.position.vol_weight!=null?' 波動權重'+s.position.vol_weight+'・建議'+s.position.vol_suggested_micro+'口微台':'');
-      else if(s.pending)st='待進場 '+(s.pending.direction==='long'?'做多':'做空')+' 訊號 '+s.pending.signal_time+' 次根開盤進場 停損參考 '+s.pending.stop_ref+(s.pending.vol_weight!=null?' 波動權重'+s.pending.vol_weight+'・建議'+s.pending.vol_suggested_micro+'口微台':'');
-      return '<div style="white-space:nowrap;overflow-x:auto"><b>'+s.label+'</b>：'+st+'｜前向累計 '+s.stats.n+' 筆 '+(s.stats.total_r>=0?'+':'')+s.stats.total_r+'R</div>';
-    });
-    el.innerHTML=lines.join('')+'<div>前向起始 '+d.start_date+'，更新 '+d.generated+'；'+d.note+'</div>';
-  }).catch(function(){document.getElementById('txfSwingLive').textContent='前向記錄載入失敗';});
+  fetch('txf_swing_live.json?t='+Date.now()).then(function(r){return r.json();}).then(applyLive)
+  .catch(function(){document.getElementById('txfSwingLiveMeta').textContent='前向記錄載入失敗';});
 })();
 </script>
 
@@ -3596,14 +3785,14 @@ window.addEventListener('resize',draw);
   function tpeToday(){var d=new Date(Date.now()+8*3600*1000);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");}
   function metaFor(id){
     if(id==="tab-txf"){var e=document.querySelector("#app .data-time");return e?e.textContent.replace(/\s+/g," "):"";}
-    var map={"tab-txfswing":"txfSwingLive","tab-screener":"scrMeta","tab-swing":"swMeta","tab-flow":"flowMeta","tab-dealer":"dealerMeta"};
+    var map={"tab-txfswing":"txfSwingLiveMeta","tab-screener":"scrMeta","tab-swing":"swMeta","tab-flow":"flowMeta","tab-dealer":"dealerMeta"};
     var el=document.getElementById(map[id]);return el?el.textContent.replace(/\s+/g," ").trim():"";
   }
   function posFor(id){
     if(id==="tab-txf"){var c=document.querySelector("#orbLiveCard .live-title");return c?("ORB："+c.textContent.trim()):"";}
     if(id==="tab-screener"){var t=document.querySelector("#scrSignals table");return t?"今日有訊號列（見下方）":"今日尚無訊號";}
     if(id==="tab-swing"){var p=document.getElementById("swPositions");return p&&/空倉/.test(p.textContent)?"目前空倉":"有持倉（見下方）";}
-    if(id==="tab-txfswing"){var l=document.getElementById("txfSwingLive");return l&&/持倉/.test(l.textContent)?"有持倉（見下方）":"四策略空手/待進場見下方";}
+    if(id==="tab-txfswing"){var l=document.getElementById("txfSwingCards");if(!l)return "";var m=l.textContent.match(/(RSI[^持待空]*|日[^持待空]*)\s*(持倉中|待進場) · (做多|做空)/);return /持倉中/.test(l.textContent)?"有持倉（見卡片）":(/待進場/.test(l.textContent)?"有待進場訊號（見卡片）":"四策略空手");}
     return "";
   }
   function update(){
