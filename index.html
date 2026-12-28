@@ -662,7 +662,7 @@
 <section><h2 id="txfSwingLiveTitle">前向走勢（台指期貨・60 分 K）</h2>
 <div class="sub" id="txfSwingSpot" style="margin:0.5rem 0">台指期現價載入中…</div>
 <div id="txfSwingLiveBox"><canvas id="txfSwingLiveChart"></canvas></div>
-<div class="sub">台指期貨日夜連續 60 分 K（種子＋鉅亨 1 分 K，約延遲 1 分鐘，每 60 秒更新），只顯示上方選取策略：<b>▲／▼＋粗實線＝進場（標方向、價格、時間）</b>，綠虛線＝停損，紅點劃線＝停利（追蹤版標追蹤停損），藍線＝現價，●＝前向已出場。</div></section>
+<div class="sub">台指期貨日夜連續 60 分 K（種子＋鉅亨 1 分 K，約延遲 1 分鐘，每 60 秒更新），只顯示上方選取策略：<b>▲／▼圖案＋粗實線＝進場處，進場點位標籤在圖左側</b>，綠虛線＝停損，紅點劃線＝停利（追蹤版標追蹤停損），藍線＝現價，●＝前向已出場。</div></section>
 <section><h2 id="txfSwingStatTitle">策略統計（歷史回測・加權指數）</h2>
 <details><summary style="cursor:pointer;font-weight:700;min-height:2.5rem">策略說明（展開）</summary><p class="sub" id="txfSwingDesc" style="margin:0"></p></details>
 <div class="stats" id="txfSwingStats"></div></section>
@@ -3691,10 +3691,12 @@ window.addEventListener('resize',draw);
     });
     function idxOfT(t){var best=-1,bd2=1e18;bars.forEach(function(b,i){var d=Math.abs(b.t-t);if(d<bd2){bd2=d;best=i;}});return best;}
     function entryMarker(t,price,dir,label){
+      /* 進場處只用三角圖案標示（尖端指進場價），進場點位標籤固定寫左邊，
+         不再壓在 K 棒上；左側標籤與停損/停利標籤防重疊 */
       if(t==null||price==null)return;
       var i=idxOfT(t); if(i<0)return;
       var x=X(i),y=Y(price),lg=dir==='long',ms=W<640?11:14;
-      var cy=lg?Math.min(padT+ch-ms,y+30):Math.max(padT+ms,y-30);
+      var cy=lg?Math.min(padT+ch-ms,y+ms+4):Math.max(padT+ms,y-ms-4);
       ctx.beginPath();
       if(lg){ctx.moveTo(x,cy-ms);ctx.lineTo(x-ms,cy+ms*0.8);ctx.lineTo(x+ms,cy+ms*0.8);}
       else{ctx.moveTo(x,cy+ms);ctx.lineTo(x-ms,cy-ms*0.8);ctx.lineTo(x+ms,cy-ms*0.8);}
@@ -3702,11 +3704,17 @@ window.addEventListener('resize',draw);
       ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
       ctx.font='bold 13px sans-serif';
       var tw=ctx.measureText(label).width+14;
-      var bx=Math.max(padL+2,Math.min(padL+cw-tw-2,x-tw/2));
-      var by=lg?Math.min(padT+ch-28,cy+ms+6):Math.max(padT+2,cy-ms-32);
+      var bx=padL+4, by=Math.max(padT+2,Math.min(padT+ch-28,y-13));
+      var offs=[0,30,-30,60,-60,90,-90];
+      for(var oi=0;oi<offs.length;oi++){
+        var cand=by+offs[oi];
+        if(cand<padT+2||cand>padT+ch-28)continue;
+        var clash=labYs.some(function(oy){return Math.abs(cand+18-oy)<24;});
+        if(!clash){by=cand;break;}
+      }
       ctx.fillStyle=lg?'rgba(211,47,47,.94)':'rgba(46,125,50,.94)';
       ctx.beginPath();ctx.roundRect(bx,by,tw,26,6);ctx.fill();
-      ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(label,bx+tw/2,by+18);ctx.textAlign='left';
+      ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(label,bx+7,by+18);
     }
     if(pos)entryMarker(pos.entry_t,pos.entry,pos.direction,
       (pos.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(pos.entry)+'（'+shortTime(pos.entry_time)+'）');
