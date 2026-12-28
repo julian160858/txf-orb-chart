@@ -1172,7 +1172,7 @@
       function chartSvg(bars, win, lastPrice, width, overlay) {
         if (!bars.length) return '<div style="height:12rem;display:flex;align-items:center;justify-content:center;font-size:.875rem;color:var(--dim)">尚無 K 棒資料</div>';
         var height = overlay ? (width < 480 ? 460 : 540) : (width < 480 ? 330 : 430);
-        var margin = { top: 14, right: overlay ? (width < 480 ? 124 : 128) : 62, bottom: 26, left: 6 };
+        var margin = { top: 14, right: overlay ? (width < 480 ? 112 : 116) : 62, bottom: 26, left: 6 };
         var plotW = Math.max(120, width - margin.left - margin.right);
         var plotH = height - margin.top - margin.bottom;
         var volH = Math.round(plotH * 0.14);
@@ -1190,16 +1190,29 @@
         if (win.rangeHigh !== null) hi = Math.max(hi, win.rangeHigh);
         if (win.rangeLow !== null) lo = Math.min(lo, win.rangeLow);
         if (win.signal) { hi = Math.max(hi, win.signal.target, win.signal.stop); lo = Math.min(lo, win.signal.target, win.signal.stop); }
+        var edgeLines = [];
         if (overlay) {
-          (overlay.lines || []).forEach(function (ln) { hi = Math.max(hi, ln.p); lo = Math.min(lo, ln.p); });
           (overlay.swings || []).forEach(function (sw) {
             if (sw.t >= bars[0].t && sw.t <= bars[bars.length - 1].t) {
               hi = Math.max(hi, sw.p); lo = Math.min(lo, sw.p);
             }
           });
           if (overlay.zone) { hi = Math.max(hi, overlay.zone.hi); lo = Math.min(lo, overlay.zone.lo); }
+          (overlay.lines || []).forEach(function (ln) {
+            if (ln.axis !== false) { hi = Math.max(hi, ln.p); lo = Math.min(lo, ln.p); }
+          });
+          // 停損/停利離 K 棒太遠時不拉軸：只在圖邊緣以箭頭標籤提示（價位在上方 chips 也有）
+          var ext = (hi - lo) * 0.3;
+          (overlay.lines || []).forEach(function (ln) {
+            if (ln.axis === false) {
+              if (ln.p >= lo - ext && ln.p <= hi + ext) { hi = Math.max(hi, ln.p); lo = Math.min(lo, ln.p); }
+              else edgeLines.push(ln);
+            }
+          });
         }
-        if (lastPrice !== null) { hi = Math.max(hi, lastPrice); lo = Math.min(lo, lastPrice); }
+        if (lastPrice !== null && (!overlay || (lastPrice >= lo - (hi - lo) * 0.3 && lastPrice <= hi + (hi - lo) * 0.3))) {
+          hi = Math.max(hi, lastPrice); lo = Math.min(lo, lastPrice);
+        }
         var pad = (hi - lo) * 0.07 || 50;
         lo -= pad; hi += pad;
         var band = plotW / bars.length;
@@ -1220,7 +1233,8 @@
         s += '<defs><clipPath id="plot-clip"><rect x="' + margin.left + '" y="' + margin.top + '" width="' + plotW + '" height="' + priceH + '"/></clipPath></defs>';
         for (var p = Math.ceil(lo / step) * step; p <= hi; p += step) {
           s += '<line x1="' + margin.left + '" x2="' + (margin.left + plotW) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="var(--grid)" stroke-width="1"/>';
-          if (!overlay) s += '<text x="' + (margin.left + plotW + 6) + '" y="' + (y(p) + 4) + '" font-size="12" fill="var(--dim)" class="num">' + fmtNum(p) + "</text>";
+          if (!overlay && !(lastPrice !== null && Math.abs(y(p) - y(Math.max(lo, Math.min(hi, lastPrice)))) < 15))
+            s += '<text x="' + (margin.left + plotW + 6) + '" y="' + (y(p) + 4) + '" font-size="12" fill="var(--dim)" class="num">' + fmtNum(p) + "</text>";
         }
         var rangeX0 = margin.left + band * indexOfTime(win.rangeStart);
         var rangeX1 = margin.left + band * indexOfTime(win.windowEnd);
@@ -1364,16 +1378,34 @@
               swIn.filter(function (sw) { return sw.kind === k; }).slice(-2)
                 .forEach(function (sw) { labSet[sw.t + "|" + sw.p] = true; });
             });
+            var swLabs = [];
             swIn.forEach(function (sw) {
-              var sx = xOfT(sw.t), sy = y(sw.p);
-              var labeled = !!labSet[sw.t + "|" + sw.p];
+              var sx = xOfT(sw.t), sy = Math.max(margin.top + 5, Math.min(margin.top + priceH - 5, y(sw.p)));
+              // 與水平線同價（如 LH＝失效線）不重複標，右側線標籤已說明
+              var dupLine = (overlay.lines || []).some(function (ln) { return Math.abs(ln.p - sw.p) <= 3; });
+              var labeled = !!labSet[sw.t + "|" + sw.p] && !dupLine;
               s += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (labeled ? 4.5 : 3) + '" fill="var(--surface)" stroke="var(--text)" stroke-width="2" opacity="' + (labeled ? 1 : 0.55) + '"/>';
               if (!labeled) return;
-              var lab = (sw.tag ? sw.tag + " " : "") + fmtNum(sw.p);
-              var lx = Math.max(margin.left + 40, Math.min(margin.left + plotW - 40, sx));
-              var ly = sw.kind === "high" ? Math.max(margin.top + 14, sy - 10)
-                                          : Math.min(margin.top + priceH - 3, sy + 19);
-              s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text)" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="4">' + lab + "</text>";
+              swLabs.push({ sw: sw, sx: sx, sy: sy,
+                lab: (sw.tag ? sw.tag + " " : "") + fmtNum(sw.p),
+                ly: sw.kind === "high" ? sy - 10 : sy + 19 });
+            });
+            swLabs.sort(function (a, b) { return a.ly - b.ly; });
+            swLabs.forEach(function (it, i) {
+              it.ly = Math.max(margin.top + 14, Math.min(margin.top + priceH - 3, it.ly));
+              if (i > 0 && it.ly < swLabs[i - 1].ly + 19) it.ly = swLabs[i - 1].ly + 19;
+            });
+            for (var bi = swLabs.length - 1; bi >= 0; bi--) {
+              if (swLabs[bi].ly > margin.top + priceH - 3) swLabs[bi].ly = margin.top + priceH - 3;
+              if (bi > 0 && swLabs[bi - 1].ly > swLabs[bi].ly - 19) swLabs[bi - 1].ly = swLabs[bi].ly - 19;
+            }
+            swLabs.forEach(function (it) {
+              var anchor = it.sx > margin.left + plotW - 78 ? "end" : it.sx < margin.left + 78 ? "start" : "middle";
+              var lx = anchor === "end" ? it.sx - 9 : anchor === "start" ? it.sx + 9 : it.sx;
+              overlay._labelRects = overlay._labelRects || [];
+              overlay._labelRects.push({ x: anchor === "end" ? lx - 92 : anchor === "start" ? lx : lx - 46,
+                y: it.ly - 14, w: 92 });
+              s += '<text x="' + lx + '" y="' + it.ly + '" text-anchor="' + anchor + '" font-size="13.5" font-weight="800" fill="var(--text)" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="4">' + it.lab + "</text>";
             });
           }
           if (overlay.zone) {
@@ -1383,22 +1415,42 @@
             s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy1 + '" y2="' + zy1 + '" stroke="' + overlay.zone.color + '" stroke-width="1.8" stroke-dasharray="7 4"/>';
             s += '<text x="' + Math.min(zx0 + 4, margin.left + plotW - 170) + '" y="' + Math.max(margin.top + 14, zy0 - 5) + '" font-size="14" font-weight="800" fill="' + overlay.zone.color + '" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="3">' + overlay.zone.label + "</text>";
           }
-          var lineLabelY = {}, prevLabelY = -1e9;
-          (overlay.lines || []).slice().sort(function (a, b) { return y(a.p) - y(b.p); }).forEach(function (ln) {
-            var ly = Math.max(margin.top + 11, Math.min(margin.top + priceH - 2, y(ln.p) + 4));
-            if (ly < prevLabelY + 20) ly = prevLabelY + 20;
-            lineLabelY[ln.label + "|" + ln.p] = ly; prevLabelY = ly;
+          var rightLabs = (overlay.lines || []).map(function (ln) {
+            var isEdge = edgeLines.indexOf(ln) >= 0;
+            return { ln: ln, edge: isEdge,
+              text: ln.label + (isEdge ? (ln.p > hi ? " ↑" : " ↓") : "") + " " + fmtNum(ln.p),
+              ly: isEdge ? (ln.p > hi ? margin.top + 12 : margin.top + priceH - 3)
+                         : Math.max(margin.top + 11, Math.min(margin.top + priceH - 2, y(ln.p) + 4)) };
           });
-          (overlay.lines || []).forEach(function (ln) {
-            var lx0 = xOfT(ln.fromT);
-            var lx1 = ln.toT ? Math.max(lx0, xOfT(ln.toT)) : margin.left + plotW;
-            s += '<line x1="' + lx0 + '" x2="' + lx1 + '" y1="' + y(ln.p) + '" y2="' + y(ln.p) + '" stroke="' + ln.color + '" stroke-width="' + (ln.width || 2) + '"' + (ln.dash ? ' stroke-dasharray="' + ln.dash + '"' : "") + '/>';
-            s += '<text x="' + (margin.left + plotW + 6) + '" y="' + lineLabelY[ln.label + "|" + ln.p] + '" font-size="13.5" font-weight="800" fill="' + ln.color + '" class="num">' + ln.label + " " + fmtNum(ln.p) + "</text>";
+          if (lastPrice !== null) rightLabs.push({ ln: null, edge: lastPrice < lo || lastPrice > hi,
+            text: fmtNum(lastPrice), last: true,
+            ly: Math.max(margin.top + 11, Math.min(margin.top + priceH - 2, y(Math.max(lo, Math.min(hi, lastPrice))) + 4)) });
+          rightLabs.sort(function (a, b) { return a.ly - b.ly; });
+          rightLabs.forEach(function (it, i) {
+            if (i > 0 && it.ly < rightLabs[i - 1].ly + 20) it.ly = rightLabs[i - 1].ly + 20;
           });
-          var placedPills = [];
+          for (var ri = rightLabs.length - 1; ri >= 0; ri--) {
+            if (rightLabs[ri].ly > margin.top + priceH - 2) rightLabs[ri].ly = margin.top + priceH - 2;
+            if (ri > 0 && rightLabs[ri - 1].ly > rightLabs[ri].ly - 20) rightLabs[ri - 1].ly = rightLabs[ri].ly - 20;
+          }
+          overlay._rightLabs = rightLabs;
+          rightLabs.forEach(function (it) {
+            if (!it.ln) return;
+            var ln = it.ln;
+            if (it.edge) {
+              var ey = ln.p > hi ? margin.top + 4 : margin.top + priceH - 4;
+              s += '<path d="M' + (margin.left + plotW - 7) + "," + ey + " l7," + (ln.p > hi ? -8 : 8) + " l7," + (ln.p > hi ? 8 : -8) + ' z" fill="' + ln.color + '"/>';
+            } else {
+              var lx0 = xOfT(ln.fromT);
+              var lx1 = ln.toT ? Math.max(lx0, xOfT(ln.toT)) : margin.left + plotW;
+              s += '<line x1="' + lx0 + '" x2="' + lx1 + '" y1="' + y(ln.p) + '" y2="' + y(ln.p) + '" stroke="' + ln.color + '" stroke-width="' + (ln.width || 2) + '"' + (ln.dash ? ' stroke-dasharray="' + ln.dash + '"' : "") + '/>';
+            }
+            s += '<text x="' + (margin.left + plotW + 6) + '" y="' + it.ly + '" font-size="13.5" font-weight="800" fill="' + ln.color + '" class="num">' + it.text + "</text>";
+          });
+          var placedPills = (overlay._labelRects || []).slice();
           (overlay.points || []).forEach(function (pt) {
             if (pt.t < bars[0].t || pt.t > bars[bars.length - 1].t + 900) return;
-            var px = xOfT(pt.t), py = y(pt.p);
+            var px = xOfT(pt.t), py = Math.max(margin.top + 12, Math.min(margin.top + priceH - 12, y(pt.p)));
             s += '<line x1="' + px + '" x2="' + px + '" y1="' + margin.top + '" y2="' + (margin.top + priceH) + '" stroke="' + pt.color + '" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.85"/>';
             if (pt.kind === "exit") {
               s += '<circle cx="' + px + '" cy="' + py + '" r="9" fill="' + pt.color + '" stroke="var(--surface)" stroke-width="2"/>';
@@ -1428,8 +1480,12 @@
         }
         if (lastPrice !== null && lastPrice >= lo && lastPrice <= hi) {
           s += '<line x1="' + margin.left + '" x2="' + (margin.left + plotW) + '" y1="' + y(lastPrice) + '" y2="' + y(lastPrice) + '" stroke="var(--dim)" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>';
-          s += '<rect x="' + (margin.left + plotW + 2) + '" y="' + (y(lastPrice) - 10) + '" width="58" height="20" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>';
-          s += '<text x="' + (margin.left + plotW + 8) + '" y="' + (y(lastPrice) + 4) + '" font-size="12" font-weight="700" fill="var(--text)" class="num">' + fmtNum(lastPrice) + "</text>";
+        }
+        if (lastPrice !== null) {
+          var lpLab = overlay && overlay._rightLabs ? overlay._rightLabs.filter(function (it) { return it.last; })[0] : null;
+          var lpY = lpLab ? lpLab.ly : Math.max(margin.top + 11, Math.min(margin.top + priceH - 2, y(Math.max(lo, Math.min(hi, lastPrice))) + 4));
+          s += '<rect x="' + (margin.left + plotW + 2) + '" y="' + (lpY - 13) + '" width="56" height="19" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>';
+          s += '<text x="' + (margin.left + plotW + 7) + '" y="' + lpY + '" font-size="12.5" font-weight="700" fill="var(--text)" class="num">' + fmtNum(lastPrice) + "</text>";
         }
         var selIdx = bars.length - 1;
         if (state.selectedBarStart !== null) {
@@ -1440,11 +1496,18 @@
         if (sel) {
           s += '<line x1="' + x(selIdx) + '" x2="' + x(selIdx) + '" y1="' + margin.top + '" y2="' + (margin.top + priceH + volH + 8) + '" stroke="var(--dim)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>';
         }
-        var xLabelEvery = Math.max(1, Math.ceil(bars.length / (width < 480 ? 5 : 8)));
-        bars.forEach(function (b, i) {
-          if (i % xLabelEvery !== 0 && i !== bars.length - 1) return;
+        var maxXLabels = Math.max(3, Math.floor(plotW / 58));
+        var xLabelEvery = Math.max(1, Math.ceil(bars.length / maxXLabels));
+        var xLabelIdx = [];
+        for (var xi = 0; xi < bars.length; xi += xLabelEvery) xLabelIdx.push(xi);
+        if (xLabelIdx[xLabelIdx.length - 1] !== bars.length - 1) {
+          if (x(bars.length - 1) - x(xLabelIdx[xLabelIdx.length - 1]) >= 52) xLabelIdx.push(bars.length - 1);
+          else xLabelIdx[xLabelIdx.length - 1] = bars.length - 1;
+        }
+        xLabelIdx.forEach(function (i) {
           var anchor = i === 0 ? "start" : i === bars.length - 1 ? "end" : "middle";
-          s += '<text x="' + x(i) + '" y="' + (height - 6) + '" font-size="' + (overlay ? 13 : 12) + '" font-weight="' + (overlay ? 700 : 400) + '" fill="var(--dim)" text-anchor="' + anchor + '" class="num">' + fmtTime(b.t) + "</text>";
+          var lx2 = anchor === "end" ? margin.left + plotW : x(i);
+          s += '<text x="' + lx2 + '" y="' + (height - 6) + '" font-size="' + (overlay ? 13 : 12) + '" font-weight="' + (overlay ? 700 : 400) + '" fill="var(--dim)" text-anchor="' + anchor + '" class="num">' + fmtTime(bars[i].t) + "</text>";
         });
         s += "</svg>";
         return { svg: s, sel: sel, band: band, marginLeft: margin.left };
@@ -1908,10 +1971,10 @@
               var oe = st.ob_estimate;
               ov.zone = { lo: oe.ob[0], hi: oe.ob[1], color: "var(--range)",
                 fromT: parseTpe(oe.ob_time), label: "OB預估區" };
-              if (oe.entry !== st.bos_level) ov.lines.push({ p: oe.entry, label: "限價(估)", color: "var(--text)", width: 2.2, dash: "2 4", fromT: chochT, toT: null });
+              if (oe.entry !== st.bos_level) ov.lines.push({ p: oe.entry, label: "限價", color: "var(--text)", width: 2.2, dash: "2 4", fromT: chochT, toT: null });
               else ov.lines.forEach(function (ln) { if (ln.p === oe.entry) ln.label = "BOS/限價"; });
-              ov.lines.push({ p: oe.stop, label: "停損(估)", color: "var(--down)", width: 2.2, dash: "2 4", fromT: chochT, toT: null });
-              ov.lines.push({ p: oe.target, label: "停利(估)", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: chochT, toT: null });
+              ov.lines.push({ p: oe.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: chochT, toT: null, axis: false });
+              ov.lines.push({ p: oe.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: chochT, toT: null, axis: false });
             }
           }
           if (!x) {
@@ -1928,8 +1991,8 @@
           var setupT = parseTpe(x.setup_time), entryT = parseTpe(x.entry_time), exitT = parseTpe(x.exit_time);
           ov.lines.push(
             { p: x.entry, label: d.position ? "進場" : "限價", color: "var(--text)", width: 2.6, fromT: setupT, toT: null },
-            { p: x.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: setupT, toT: null },
-            { p: x.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: setupT, toT: null });
+            { p: x.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: setupT, toT: null, axis: false },
+            { p: x.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: setupT, toT: null, axis: false });
           if (x.ob) ov.zone = { lo: x.ob[0], hi: x.ob[1], color: "var(--range)", fromT: setupT, label: "OB區" };
           if (setupT) ov.points.push({ t: setupT, p: x.entry, kind: "setup", dir: x.direction, color: dirC(x.direction),
             label: (x.direction === "long" ? "▲" : "▼") + " SMC setup " + fmtTime(setupT) });
@@ -1953,8 +2016,8 @@
           var gEntryT = parseTpe(gx.entry_time), gExitT = parseTpe(gx.exit_time);
           var gov = { lines: [
             { p: gx.entry, label: "進場", color: "var(--text)", width: 2.6, fromT: gEntryT, toT: null },
-            { p: gx.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: gEntryT, toT: null },
-            { p: gx.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: gEntryT, toT: null }
+            { p: gx.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: gEntryT, toT: null, axis: false },
+            { p: gx.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: gEntryT, toT: null, axis: false }
           ], points: [] };
           if (gx.prev_close != null) gov.lines.push({ p: gx.prev_close, label: "前收", color: "var(--range)", width: 2.2, dash: "10 5", fromT: gEntryT, toT: null });
           if (gEntryT) gov.points.push({ t: gEntryT, p: gx.entry, kind: "entry", dir: gx.direction, color: dirC(gx.direction),
@@ -2013,8 +2076,15 @@
             var nBars = Math.min(64, Math.max(targetN, span + 16));
             var startIdx = f0 - (overlay.focusPadBefore || 10);
             if (f1 >= startIdx + nBars) startIdx = f1 - nBars + 6;
-            startIdx = Math.max(0, Math.min(enriched.length - nBars, startIdx));
-            visibleBars = enriched.slice(startIdx, startIdx + nBars);
+            startIdx = Math.max(0, startIdx);
+            // 不跨週末/長假缺口往前墊：舊時段 K 棒會把 setup 壓到右緣
+            for (var gi = startIdx; gi < f0; gi++) {
+              if (enriched[gi + 1].t - enriched[gi].t > 6 * 3600) startIdx = gi + 1;
+            }
+            var endIdx = Math.min(enriched.length, startIdx + nBars);
+            if (!overlay.open && endIdx - 1 - f1 > 8) endIdx = f1 + 7;
+            if (endIdx <= f1) endIdx = Math.min(enriched.length, f1 + 1);
+            visibleBars = enriched.slice(startIdx, endIdx);
           } else {
             visibleBars = enriched.slice(-targetN);
           }
