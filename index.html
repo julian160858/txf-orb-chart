@@ -3609,19 +3609,25 @@ window.addEventListener('resize',draw);
     if(focusT!=null){
       var fi=0,bd=1e18;
       liveBars.forEach(function(b,i){var d=Math.abs(b.t-focusT);if(d<bd){bd=d;fi=i;}});
-      var start=Math.max(0,fi-40);
-      if(liveBars.length-start>110)start=liveBars.length-110;
-      bars=liveBars.slice(start);
+      var maxBars=W<640?36:52, before=W<640?12:20;
+      var start=Math.max(0,Math.min(fi-before,liveBars.length-maxBars));
+      bars=liveBars.slice(start,start+maxBars);
+      if(bars.length&&bars[bars.length-1].t<liveBars[liveBars.length-1].t&&fi>=start+maxBars-4)
+        bars=liveBars.slice(-maxBars);
     }else{
-      bars=liveBars.slice(-120);
+      bars=liveBars.slice(W<640?-48:-72);
     }
     var padL=10,padR=78,padT=24,padB=40,cw=W-padL-padR,ch=H-padT-padB;
     var lo=Infinity,hi=-Infinity;
     bars.forEach(function(b){lo=Math.min(lo,b.l);hi=Math.max(hi,b.h);});
     if(spotPx!=null){lo=Math.min(lo,spotPx);hi=Math.max(hi,spotPx);}
-    var px=pos||pend;
-    if(px)[px.entry,px.stop,px.target,px.trail_stop,px.stop_ref,px.target_ref].forEach(function(v){
+    var px=pos||pend, barLo=lo,barHi=hi;
+    if(px)[px.entry,px.stop,px.trail_stop,px.stop_ref].forEach(function(v){
       if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
+    /* 停利太遠不撐開 y 軸，改邊緣箭頭標籤（見下方 lines 過濾） */
+    if(px){var tv=px.target!=null?px.target:px.target_ref;
+      if(tv!=null&&tv>=barLo-(barHi-barLo)*0.35&&tv<=barHi+(barHi-barLo)*0.35){
+        lo=Math.min(lo,tv);hi=Math.max(hi,tv);}}
     /* 價格軸上下各留 8% 邊距，最高/最低 K 棒與標籤不貼邊裁切 */
     var pad=(hi-lo)*0.08||100;lo-=pad;hi+=pad;
     var X=function(i){return padL+cw*(i+0.5)/bars.length;},
@@ -3640,25 +3646,33 @@ window.addEventListener('resize',draw);
     /* 進場粗實線、停損綠虛線、停利紅點劃線，標籤分開且防重疊 */
     var lines=[];
     if(pos){
-      lines.push({v:pos.entry,col:dark?'#f0b90b':'#b7791f',label:(pos.direction==='long'?'▲ 做多進場 ':'▼ 做空進場 ')+fmtP(pos.entry),dash:[],w:3});
-      lines.push({v:pos.stop,col:'#2e7d32',label:'停損 '+fmtP(pos.stop),dash:[7,5],w:2});
-      if(pos.target!=null)lines.push({v:pos.target,col:'#d32f2f',label:'停利 '+fmtP(pos.target),dash:[12,4,3,4],w:2});
-      else if(pos.trail_stop!=null)lines.push({v:pos.trail_stop,col:'#d32f2f',label:'追蹤停損 '+fmtP(pos.trail_stop),dash:[12,4,3,4],w:2});
+      /* 進場只由三角標籤標一次，粗實線不再重複左側標籤 */
+      lines.push({v:pos.entry,col:dark?'#f0b90b':'#b7791f',label:null,dash:[],w:3});
+      if(pos.trail_stop!=null&&pos.stop!=null&&Math.abs(pos.trail_stop-pos.stop)<0.01)
+        lines.push({v:pos.stop,col:'#2e7d32',label:'停損／追蹤停損 '+fmtP(pos.stop),dash:[7,5],w:2});
+      else{
+        lines.push({v:pos.stop,col:'#2e7d32',label:'停損 '+fmtP(pos.stop),dash:[7,5],w:2});
+        if(pos.target!=null)lines.push({v:pos.target,col:'#d32f2f',label:'停利 '+fmtP(pos.target),dash:[12,4,3,4],w:2});
+        else if(pos.trail_stop!=null)lines.push({v:pos.trail_stop,col:'#d32f2f',label:'追蹤停損 '+fmtP(pos.trail_stop),dash:[12,4,3,4],w:2});
+      }
+      if(pos.target!=null&&!(pos.trail_stop!=null&&Math.abs(pos.trail_stop-pos.stop)<0.01)){}
     }else if(pend){
       lines.push({v:pend.stop_ref,col:'#2e7d32',label:'停損參考 '+fmtP(pend.stop_ref),dash:[7,5],w:2});
       if(pend.target_ref!=null)lines.push({v:pend.target_ref,col:'#d32f2f',label:'停利參考 '+fmtP(pend.target_ref),dash:[12,4,3,4],w:2});
     }
+    var edgeLines=lines.filter(function(L){return L.v!=null&&(L.v<lo||L.v>hi)&&L.label;});
     lines=lines.filter(function(L){return L.v!=null&&L.v>=lo&&L.v<=hi;});
     lines.forEach(function(L){
       ctx.strokeStyle=L.col;ctx.lineWidth=L.w;ctx.setLineDash(L.dash);
       ctx.beginPath();ctx.moveTo(padL,Y(L.v));ctx.lineTo(padL+cw,Y(L.v));ctx.stroke();
       ctx.setLineDash([]);
     });
-    var labYs=lines.map(function(L){return Y(L.v)-6;}).sort(function(a,b){return a-b;});
+    var labLines=lines.filter(function(L){return L.label;});
+    var labYs=labLines.map(function(L){return Y(L.v)-6;}).sort(function(a,b){return a-b;});
     for(var li=1;li<labYs.length;li++)if(labYs[li]<labYs[li-1]+17)labYs[li]=labYs[li-1]+17;
-    var order=lines.map(function(L,i){return i;}).sort(function(a,b){return Y(lines[a].v)-Y(lines[b].v);});
+    var order=labLines.map(function(L,i){return i;}).sort(function(a,b){return Y(labLines[a].v)-Y(labLines[b].v);});
     order.forEach(function(oi,k){
-      var L=lines[oi];
+      var L=labLines[oi];
       ctx.font='bold 13px sans-serif';
       var tw=ctx.measureText(L.label).width+12;
       var ly=Math.max(padT+15,Math.min(padT+ch-4,labYs[k]));
@@ -3706,10 +3720,22 @@ window.addEventListener('resize',draw);
         ctx.fillText('出場 '+fmtP(t.exit),Math.min(padL+cw-86,X(xi)+10),Y(t.exit)-8);
       }
     });
+    edgeLines.forEach(function(L){
+      var below=L.v<lo, ey=below?padT+ch-6:padT+20;
+      ctx.font='bold 13px sans-serif';
+      var elab=(below?'↓ ':'↑ ')+L.label, etw=ctx.measureText(elab).width+12;
+      ctx.fillStyle=dark?'rgba(11,14,20,.88)':'rgba(255,255,255,.92)';
+      ctx.beginPath();ctx.roundRect(padL+4,ey-15,etw,20,5);ctx.fill();
+      ctx.fillStyle=L.col;ctx.textAlign='left';ctx.fillText(elab,padL+10,ey);
+    });
     if(spotPx!=null){ctx.strokeStyle='#0090ff';ctx.lineWidth=2.4;
       ctx.beginPath();ctx.moveTo(padL,Y(spotPx));ctx.lineTo(padL+cw,Y(spotPx));ctx.stroke();
-      ctx.fillStyle='#0071cc';ctx.font='bold 13px sans-serif';
-      ctx.fillText('現價 '+fmt(spotPx),padL+cw-92,Y(spotPx)-6);}
+      ctx.font='bold 13px sans-serif';
+      var slab='現價 '+fmt(spotPx), stw=ctx.measureText(slab).width+12;
+      var sy=Math.max(padT+16,Math.min(padT+ch-4,Y(spotPx)-8));
+      ctx.fillStyle='#0071cc';ctx.beginPath();
+      ctx.roundRect(padL+cw-stw-2,sy-15,stw,20,5);ctx.fill();
+      ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(slab,padL+cw-stw+4,sy);}
     ctx.fillStyle=dark?'#c9ccd4':'#555';ctx.font='13px sans-serif';
     for(var q=0;q<=4;q++){var ii=Math.round((bars.length-1)*q/4);
       ctx.textAlign=q===0?'left':(q===4?'right':'center');
