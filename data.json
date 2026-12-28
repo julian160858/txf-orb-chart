@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:15:14+08:00",
+ "updated": "2026-12-28T10:16:12+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -209,7 +209,7 @@
    "prev_vol_lots": 44022,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CHF",
@@ -305,7 +305,7 @@
    "prev_vol_lots": 19423,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CAF",
@@ -377,7 +377,7 @@
    "prev_vol_lots": 24082,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "SFF",
@@ -569,7 +569,7 @@
    "prev_vol_lots": 11727,
    "prev_week_high": 246.0,
    "prev_week_low": 235.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "KGF",
@@ -641,7 +641,7 @@
    "prev_vol_lots": 11966,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 5
+   "day_bars": 6
   }
  ],
  "signals": [
@@ -1149,11 +1149,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "10:00",
-   "status": "no_entry_bar",
+   "entry_time": "10:15",
+   "entry": 329.5,
+   "stop": 324.45,
+   "target": 338.59,
+   "atr": 5.05,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 7.3,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "composite_score": -2,
    "composite_parts": {
     "big_tf": 0,
@@ -5725,11 +5733,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "10:00",
-     "status": "no_entry_bar",
+     "entry_time": "10:15",
+     "entry": 329.5,
+     "stop": 324.45,
+     "target": 338.59,
+     "atr": 5.05,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 7.3,
      "prev_week_high": 348.0,
      "prev_week_low": 306.0,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "composite_score": -2,
      "composite_parts": {
       "big_tf": 0,
