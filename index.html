@@ -736,6 +736,11 @@
 <main><section>
 <div class="sub" id="dealerSummaryMeta" style="font-weight:700"></div>
 <div class="flow-grid" id="dealerSummaryCards" style="margin-bottom:0.75rem"></div>
+<div id="dealerEstimate" style="border:1px dashed var(--border);border-radius:0.75rem;padding:0.625rem 0.75rem;margin-bottom:0.75rem">
+<div class="sub" id="dealerEstimateMeta" style="font-weight:700">盤中推估版載入中…</div>
+<div class="flow-grid" id="dealerEstimateCards" style="margin-top:0.5rem"></div>
+<div class="sub" id="dealerEstimateMethod" style="margin-top:0.5rem;line-height:1.6"></div>
+</div>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
 <div id="dealerRead" style="font-size:1.0625rem;font-weight:700;line-height:1.7;margin:0.25rem 0 0.5rem">—</div>
 <div class="dealer-range-row" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:0.25rem">
@@ -2825,6 +2830,19 @@ async function refresh(){
    `<button type="button" class="tab-btn${i===idx?' active':''}" data-i="${i}" style="flex:0 1 auto;padding:0.5rem 1rem">${s.label}</button>`).join('');
   $('dealerBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;refresh();});
  }catch(e){$('dealerMeta').textContent='dealer_data.json 載入失敗';}
+ try{
+  const re=await fetch('dealer_estimate.json?t='+Date.now());
+  if(re.ok){const E=await re.json();
+   $('dealerEstimateMeta').textContent='盤中推估版（非正式未平倉）・產生 '+E.generated+'・基準 '+E.base_date+' 盤後未平倉＋'+E.volume_session+'成交量×'+E.alpha+(E.spot?'・台指期現價 '+fmt(E.spot):'');
+   $('dealerEstimateCards').innerHTML=(E.series||[]).map(s=>{
+    const iv=(s.profit_intervals||[]).map(x=>fmt(x[0])+'–'+fmt(x[1])).join('、')||'—';
+    const pin=s.pin_zone?fmt(s.pin_zone[0])+'–'+fmt(s.pin_zone[1]):'—';
+    const sens=s.sensitivity?Object.entries(s.sensitivity).map(([a,v])=>'α'+a+'：'+fmt(v.max_pain)).join('／'):'';
+    return '<div class="flow-card">'+s.label+' 推估最大點<b>★ '+fmt(s.max_pain)+'</b>賺錢區間 '+iv+'<br>Pin '+pin+'・GEX '+(s.gex_total!=null?s.gex_total+' 億/1%':'—')+'<br>正式版最大點 '+fmt(s.official.max_pain)+'（'+(s.official.profit_intervals||[]).map(x=>fmt(x[0])+'–'+fmt(x[1])).join('、')+'）<br><span style="font-size:0.8125rem">敏感度 '+sens+'・夜盤量 '+fmt(s.night_volume)+'</span></div>';
+   }).join('');
+   $('dealerEstimateMethod').textContent='推估方法：'+E.method+' 誤差限制：開平倉分不出、盤中一般時段量未納入，推估最大點只當地圖，盤後以期交所正式未平倉為準。';
+  }
+ }catch(e){$('dealerEstimateMeta').textContent='盤中推估版載入失敗';}
  await refreshSpot();
  draw();
 }
