@@ -1254,6 +1254,8 @@
           if (!prev || b.t - prev.t <= 1800) return;
           var dx = margin.left + band * i;
           s += '<line x1="' + dx + '" x2="' + dx + '" y1="' + margin.top + '" y2="' + (margin.top + priceH + volH + 8) + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>';
+          if (b.t - prev.t > 6 * 3600)
+            s += '<text x="' + (dx + 3) + '" y="' + (margin.top + 12) + '" font-size="11" fill="var(--dim)">缺口</text>';
         });
         bars.forEach(function (b, i) {
           var vh = (b.v / maxVol) * volH;
@@ -2074,16 +2076,15 @@
             if (overlay.open) f1 = enriched.length - 1;
             var span = f1 - f0 + 1;
             var nBars = Math.min(64, Math.max(targetN, span + 16));
-            var startIdx = f0 - (overlay.focusPadBefore || 10);
-            if (f1 >= startIdx + nBars) startIdx = f1 - nBars + 6;
+            // 聚焦窗保證最少根數（桌機 36／手機 24，targetN）：缺口（週末/資料缺段）
+            // 不截斷視窗，跨缺口用缺口前 K 棒補足，圖上以虛線標缺口；
+            // 否則夜盤剛開始、日盤資料未補齊時會只剩 2 根、圖幾乎空的。
+            var endIdx = overlay.open ? enriched.length : Math.min(enriched.length, f1 + 7);
+            var startIdx = Math.max(f0 - (overlay.focusPadBefore || 10), endIdx - nBars);
             startIdx = Math.max(0, startIdx);
-            // 不跨週末/長假缺口往前墊：舊時段 K 棒會把 setup 壓到右緣
-            for (var gi = startIdx; gi < f0; gi++) {
-              if (enriched[gi + 1].t - enriched[gi].t > 6 * 3600) startIdx = gi + 1;
-            }
-            var endIdx = Math.min(enriched.length, startIdx + nBars);
-            if (!overlay.open && endIdx - 1 - f1 > 8) endIdx = f1 + 7;
-            if (endIdx <= f1) endIdx = Math.min(enriched.length, f1 + 1);
+            if (endIdx - startIdx < targetN) startIdx = Math.max(0, endIdx - targetN);
+            if (endIdx - startIdx < targetN) endIdx = Math.min(enriched.length, startIdx + targetN);
+            if (endIdx - startIdx > 64) startIdx = endIdx - 64;
             visibleBars = enriched.slice(startIdx, endIdx);
           } else {
             visibleBars = enriched.slice(-targetN);
