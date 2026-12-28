@@ -740,6 +740,8 @@
 <div class="sub" id="dealerEstimateMeta" style="font-weight:700">盤中推估版載入中…</div>
 <div class="flow-grid" id="dealerEstimateCards" style="margin-top:0.5rem"></div>
 <div class="sub" id="dealerEstimateMethod" style="margin-top:0.5rem;line-height:1.6"></div>
+<div class="sub" id="dealerIntradayMeta" style="font-weight:700;margin-top:0.625rem">盤中即時推估（群益成交量修正）：等待盤中資料…</div>
+<div id="dealerIntraday" style="margin-top:0.5rem"></div>
 </div>
 <div id="dealerBtns" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem"></div>
 <div id="dealerRead" style="font-size:1.0625rem;font-weight:700;line-height:1.7;margin:0.25rem 0 0.5rem">—</div>
@@ -2809,6 +2811,27 @@ function draw(){
      c2.beginPath();c2.moveTo(X(spot),22);c2.lineTo(X(spot),H2-26);c2.stroke();}
  }
 }
+async function loadDealerIntraday(){
+ const meta=$('dealerIntradayMeta'),box=$('dealerIntraday');
+ if(!meta||!box)return;
+ try{
+  const r=await fetch('dealer_intraday.json?t='+Date.now());
+  if(!r.ok)throw 0;
+  const d=await r.json(),t=d.op_amount_table||{},rows=t.rows||[];
+  if(!rows.length)throw 0;
+  const iv=(d.estimate_zone||[]).map(x=>fmt(x[0])+'–'+fmt(x[1])).join('、')||'—';
+  meta.textContent='盤中即時推估（群益成交量修正，非正式未平倉）・更新 '+(d.updated||'—')+(d.spot?'・現價 '+fmt(d.spot):'')+'・推估最大點 ★'+fmt(d.estimate_max_pain)+'・賺錢區間 '+iv;
+  const mx=Math.max(...rows.map(x=>Math.max(x.call_amount,x.put_amount)),1);
+  const wan=v=>fmt(Math.round(v/1e4))+'萬';
+  box.innerHTML='<div class="sub">OP 金額 T 表（權利金金額，成交價×口數×50 快照近似）・Call 總額 '+(t.call_total/1e8).toFixed(2)+'億'+(t.call_top?'（最大 '+fmt(t.call_top.strike)+'）':'')+'・Put 總額 '+(t.put_total/1e8).toFixed(2)+'億'+(t.put_top?'（最大 '+fmt(t.put_top.strike)+'）':'')+'</div>'+
+   '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:0.8125rem;min-width:340px"><thead><tr><th style="text-align:right;padding:2px 6px">Call金額</th><th style="padding:2px 6px">履約價</th><th style="text-align:left;padding:2px 6px">Put金額</th></tr></thead><tbody>'+
+   rows.map(x=>'<tr><td style="text-align:right;padding:1px 6px;white-space:nowrap"><span style="display:inline-block;height:10px;background:#e5484d;vertical-align:middle;width:'+Math.round(x.call_amount/mx*90)+'px"></span> '+wan(x.call_amount)+'</td><td style="text-align:center;padding:1px 6px;font-weight:700">'+fmt(x.strike)+'</td><td style="padding:1px 6px;white-space:nowrap"><span style="display:inline-block;height:10px;background:#30a46c;vertical-align:middle;width:'+Math.round(x.put_amount/mx*90)+'px"></span> '+wan(x.put_amount)+'</td></tr>').join('')+
+   '</tbody></table></div><div class="sub">'+(d.note||'')+'</div>';
+ }catch(e){
+  meta.textContent='盤中即時推估（群益成交量修正）：等待盤中資料…';
+  box.innerHTML='';
+ }
+}
 async function refresh(){
  try{
   const r=await fetch('dealer_data.json?t='+Date.now());D=await r.json();
@@ -2843,6 +2866,8 @@ async function refresh(){
    $('dealerEstimateMethod').textContent='推估方法：'+E.method+' 誤差限制：開平倉分不出、盤中一般時段量未納入，推估最大點只當地圖，盤後以期交所正式未平倉為準。';
   }
  }catch(e){$('dealerEstimateMeta').textContent='盤中推估版載入失敗';}
+ loadDealerIntraday();
+ if(!window.__dealerIntradayTimer)window.__dealerIntradayTimer=setInterval(loadDealerIntraday,60000);
  await refreshSpot();
  draw();
 }
