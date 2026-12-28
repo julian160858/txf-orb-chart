@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 16:35",
+ "generated": "2026-12-28 17:02",
  "date": "2026-12-28",
  "start_date": "2026-12-24",
  "basis": "txf",
@@ -9,8 +9,8 @@
   "close": 37980.0
  },
  "last_h60": {
-  "time": "2026-12-28 15:00",
-  "close": 37583.0
+  "time": "2026-12-28 16:00",
+  "close": 37783.0
  },
  "strategies": [
   {
@@ -44,22 +44,26 @@
   {
    "id": "rsi",
    "label": "RSI動能",
-   "pending": {
+   "pending": null,
+   "position": {
     "strategy": "rsi",
     "label": "RSI動能",
     "direction": "short",
     "signal_time": "2026-12-28 15:00",
-    "signal_t": 1798441200,
-    "signal_close": 37583.0,
+    "entry_time": "2026-12-28 16:00",
+    "entry_t": 1798444800,
+    "entry": 37579.0,
+    "stop": 37961.5,
+    "target": 36431.5,
     "atr": 255.0,
-    "entry_ref": "次根開盤",
-    "stop_ref": 37965.5,
-    "target_ref": 36435.5,
+    "risk_pts": 382.5,
     "risk_ntd": 3825,
     "vol_weight": 1.47,
-    "vol_suggested_micro": 1
+    "vol_suggested_micro": 1,
+    "bars_held": 0,
+    "extreme": 37579.0,
+    "trail_stop": null
    },
-   "position": null,
    "history": [],
    "stats": {
     "n": 0,
@@ -72,22 +76,26 @@
   {
    "id": "rsi_trail",
    "label": "RSI＋3ATR追蹤",
-   "pending": {
+   "pending": null,
+   "position": {
     "strategy": "rsi_trail",
     "label": "RSI＋3ATR追蹤",
     "direction": "short",
     "signal_time": "2026-12-28 15:00",
-    "signal_t": 1798441200,
-    "signal_close": 37583.0,
+    "entry_time": "2026-12-28 16:00",
+    "entry_t": 1798444800,
+    "entry": 37579.0,
+    "stop": 37961.5,
+    "target": null,
     "atr": 255.0,
-    "entry_ref": "次根開盤",
-    "stop_ref": 37965.5,
-    "target_ref": null,
+    "risk_pts": 382.5,
     "risk_ntd": 3825,
     "vol_weight": 1.47,
-    "vol_suggested_micro": 1
+    "vol_suggested_micro": 1,
+    "bars_held": 0,
+    "extreme": 37579.0,
+    "trail_stop": null
    },
-   "position": null,
    "history": [],
    "stats": {
     "n": 0,
