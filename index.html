@@ -192,6 +192,13 @@
       .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--dim); }
       .legend i { display: inline-block; width: 1rem; height: 2px; vertical-align: middle; margin-right: 0.25rem; }
       .legend .hint { margin-left: auto; }
+      /* SMC 判讀摘要：方向與關鍵價位先講清楚，圖上只留短標籤 */
+      .smc-summary { padding: 0 0.25rem 0.625rem; }
+      .smc-summary .smc-head { font-size: 1.1875rem; font-weight: 800; line-height: 1.35; }
+      .smc-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.4375rem; }
+      .smc-chip { border: 1.5px solid var(--border); border-radius: 0.5rem; padding: 0.3125rem 0.5625rem; font-size: 1rem; font-weight: 800; white-space: nowrap; word-break: keep-all; background: var(--surface-alt); }
+      .smc-chip small { color: var(--dim); font-weight: 700; font-size: 0.8125rem; margin-right: 0.3125rem; }
+      @media (max-width: 640px) { .smc-summary .smc-head { font-size: 1.125rem; } .smc-chip { font-size: 0.9375rem; padding: 0.25rem 0.5rem; } }
       .sel-line { display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; padding: 0 0.25rem 0.25rem; font-size: 0.8125rem; color: var(--dim); }
       .signal-card h2 { font-size: 1.125rem; font-weight: 700; margin: 0; }
       .signal-card .note { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
@@ -612,7 +619,7 @@
       </div>
       <section class="card" id="txfStratNote" hidden>
         <div id="stratNoteSmc" hidden><h2 style="margin:0;font-size:1.125rem">SMC 並行（全盤連續，不分盤面）</h2>
-        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。下方圖自動聚焦結構附近 K 棒，圖上標 swing 高低連線（HH/HL/LH/LL）、CHoCH 觸發點、BOS 待確認與失效價位、OB 區與預估限價/停損/停利（setup 成立後改實際值），歷史紀錄只顯示 SMC。</p></div>
+        <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。圖上方先給方向與關鍵價位，圖上標最近 swing 高低、CHoCH 觸發點、BOS/失效線與 OB 區（setup 成立後改實際值），歷史紀錄只顯示 SMC。</p></div>
         <div id="stratNoteGap" hidden><h2 style="margin:0;font-size:1.125rem">跳空順勢並行（不分盤面）</h2>
         <p class="live-meta">每日 08:45 開盤 vs 前日日盤收盤跳空 ≥1×ATR15 順勢進場、停損 3×ATR15、停利 5.4×ATR15、13:30 前出場，2026-12-28 起前向並行記錄，只通知記錄不下單；單筆風險約本金 5.1%、回測做多側為負。下方圖自動聚焦今日進出場 K 棒，圖上標前收、進場・停損・停利線與進出場點（無跳空訊號時無標記），歷史紀錄只顯示跳空順勢。</p></div>
       </section>
@@ -1164,8 +1171,8 @@
 
       function chartSvg(bars, win, lastPrice, width, overlay) {
         if (!bars.length) return '<div style="height:12rem;display:flex;align-items:center;justify-content:center;font-size:.875rem;color:var(--dim)">尚無 K 棒資料</div>';
-        var height = overlay ? (width < 480 ? 390 : 470) : (width < 480 ? 330 : 430);
-        var margin = { top: 12, right: 62, bottom: 24, left: 6 };
+        var height = overlay ? (width < 480 ? 460 : 540) : (width < 480 ? 330 : 430);
+        var margin = { top: 14, right: overlay ? (width < 480 ? 124 : 128) : 62, bottom: 26, left: 6 };
         var plotW = Math.max(120, width - margin.left - margin.right);
         var plotH = height - margin.top - margin.bottom;
         var volH = Math.round(plotH * 0.14);
@@ -1213,7 +1220,7 @@
         s += '<defs><clipPath id="plot-clip"><rect x="' + margin.left + '" y="' + margin.top + '" width="' + plotW + '" height="' + priceH + '"/></clipPath></defs>';
         for (var p = Math.ceil(lo / step) * step; p <= hi; p += step) {
           s += '<line x1="' + margin.left + '" x2="' + (margin.left + plotW) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="var(--grid)" stroke-width="1"/>';
-          s += '<text x="' + (margin.left + plotW + 6) + '" y="' + (y(p) + 4) + '" font-size="12" fill="var(--dim)" class="num">' + fmtNum(p) + "</text>";
+          if (!overlay) s += '<text x="' + (margin.left + plotW + 6) + '" y="' + (y(p) + 4) + '" font-size="12" fill="var(--dim)" class="num">' + fmtNum(p) + "</text>";
         }
         var rangeX0 = margin.left + band * indexOfTime(win.rangeStart);
         var rangeX1 = margin.left + band * indexOfTime(win.windowEnd);
@@ -1259,9 +1266,10 @@
           return d;
         }
         s += '<g clip-path="url(#plot-clip)">';
-        s += '<path d="' + linePath("vwap") + '" fill="none" stroke="var(--vwap)" stroke-width="1.4"/>';
-        s += '<path d="' + linePath("ema60") + '" fill="none" stroke="var(--ema60)" stroke-width="1.4"/>';
-        s += '<path d="' + linePath("ema20") + '" fill="none" stroke="var(--ema20)" stroke-width="1.4"/>';
+        var indOp = overlay ? ' opacity="0.4"' : "";
+        s += '<path d="' + linePath("vwap") + '" fill="none" stroke="var(--vwap)" stroke-width="1.3"' + indOp + '/>';
+        s += '<path d="' + linePath("ema60") + '" fill="none" stroke="var(--ema60)" stroke-width="1.3"' + indOp + '/>';
+        s += '<path d="' + linePath("ema20") + '" fill="none" stroke="var(--ema20)" stroke-width="1.3"' + indOp + '/>';
         s += "</g>";
         var signalIdx = win.signal ? bars.findIndex(function (b) { return b.t === win.signal.signalBarStart; }) : -1;
         if (win.signal && signalIdx >= 0) {
@@ -1348,36 +1356,44 @@
             if (swIn.length > 1) {
               s += '<polyline points="' + swIn.map(function (sw) {
                 return xOfT(sw.t).toFixed(1) + "," + y(sw.p).toFixed(1);
-              }).join(" ") + '" fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="6 3" opacity="0.85"/>';
+              }).join(" ") + '" fill="none" stroke="var(--text)" stroke-width="1.8" opacity="0.45"/>';
             }
+            // 只標最近 2 高 2 低，其餘只留點，避免標籤擠滿圖
+            var labSet = {};
+            ["high", "low"].forEach(function (k) {
+              swIn.filter(function (sw) { return sw.kind === k; }).slice(-2)
+                .forEach(function (sw) { labSet[sw.t + "|" + sw.p] = true; });
+            });
             swIn.forEach(function (sw) {
               var sx = xOfT(sw.t), sy = y(sw.p);
-              s += '<circle cx="' + sx + '" cy="' + sy + '" r="4" fill="var(--surface)" stroke="var(--dim)" stroke-width="2"/>';
+              var labeled = !!labSet[sw.t + "|" + sw.p];
+              s += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (labeled ? 4.5 : 3) + '" fill="var(--surface)" stroke="var(--text)" stroke-width="2" opacity="' + (labeled ? 1 : 0.55) + '"/>';
+              if (!labeled) return;
               var lab = (sw.tag ? sw.tag + " " : "") + fmtNum(sw.p);
-              var lx = Math.max(margin.left + 34, Math.min(margin.left + plotW - 34, sx));
-              var ly = sw.kind === "high" ? Math.max(margin.top + 12, sy - 9)
-                                          : Math.min(margin.top + priceH - 3, sy + 17);
-              s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="3.5">' + lab + "</text>";
+              var lx = Math.max(margin.left + 40, Math.min(margin.left + plotW - 40, sx));
+              var ly = sw.kind === "high" ? Math.max(margin.top + 14, sy - 10)
+                                          : Math.min(margin.top + priceH - 3, sy + 19);
+              s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text)" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="4">' + lab + "</text>";
             });
           }
           if (overlay.zone) {
             var zx0 = xOfT(overlay.zone.fromT), zy0 = y(overlay.zone.hi), zy1 = y(overlay.zone.lo);
-            s += '<rect x="' + zx0 + '" y="' + zy0 + '" width="' + Math.max(0, margin.left + plotW - zx0) + '" height="' + Math.max(1, zy1 - zy0) + '" fill="' + overlay.zone.color + '" opacity="0.13"/>';
-            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy0 + '" y2="' + zy0 + '" stroke="' + overlay.zone.color + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
-            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy1 + '" y2="' + zy1 + '" stroke="' + overlay.zone.color + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
-            s += '<text x="' + Math.min(zx0 + 4, margin.left + plotW - 170) + '" y="' + Math.max(margin.top + 14, zy0 - 5) + '" font-size="13" font-weight="800" fill="' + overlay.zone.color + '" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="3">' + overlay.zone.label + "</text>";
+            s += '<rect x="' + zx0 + '" y="' + zy0 + '" width="' + Math.max(0, margin.left + plotW - zx0) + '" height="' + Math.max(1, zy1 - zy0) + '" fill="' + overlay.zone.color + '" opacity="0.18"/>';
+            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy0 + '" y2="' + zy0 + '" stroke="' + overlay.zone.color + '" stroke-width="1.8" stroke-dasharray="7 4"/>';
+            s += '<line x1="' + zx0 + '" x2="' + (margin.left + plotW) + '" y1="' + zy1 + '" y2="' + zy1 + '" stroke="' + overlay.zone.color + '" stroke-width="1.8" stroke-dasharray="7 4"/>';
+            s += '<text x="' + Math.min(zx0 + 4, margin.left + plotW - 170) + '" y="' + Math.max(margin.top + 14, zy0 - 5) + '" font-size="14" font-weight="800" fill="' + overlay.zone.color + '" class="num" style="paint-order:stroke" stroke="var(--surface)" stroke-width="3">' + overlay.zone.label + "</text>";
           }
           var lineLabelY = {}, prevLabelY = -1e9;
           (overlay.lines || []).slice().sort(function (a, b) { return y(a.p) - y(b.p); }).forEach(function (ln) {
             var ly = Math.max(margin.top + 11, Math.min(margin.top + priceH - 2, y(ln.p) + 4));
-            if (ly < prevLabelY + 17) ly = prevLabelY + 17;
+            if (ly < prevLabelY + 20) ly = prevLabelY + 20;
             lineLabelY[ln.label + "|" + ln.p] = ly; prevLabelY = ly;
           });
           (overlay.lines || []).forEach(function (ln) {
             var lx0 = xOfT(ln.fromT);
             var lx1 = ln.toT ? Math.max(lx0, xOfT(ln.toT)) : margin.left + plotW;
-            s += '<line x1="' + lx0 + '" x2="' + lx1 + '" y1="' + y(ln.p) + '" y2="' + y(ln.p) + '" stroke="' + ln.color + '" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.95"/>';
-            s += '<text x="' + (margin.left + plotW + 5) + '" y="' + lineLabelY[ln.label + "|" + ln.p] + '" font-size="12.5" font-weight="700" fill="' + ln.color + '" class="num">' + ln.label + " " + fmtNum(ln.p) + "</text>";
+            s += '<line x1="' + lx0 + '" x2="' + lx1 + '" y1="' + y(ln.p) + '" y2="' + y(ln.p) + '" stroke="' + ln.color + '" stroke-width="' + (ln.width || 2) + '"' + (ln.dash ? ' stroke-dasharray="' + ln.dash + '"' : "") + '/>';
+            s += '<text x="' + (margin.left + plotW + 6) + '" y="' + lineLabelY[ln.label + "|" + ln.p] + '" font-size="13.5" font-weight="800" fill="' + ln.color + '" class="num">' + ln.label + " " + fmtNum(ln.p) + "</text>";
           });
           var placedPills = [];
           (overlay.points || []).forEach(function (pt) {
@@ -1394,7 +1410,7 @@
               s += '<circle cx="' + px + '" cy="' + py + '" r="7" fill="' + pt.color + '" stroke="var(--surface)" stroke-width="2"/>';
               s += '<circle cx="' + px + '" cy="' + py + '" r="2.4" fill="#ffffff"/>';
             }
-            var pillW = Math.min(plotW - 4, pt.label.length * 8.2 + 20);
+            var pillW = Math.min(plotW - 4, pt.label.length * 8.8 + 22);
             var pillX = Math.max(margin.left + 2, Math.min(margin.left + plotW - pillW - 2, px - pillW / 2));
             var pillY = py - 46 > margin.top ? py - 46 : Math.min(margin.top + priceH - 27, py + 18);
             for (var guard = 0; guard < 6; guard++) {
@@ -1406,8 +1422,8 @@
               if (pillY > margin.top + priceH - 27) pillY = margin.top + 4;
             }
             placedPills.push({ x: pillX, y: pillY, w: pillW });
-            s += '<rect x="' + pillX + '" y="' + pillY + '" width="' + pillW + '" height="27" rx="8" fill="var(--surface)" stroke="' + pt.color + '" stroke-width="2"/>';
-            s += '<text x="' + (pillX + pillW / 2) + '" y="' + (pillY + 18) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="' + pt.color + '" class="num">' + pt.label + "</text>";
+            s += '<rect x="' + pillX + '" y="' + pillY + '" width="' + pillW + '" height="30" rx="8" fill="var(--surface)" stroke="' + pt.color + '" stroke-width="2.2"/>';
+            s += '<text x="' + (pillX + pillW / 2) + '" y="' + (pillY + 20) + '" text-anchor="middle" font-size="14.5" font-weight="800" fill="' + pt.color + '" class="num">' + pt.label + "</text>";
           });
         }
         if (lastPrice !== null && lastPrice >= lo && lastPrice <= hi) {
@@ -1428,7 +1444,7 @@
         bars.forEach(function (b, i) {
           if (i % xLabelEvery !== 0 && i !== bars.length - 1) return;
           var anchor = i === 0 ? "start" : i === bars.length - 1 ? "end" : "middle";
-          s += '<text x="' + x(i) + '" y="' + (height - 6) + '" font-size="12" fill="var(--dim)" text-anchor="' + anchor + '" class="num">' + fmtTime(b.t) + "</text>";
+          s += '<text x="' + x(i) + '" y="' + (height - 6) + '" font-size="' + (overlay ? 13 : 12) + '" font-weight="' + (overlay ? 700 : 400) + '" fill="var(--dim)" text-anchor="' + anchor + '" class="num">' + fmtTime(b.t) + "</text>";
         });
         s += "</svg>";
         return { svg: s, sel: sel, band: band, marginLeft: margin.left };
@@ -1846,26 +1862,56 @@
             ov.swings.sort(function (a, b) { return a.t - b.t; });
           }
           var chochT = st && st.choch ? parseTpe(st.choch.t) : null;
+          ov.targetBars = { mobile: 24, desktop: 36 };
+          // 判讀摘要（圖上方）：方向一句話＋關鍵價位 chips，圖上只留短標籤
+          (function () {
+            var chips = [];
+            if (x) {
+              ov.headline = (x.direction === "long" ? "▲ 做多" : "▼ 做空") +
+                (d.position ? "持倉中" : d.pending ? "掛單中" : "已結算");
+              ov.headColor = dirC(x.direction);
+              chips.push({ k: d.position ? "進場" : "限價", v: fmtNum(x.entry), c: "var(--text)" });
+              chips.push({ k: "停損", v: fmtNum(x.stop), c: "var(--down)" });
+              chips.push({ k: "停利", v: fmtNum(x.target), c: "var(--up)" });
+              if (x.ob) chips.push({ k: "OB區", v: fmtNum(x.ob[0]) + "–" + fmtNum(x.ob[1]), c: "var(--range)" });
+            } else if (st && st.stage && st.direction) {
+              var sd = st.direction;
+              var stageTxt = st.stage === "choch" ? "CHoCH 已觸發，等 BOS 確認"
+                : st.stage === "bos_nofvg" ? "BOS 已確認，等 FVG"
+                : "BOS＋FVG 已成立，等回測 OB 掛單";
+              ov.headline = (sd === "long" ? "▲ 偏多" : "▼ 偏空") + " · " + stageTxt + "（未掛單）";
+              ov.headColor = dirC(sd);
+              if (st.invalidation != null) chips.push({ k: "失效", v: fmtNum(st.invalidation) + (sd === "long" ? " 跌破作廢" : " 站回作廢"), c: dirC(sd === "long" ? "short" : "long") });
+              if (st.bos_level != null) chips.push({ k: "BOS", v: fmtNum(st.bos_level) + (st.bos_status === "confirmed" ? " 已確認" : sd === "long" ? " 收上確認" : " 收破確認"), c: dirC(sd) });
+              if (st.ob_estimate) {
+                chips.push({ k: "OB預估", v: fmtNum(st.ob_estimate.ob[0]) + "–" + fmtNum(st.ob_estimate.ob[1]), c: "var(--range)" });
+                chips.push({ k: "限價(估)", v: fmtNum(st.ob_estimate.entry), c: "var(--text)" });
+                chips.push({ k: "停損(估)", v: fmtNum(st.ob_estimate.stop), c: "var(--down)" });
+                chips.push({ k: "停利(估)", v: fmtNum(st.ob_estimate.target), c: "var(--up)" });
+              }
+            } else if (st && st.trend) {
+              ov.headline = "無 setup · 結構" + (st.trend === "long" ? "多頭（高低點墊高）" : "空頭（高低點降低）") + "，等反向 CHoCH";
+              ov.headColor = "var(--dim)";
+            }
+            ov.chips = chips;
+          })();
           if (st && st.stage && st.direction) {
             var sdir = st.direction, sCol = dirC(sdir);
             if (chochT) ov.points.push({ t: chochT, p: st.choch.close, kind: "setup", dir: sdir,
-              color: sCol, label: (sdir === "long" ? "▲ CHoCH " : "▼ CHoCH ") + fmtTime(chochT) +
-                (sdir === "long" ? " 突破" : " 跌破") + fmtNum(st.choch.level) });
-            if (st.bos_level != null) ov.lines.push({ p: st.bos_level,
-              label: st.bos_status === "confirmed" ? "BOS已確認" : "BOS待確認",
-              color: sCol, fromT: chochT, toT: null });
+              color: sCol, label: (sdir === "long" ? "▲ CHoCH 突破 " : "▼ CHoCH 跌破 ") + fmtNum(st.choch.level) });
+            if (st.bos_level != null) ov.lines.push({ p: st.bos_level, label: "BOS",
+              color: sCol, width: 2.6, fromT: chochT, toT: null });
             if (st.invalidation != null) ov.lines.push({ p: st.invalidation, label: "失效",
-              color: dirC(sdir === "long" ? "short" : "long"), fromT: chochT, toT: null });
+              color: dirC(sdir === "long" ? "short" : "long"), width: 2.2, dash: "10 5", fromT: chochT, toT: null });
             // setup 未成立時畫 OB 預估；已成立改畫實際 setup（下方）
             if (!x && st.ob_estimate) {
               var oe = st.ob_estimate;
               ov.zone = { lo: oe.ob[0], hi: oe.ob[1], color: "var(--range)",
-                fromT: parseTpe(oe.ob_time),
-                label: "OB預估 " + fmtNum(oe.ob[0]) + "–" + fmtNum(oe.ob[1]) };
-              if (oe.entry !== st.bos_level) ov.lines.push({ p: oe.entry, label: "預估限價", color: "var(--text)", fromT: chochT, toT: null });
-              else ov.lines.forEach(function (ln) { if (ln.p === oe.entry) ln.label += "＝預估限價"; });
-              ov.lines.push({ p: oe.stop, label: "預估停損", color: "var(--down)", fromT: chochT, toT: null });
-              ov.lines.push({ p: oe.target, label: "預估停利", color: "var(--up)", fromT: chochT, toT: null });
+                fromT: parseTpe(oe.ob_time), label: "OB預估區" };
+              if (oe.entry !== st.bos_level) ov.lines.push({ p: oe.entry, label: "限價(估)", color: "var(--text)", width: 2.2, dash: "2 4", fromT: chochT, toT: null });
+              else ov.lines.forEach(function (ln) { if (ln.p === oe.entry) ln.label = "BOS/限價"; });
+              ov.lines.push({ p: oe.stop, label: "停損(估)", color: "var(--down)", width: 2.2, dash: "2 4", fromT: chochT, toT: null });
+              ov.lines.push({ p: oe.target, label: "停利(估)", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: chochT, toT: null });
             }
           }
           if (!x) {
@@ -1881,11 +1927,10 @@
           }
           var setupT = parseTpe(x.setup_time), entryT = parseTpe(x.entry_time), exitT = parseTpe(x.exit_time);
           ov.lines.push(
-            { p: x.entry, label: d.position ? "進場" : "限價", color: "var(--text)", fromT: setupT, toT: null },
-            { p: x.stop, label: "停損", color: "var(--down)", fromT: setupT, toT: null },
-            { p: x.target, label: "停利", color: "var(--up)", fromT: setupT, toT: null });
-          if (x.ob) ov.zone = { lo: x.ob[0], hi: x.ob[1], color: "var(--range)", fromT: setupT,
-            label: "OB區 " + fmtNum(x.ob[0]) + "–" + fmtNum(x.ob[1]) };
+            { p: x.entry, label: d.position ? "進場" : "限價", color: "var(--text)", width: 2.6, fromT: setupT, toT: null },
+            { p: x.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: setupT, toT: null },
+            { p: x.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: setupT, toT: null });
+          if (x.ob) ov.zone = { lo: x.ob[0], hi: x.ob[1], color: "var(--range)", fromT: setupT, label: "OB區" };
           if (setupT) ov.points.push({ t: setupT, p: x.entry, kind: "setup", dir: x.direction, color: dirC(x.direction),
             label: (x.direction === "long" ? "▲" : "▼") + " SMC setup " + fmtTime(setupT) });
           if (entryT) ov.points.push({ t: entryT, p: x.entry, kind: "entry", dir: x.direction, color: dirC(x.direction),
@@ -1907,11 +1952,11 @@
           if (!gx) return { lines: [], points: [], empty: "目前無跳空訊號" };
           var gEntryT = parseTpe(gx.entry_time), gExitT = parseTpe(gx.exit_time);
           var gov = { lines: [
-            { p: gx.entry, label: "進場", color: "var(--text)", fromT: gEntryT, toT: null },
-            { p: gx.stop, label: "停損", color: "var(--down)", fromT: gEntryT, toT: null },
-            { p: gx.target, label: "停利", color: "var(--up)", fromT: gEntryT, toT: null }
+            { p: gx.entry, label: "進場", color: "var(--text)", width: 2.6, fromT: gEntryT, toT: null },
+            { p: gx.stop, label: "停損", color: "var(--down)", width: 2.2, dash: "2 4", fromT: gEntryT, toT: null },
+            { p: gx.target, label: "停利", color: "var(--up)", width: 2.2, dash: "12 4 3 4", fromT: gEntryT, toT: null }
           ], points: [] };
-          if (gx.prev_close != null) gov.lines.push({ p: gx.prev_close, label: "前收", color: "var(--range)", fromT: gEntryT, toT: null });
+          if (gx.prev_close != null) gov.lines.push({ p: gx.prev_close, label: "前收", color: "var(--range)", width: 2.2, dash: "10 5", fromT: gEntryT, toT: null });
           if (gEntryT) gov.points.push({ t: gEntryT, p: gx.entry, kind: "entry", dir: gx.direction, color: dirC(gx.direction),
             label: (gx.direction === "long" ? "▲ 跳空做多 " : "▼ 跳空做空 ") + fmtTime(gEntryT) + " · " + fmtNum(gx.entry) + (gx.gap_pts != null ? "（跳空" + (gx.gap_pts > 0 ? "+" : "") + gx.gap_pts + "點" + (gx.gap_atr != null ? " " + gx.gap_atr + "×ATR" : "") + "）" : "") });
           if (gExitT && gx.exit != null) gov.points.push({ t: gExitT, p: gx.exit, kind: "exit", state: gx.reason,
@@ -1957,7 +2002,7 @@
           visibleBars = enriched.slice(Math.max(0, end - 56), end);
         } else {
           var vw = document.documentElement.clientWidth || 1024;
-          var targetN = vw < 480 ? 28 : 44;
+          var targetN = overlay && overlay.targetBars ? (vw < 480 ? overlay.targetBars.mobile : overlay.targetBars.desktop) : (vw < 480 ? 28 : 44);
           var focusIdx = (overlay && overlay.focus ? overlay.focus : []).map(function (t) {
             return enriched.findIndex(function (b) { return b.t >= t; });
           }).filter(function (i) { return i >= 0; });
@@ -2026,10 +2071,18 @@
         h += "</section>";
 
         // Chart (width filled in after insert)
-        h += '<section class="card chart-card"><div class="legend">' +
+        h += '<section class="card chart-card">' +
+          (strat === "smc" && overlay && overlay.headline
+            ? '<div class="smc-summary"><div class="smc-head" style="color:' + (overlay.headColor || "var(--text)") + '">' + overlay.headline + "</div>" +
+              (overlay.chips && overlay.chips.length
+                ? '<div class="smc-chips num">' + overlay.chips.map(function (c) {
+                    return '<span class="smc-chip" style="border-color:' + c.c + '"><small>' + c.k + "</small>" + c.v + "</span>";
+                  }).join("") + "</div>" : "") + "</div>"
+            : "") +
+          '<div class="legend">' +
           (strat === "orb" ? '<span><i style="background:var(--range)"></i>開盤區間</span>' : '<span style="font-weight:700">' + (strat === "smc" ? "SMC 全盤連續 15 分 K" : "跳空順勢 · 全盤連續 15 分 K") + "</span>" +
             (overlay && !overlay.empty
-              ? (strat === "smc" ? '<span><i style="background:var(--range)"></i>OB區</span><span>結構標記：swing 高低連線、CHoCH 觸發點、BOS 待確認/失效線、預估限價/停損/停利（setup 成立後改實際值），聚焦 ' + visibleBars.length + ' 根</span>'
+              ? (strat === "smc" ? '<span><i style="background:var(--range)"></i>OB區</span><span>實線＝BOS/進場 · 長虛線＝失效 · 點線＝停損 · 點劃線＝停利，聚焦 ' + visibleBars.length + ' 根</span>'
                                  : '<span><i style="background:var(--range)"></i>前收</span><span>圖已聚焦今日進出場 ' + visibleBars.length + ' 根，進場・停損・停利線與進出場點見圖上標籤</span>')
               : '<span style="font-weight:700">目前無 ' + (strat === "smc" ? "setup（圖上為 swing 結構）" : "跳空訊號") + "，顯示最近 " + visibleBars.length + " 根</span>")) +
           '<span><i style="background:var(--ema20)"></i>EMA20</span>' +
