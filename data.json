@@ -1,68 +1,78 @@
 {
- "updated": "2026-12-24T13:55:32+08:00",
- "date": "2026-12-24",
- "note": "盤後結算(cnyes現股代理)",
+ "updated": "2026-12-28T08:31:19+08:00",
+ "date": "2026-12-28",
+ "note": "盤前候選池",
  "pool_meta": {
   "kind": "day",
-  "version_date": "2026-12-24",
-  "data_through": "2026-12-23",
+  "version_date": "2026-12-28",
+  "data_through": "2026-12-24",
   "window_days": 29,
   "stale": false,
   "stale_reason": null,
   "diff_vs_prev": {
    "added": [
-    "華邦電期貨(2344)",
-    "華通期貨(2313)",
-    "晶豪科期貨(3006)",
-    "台塑期貨(1301)"
+    "南亞期貨(1303)",
+    "敬鵬期貨(2355)",
+    "小型台光電期貨(2383)",
+    "小型環球晶期貨(6488)",
+    "小型技嘉期貨(2376)",
+    "威剛期貨(3260)"
    ],
    "removed": [
-    "小型環球晶期貨(6488)",
-    "日月光投控期貨(3711)",
-    "小型上銀期貨(2049)",
-    "永豐金期貨(2890)"
+    "小型大立光期貨(3008)",
+    "小型聯詠期貨(3034)",
+    "臻鼎-KY期貨(4958)",
+    "晶豪科期貨(3006)",
+    "台塑期貨(1301)",
+    "兆豐金期貨(2886)"
    ]
   },
-  "prev_version_date": "static(2026-12-18)",
+  "prev_version_date": "2026-12-24",
   "requested_date": null,
   "bias_counts": {
-   "long": 4,
-   "short": 20,
+   "long": 5,
+   "short": 19,
    "neutral": 0
   },
   "bias_skew": true,
   "balance_swaps": [
    {
     "in": "啟碁期貨(6285)",
-    "out": "小型環球晶期貨(6488)",
+    "out": "台塑期貨(1301)",
+    "side": "long"
+   },
+   {
+    "in": "小型華碩期貨(2357)",
+    "out": "臻鼎-KY期貨(4958)",
+    "side": "long"
+   },
+   {
+    "in": "威剛期貨(3260)",
+    "out": "小型大立光期貨(3008)",
     "side": "long"
    }
   ],
-  "chip_date": "2026-12-23",
+  "chip_date": "2026-12-24",
   "chip_impact": {
    "in": [
-    "小型聯詠期貨(3034)",
-    "晶豪科期貨(3006)",
-    "台塑期貨(1301)"
+    "第一金期貨(2892)",
+    "小型技嘉期貨(2376)"
    ],
    "out": [
-    "日月光投控期貨(3711)",
-    "永豐金期貨(2890)",
-    "中信金期貨(2891)"
+    "小型大立光期貨(3008)",
+    "臻鼎-KY期貨(4958)"
    ]
   },
   "chip_ranking": "medvol*(1+0.25*chip_score); chip_score=外資同向+1/反向-1+投信同向-1/反向+1",
-  "event_day": [
-   "美國初領失業救濟/美股提早收盤"
-  ]
+  "event_day": []
  },
  "pool": [
   {
    "code": "CCF",
    "name": "聯電期貨",
    "sym": "2303",
-   "medvol": 16902,
-   "atr_tick": 9.8,
+   "medvol": 16855,
+   "atr_tick": 10.0,
    "limdays": 4,
    "bias": "short",
    "chip_score": 2,
@@ -70,119 +80,47 @@
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": -24383.2,
-   "chip_trust_net_lots": 20447.8,
-   "pool_rank_score": 25353.0,
+   "chip_foreign_net_lots": -13936.5,
+   "chip_trust_net_lots": 10619.8,
+   "pool_rank_score": 25282.5,
    "momentum": false,
    "hi10": 90.19999694824219,
    "limitups10": 0,
-   "prev_vol_lots": 72432,
-   "prev_week_high": 90.2,
-   "prev_week_low": 75.3,
-   "day_bars": 18
+   "prev_vol_lots": 57869,
+   "prev_week_high": 88.6,
+   "prev_week_low": 81.3,
+   "day_bars": 0
   },
   {
    "code": "FZF",
    "name": "華邦電期貨",
    "sym": "2344",
-   "medvol": 12409,
-   "atr_tick": 6.2,
-   "limdays": 11,
+   "medvol": 12529,
+   "atr_tick": 6.4,
+   "limdays": 10,
    "bias": "short",
-   "chip_score": 2,
+   "chip_score": 0,
    "chip_parts": {
     "foreign": 1,
-    "trust": 1
+    "trust": -1
    },
-   "chip_foreign_net_lots": -3614.8,
-   "chip_trust_net_lots": 181.7,
-   "pool_rank_score": 18613.5,
+   "chip_foreign_net_lots": -1436.4,
+   "chip_trust_net_lots": -2160.2,
+   "pool_rank_score": 12529.0,
    "momentum": true,
-   "hi10": 116.0,
+   "hi10": 113.0,
    "limitups10": 2,
-   "prev_vol_lots": 51905,
-   "prev_week_high": 113.0,
-   "prev_week_low": 88.8,
-   "day_bars": 18
-  },
-  {
-   "code": "PUF",
-   "name": "小型聯發科期貨",
-   "sym": "2454",
-   "medvol": 13014,
-   "atr_tick": 10.9,
-   "limdays": 5,
-   "bias": "short",
-   "chip_score": 0,
-   "chip_parts": {
-    "foreign": 1,
-    "trust": -1
-   },
-   "chip_foreign_net_lots": -53.6,
-   "chip_trust_net_lots": -638.3,
-   "pool_rank_score": 13014.0,
-   "momentum": false,
-   "hi10": 3900.0,
-   "limitups10": 0,
-   "prev_vol_lots": 8032,
-   "prev_week_high": 3790.0,
-   "prev_week_low": 3165.0,
-   "day_bars": 18
-  },
-  {
-   "code": "DQF",
-   "name": "群創期貨",
-   "sym": "3481",
-   "medvol": 10938,
-   "atr_tick": 9.2,
-   "limdays": 7,
-   "bias": "short",
-   "chip_score": 0,
-   "chip_parts": {
-    "foreign": 1,
-    "trust": -1
-   },
-   "chip_foreign_net_lots": -3727.4,
-   "chip_trust_net_lots": -5.0,
-   "pool_rank_score": 10938.0,
-   "momentum": false,
-   "hi10": 34.650001525878906,
-   "limitups10": 0,
-   "prev_vol_lots": 64101,
-   "prev_week_high": 33.3,
-   "prev_week_low": 27.9,
-   "day_bars": 18
-  },
-  {
-   "code": "CHF",
-   "name": "友達期貨",
-   "sym": "2409",
-   "medvol": 8346,
-   "atr_tick": 7.2,
-   "limdays": 4,
-   "bias": "short",
-   "chip_score": 1,
-   "chip_parts": {
-    "foreign": 1,
-    "trust": 0
-   },
-   "chip_foreign_net_lots": -3253.7,
-   "chip_trust_net_lots": 0.0,
-   "pool_rank_score": 10432.5,
-   "momentum": false,
-   "hi10": 25.049999237060547,
-   "limitups10": 1,
-   "prev_vol_lots": 69296,
-   "prev_week_high": 23.8,
-   "prev_week_low": 19.65,
-   "day_bars": 18
+   "prev_vol_lots": 50501,
+   "prev_week_high": 110.0,
+   "prev_week_low": 97.9,
+   "day_bars": 0
   },
   {
    "code": "FTF",
    "name": "華通期貨",
    "sym": "2313",
-   "medvol": 6085,
-   "atr_tick": 6.7,
+   "medvol": 6092,
+   "atr_tick": 6.5,
    "limdays": 11,
    "bias": "short",
    "chip_score": 2,
@@ -190,40 +128,64 @@
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": -4280.3,
-   "chip_trust_net_lots": 372.0,
-   "pool_rank_score": 9127.5,
+   "chip_foreign_net_lots": -3334.6,
+   "chip_trust_net_lots": 5042.0,
+   "pool_rank_score": 9138.0,
    "momentum": false,
-   "hi10": 228.0,
+   "hi10": 211.5,
    "limitups10": 0,
-   "prev_vol_lots": 40981,
-   "prev_week_high": 201.0,
-   "prev_week_low": 150.5,
-   "day_bars": 18
+   "prev_vol_lots": 55535,
+   "prev_week_high": 195.0,
+   "prev_week_low": 168.0,
+   "day_bars": 0
+  },
+  {
+   "code": "DQF",
+   "name": "群創期貨",
+   "sym": "3481",
+   "medvol": 10693,
+   "atr_tick": 9.1,
+   "limdays": 6,
+   "bias": "short",
+   "chip_score": -1,
+   "chip_parts": {
+    "foreign": -1,
+    "trust": 0
+   },
+   "chip_foreign_net_lots": 2266.2,
+   "chip_trust_net_lots": 0.0,
+   "pool_rank_score": 8019.8,
+   "momentum": false,
+   "hi10": 33.29999923706055,
+   "limitups10": 0,
+   "prev_vol_lots": 59598,
+   "prev_week_high": 32.95,
+   "prev_week_low": 29.9,
+   "day_bars": 0
   },
   {
    "code": "CYF",
    "name": "南亞科期貨",
    "sym": "2408",
    "medvol": 5213,
-   "atr_tick": 10.2,
-   "limdays": 10,
+   "atr_tick": 9.9,
+   "limdays": 9,
    "bias": "short",
    "chip_score": 2,
    "chip_parts": {
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": -10913.4,
-   "chip_trust_net_lots": 7673.3,
+   "chip_foreign_net_lots": -9940.9,
+   "chip_trust_net_lots": 4439.4,
    "pool_rank_score": 7819.5,
    "momentum": false,
-   "hi10": 339.0,
+   "hi10": 322.0,
    "limitups10": 0,
-   "prev_vol_lots": 48710,
-   "prev_week_high": 322.0,
-   "prev_week_low": 260.0,
-   "day_bars": 18
+   "prev_vol_lots": 48396,
+   "prev_week_high": 308.5,
+   "prev_week_low": 263.0,
+   "day_bars": 0
   },
   {
    "code": "QZF",
@@ -235,50 +197,122 @@
    "bias": "short",
    "chip_score": 0,
    "chip_parts": {
-    "foreign": -1,
-    "trust": 1
+    "foreign": 1,
+    "trust": -1
    },
-   "chip_foreign_net_lots": 3818.7,
-   "chip_trust_net_lots": 93.0,
+   "chip_foreign_net_lots": -8632.6,
+   "chip_trust_net_lots": -165.0,
    "pool_rank_score": 7457.0,
    "momentum": false,
-   "hi10": 52.70000076293945,
+   "hi10": 50.79999923706055,
    "limitups10": 0,
-   "prev_vol_lots": 75450,
-   "prev_week_high": 50.8,
-   "prev_week_low": 41.4,
-   "day_bars": 18
+   "prev_vol_lots": 44022,
+   "prev_week_high": 49.9,
+   "prev_week_low": 45.9,
+   "day_bars": 0
+  },
+  {
+   "code": "CHF",
+   "name": "友達期貨",
+   "sym": "2409",
+   "medvol": 8100,
+   "atr_tick": 7.0,
+   "limdays": 3,
+   "bias": "short",
+   "chip_score": -1,
+   "chip_parts": {
+    "foreign": -1,
+    "trust": 0
+   },
+   "chip_foreign_net_lots": 919.9,
+   "chip_trust_net_lots": 0.0,
+   "pool_rank_score": 6075.0,
+   "momentum": false,
+   "hi10": 23.799999237060547,
+   "limitups10": 1,
+   "prev_vol_lots": 78271,
+   "prev_week_high": 23.3,
+   "prev_week_low": 20.8,
+   "day_bars": 0
   },
   {
    "code": "QEF",
    "name": "小型國巨期貨",
    "sym": "2327",
-   "medvol": 12031,
-   "atr_tick": 11.2,
-   "limdays": 7,
+   "medvol": 11912,
+   "atr_tick": 10.9,
+   "limdays": 6,
    "bias": "short",
    "chip_score": -2,
    "chip_parts": {
     "foreign": -1,
     "trust": -1
    },
-   "chip_foreign_net_lots": 236.4,
-   "chip_trust_net_lots": -1534.5,
-   "pool_rank_score": 6015.5,
+   "chip_foreign_net_lots": 1332.4,
+   "chip_trust_net_lots": -1488.1,
+   "pool_rank_score": 5956.0,
    "momentum": false,
-   "hi10": 375.0,
+   "hi10": 363.0,
    "limitups10": 0,
-   "prev_vol_lots": 18708,
-   "prev_week_high": 363.0,
-   "prev_week_low": 301.0,
-   "day_bars": 18
+   "prev_vol_lots": 15618,
+   "prev_week_high": 358.5,
+   "prev_week_low": 315.0,
+   "day_bars": 0
   },
   {
-   "code": "QSF",
-   "name": "小型南電期貨",
-   "sym": "8046",
-   "medvol": 10450,
-   "atr_tick": 12.5,
+   "code": "PUF",
+   "name": "小型聯發科期貨",
+   "sym": "2454",
+   "medvol": 11857,
+   "atr_tick": 10.5,
+   "limdays": 5,
+   "bias": "short",
+   "chip_score": -2,
+   "chip_parts": {
+    "foreign": -1,
+    "trust": -1
+   },
+   "chip_foreign_net_lots": 499.5,
+   "chip_trust_net_lots": -514.3,
+   "pool_rank_score": 5928.5,
+   "momentum": false,
+   "hi10": 3900.0,
+   "limitups10": 0,
+   "prev_vol_lots": 4798,
+   "prev_week_high": 3900.0,
+   "prev_week_low": 3505.0,
+   "day_bars": 0
+  },
+  {
+   "code": "DIF",
+   "name": "旺宏期貨",
+   "sym": "2337",
+   "medvol": 4613,
+   "atr_tick": 9.7,
+   "limdays": 5,
+   "bias": "short",
+   "chip_score": 1,
+   "chip_parts": {
+    "foreign": 1,
+    "trust": 0
+   },
+   "chip_foreign_net_lots": -726.2,
+   "chip_trust_net_lots": 0.0,
+   "pool_rank_score": 5766.2,
+   "momentum": false,
+   "hi10": 64.80000305175781,
+   "limitups10": 0,
+   "prev_vol_lots": 19423,
+   "prev_week_high": 63.9,
+   "prev_week_low": 57.9,
+   "day_bars": 0
+  },
+  {
+   "code": "CAF",
+   "name": "南亞期貨",
+   "sym": "1303",
+   "medvol": 10954,
+   "atr_tick": 8.1,
    "limdays": 11,
    "bias": "short",
    "chip_score": -2,
@@ -286,64 +320,88 @@
     "foreign": -1,
     "trust": -1
    },
-   "chip_foreign_net_lots": 2072.5,
-   "chip_trust_net_lots": -1816.0,
-   "pool_rank_score": 5225.0,
+   "chip_foreign_net_lots": 20219.3,
+   "chip_trust_net_lots": -23699.0,
+   "pool_rank_score": 5477.0,
    "momentum": false,
-   "hi10": 680.0,
-   "limitups10": 0,
-   "prev_vol_lots": 10402,
-   "prev_week_high": 559.0,
-   "prev_week_low": 435.5,
-   "day_bars": 18
+   "hi10": 233.0,
+   "limitups10": 1,
+   "prev_vol_lots": 94673,
+   "prev_week_high": 210.0,
+   "prev_week_low": 175.5,
+   "day_bars": 0
   },
   {
-   "code": "PLF",
-   "name": "合晶期貨",
-   "sym": "6182",
-   "medvol": 4118,
-   "atr_tick": 10.3,
-   "limdays": 7,
+   "code": "QSF",
+   "name": "小型南電期貨",
+   "sym": "8046",
+   "medvol": 10450,
+   "atr_tick": 13.1,
+   "limdays": 10,
+   "bias": "short",
+   "chip_score": -2,
+   "chip_parts": {
+    "foreign": -1,
+    "trust": -1
+   },
+   "chip_foreign_net_lots": 4256.2,
+   "chip_trust_net_lots": -2176.5,
+   "pool_rank_score": 5225.0,
+   "momentum": false,
+   "hi10": 569.0,
+   "limitups10": 0,
+   "prev_vol_lots": 22360,
+   "prev_week_high": 534.0,
+   "prev_week_low": 423.5,
+   "day_bars": 0
+  },
+  {
+   "code": "MBF",
+   "name": "敬鵬期貨",
+   "sym": "2355",
+   "medvol": 3910,
+   "atr_tick": 11.9,
+   "limdays": 11,
    "bias": "short",
    "chip_score": 1,
    "chip_parts": {
     "foreign": 1,
     "trust": 0
    },
-   "chip_foreign_net_lots": -883.7,
+   "chip_foreign_net_lots": -3158.0,
    "chip_trust_net_lots": 0.0,
-   "pool_rank_score": 5147.5,
+   "pool_rank_score": 4887.5,
    "momentum": false,
-   "hi10": 66.9000015258789,
+   "hi10": 65.5,
    "limitups10": 0,
-   "prev_vol_lots": 11693,
-   "prev_week_high": 64.0,
-   "prev_week_low": 49.55,
-   "day_bars": 18
+   "prev_vol_lots": 24082,
+   "prev_week_high": 62.1,
+   "prev_week_low": 56.3,
+   "day_bars": 0
   },
   {
-   "code": "DIF",
-   "name": "旺宏期貨",
-   "sym": "2337",
-   "medvol": 4613,
-   "atr_tick": 10.0,
-   "limdays": 6,
+   "code": "SFF",
+   "name": "小型台光電期貨",
+   "sym": "2383",
+   "medvol": 7869,
+   "atr_tick": 13.9,
+   "limdays": 11,
    "bias": "short",
-   "chip_score": 0,
+   "chip_score": -2,
    "chip_parts": {
-    "foreign": 1,
+    "foreign": -1,
     "trust": -1
    },
-   "chip_foreign_net_lots": -2763.8,
-   "chip_trust_net_lots": -3.0,
-   "pool_rank_score": 4613.0,
+   "chip_foreign_net_lots": 108.5,
+   "chip_trust_net_lots": -120.5,
+   "pool_rank_score": 3934.5,
    "momentum": false,
-   "hi10": 69.5999984741211,
+   "hi10": 4240.0,
    "limitups10": 0,
-   "prev_vol_lots": 20207,
-   "prev_week_high": 64.8,
-   "prev_week_low": 53.1,
-   "day_bars": 18
+   "prev_vol_lots": 3255,
+   "prev_week_high": 3920.0,
+   "prev_week_low": 3085.0,
+   "day_bars": 0
   },
   {
    "code": "HSF",
@@ -358,47 +416,47 @@
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": 24480.4,
-   "chip_trust_net_lots": -27075.6,
+   "chip_foreign_net_lots": 20475.3,
+   "chip_trust_net_lots": -28716.0,
    "pool_rank_score": 3880.5,
    "momentum": false,
    "hi10": 48.95000076293945,
    "limitups10": 0,
-   "prev_vol_lots": 42111,
-   "prev_week_high": 46.4,
-   "prev_week_low": 42.15,
-   "day_bars": 18
+   "prev_vol_lots": 42659,
+   "prev_week_high": 48.95,
+   "prev_week_low": 44.5,
+   "day_bars": 0
   },
   {
-   "code": "OLF",
-   "name": "小型大立光期貨",
-   "sym": "3008",
-   "medvol": 3654,
-   "atr_tick": 13.3,
-   "limdays": 5,
+   "code": "UHF",
+   "name": "小型奇鋐期貨",
+   "sym": "3017",
+   "medvol": 3538,
+   "atr_tick": 8.7,
+   "limdays": 9,
    "bias": "short",
    "chip_score": 0,
    "chip_parts": {
-    "foreign": 1,
-    "trust": -1
+    "foreign": -1,
+    "trust": 1
    },
-   "chip_foreign_net_lots": -19.1,
-   "chip_trust_net_lots": -15.6,
-   "pool_rank_score": 3654.0,
+   "chip_foreign_net_lots": 546.6,
+   "chip_trust_net_lots": 61.0,
+   "pool_rank_score": 3538.0,
    "momentum": false,
-   "hi10": 4495.0,
-   "limitups10": 0,
-   "prev_vol_lots": 1174,
-   "prev_week_high": 4455.0,
-   "prev_week_low": 3650.0,
-   "day_bars": 18
+   "hi10": 2695.0,
+   "limitups10": 1,
+   "prev_vol_lots": 3034,
+   "prev_week_high": 2575.0,
+   "prev_week_low": 2115.0,
+   "day_bars": 0
   },
   {
    "code": "QGF",
    "name": "小型瑞昱期貨",
    "sym": "2379",
-   "medvol": 2242,
-   "atr_tick": 8.4,
+   "medvol": 2263,
+   "atr_tick": 8.3,
    "limdays": 3,
    "bias": "long",
    "chip_score": 2,
@@ -406,47 +464,71 @@
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": 3090.4,
-   "chip_trust_net_lots": -810.0,
-   "pool_rank_score": 3363.0,
+   "chip_foreign_net_lots": 2058.9,
+   "chip_trust_net_lots": -1655.0,
+   "pool_rank_score": 3394.5,
    "momentum": true,
    "hi10": 867.0,
    "limitups10": 2,
-   "prev_vol_lots": 11587,
-   "prev_week_high": 745.0,
-   "prev_week_low": 607.0,
-   "day_bars": 18
+   "prev_vol_lots": 7227,
+   "prev_week_high": 867.0,
+   "prev_week_low": 717.0,
+   "day_bars": 0
   },
   {
-   "code": "QRF",
-   "name": "小型華碩期貨",
-   "sym": "2357",
-   "medvol": 1521,
-   "atr_tick": 8.1,
-   "limdays": 2,
-   "bias": "long",
-   "chip_score": 2,
+   "code": "PLF",
+   "name": "合晶期貨",
+   "sym": "6182",
+   "medvol": 4118,
+   "atr_tick": 10.2,
+   "limdays": 6,
+   "bias": "short",
+   "chip_score": -1,
    "chip_parts": {
-    "foreign": 1,
-    "trust": 1
+    "foreign": -1,
+    "trust": 0
    },
-   "chip_foreign_net_lots": 227.6,
-   "chip_trust_net_lots": -7.2,
-   "pool_rank_score": 2281.5,
+   "chip_foreign_net_lots": 137.2,
+   "chip_trust_net_lots": 0.0,
+   "pool_rank_score": 3088.5,
    "momentum": false,
-   "hi10": 821.0,
+   "hi10": 64.4000015258789,
    "limitups10": 0,
-   "prev_vol_lots": 2361,
-   "prev_week_high": 805.0,
-   "prev_week_low": 700.0,
-   "day_bars": 18
+   "prev_vol_lots": 8093,
+   "prev_week_high": 64.4,
+   "prev_week_low": 55.0,
+   "day_bars": 0
+  },
+  {
+   "code": "PBF",
+   "name": "小型環球晶期貨",
+   "sym": "6488",
+   "medvol": 3817,
+   "atr_tick": 10.5,
+   "limdays": 9,
+   "bias": "short",
+   "chip_score": -1,
+   "chip_parts": {
+    "foreign": -1,
+    "trust": 0
+   },
+   "chip_foreign_net_lots": 109.0,
+   "chip_trust_net_lots": 0.0,
+   "pool_rank_score": 2862.8,
+   "momentum": false,
+   "hi10": 583.0,
+   "limitups10": 0,
+   "prev_vol_lots": 2983,
+   "prev_week_high": 583.0,
+   "prev_week_low": 515.0,
+   "day_bars": 0
   },
   {
    "code": "DPF",
    "name": "第一金期貨",
    "sym": "2892",
    "medvol": 1921,
-   "atr_tick": 6.5,
+   "atr_tick": 6.3,
    "limdays": 1,
    "bias": "short",
    "chip_score": 0,
@@ -454,167 +536,47 @@
     "foreign": 1,
     "trust": -1
    },
-   "chip_foreign_net_lots": -1721.8,
-   "chip_trust_net_lots": -84.1,
+   "chip_foreign_net_lots": -3944.4,
+   "chip_trust_net_lots": -2075.1,
    "pool_rank_score": 1921.0,
    "momentum": false,
-   "hi10": 36.75,
+   "hi10": 36.45000076293945,
    "limitups10": 0,
-   "prev_vol_lots": 16806,
-   "prev_week_high": 36.45,
-   "prev_week_low": 32.85,
-   "day_bars": 18
+   "prev_vol_lots": 18449,
+   "prev_week_high": 34.9,
+   "prev_week_low": 32.05,
+   "day_bars": 0
   },
   {
-   "code": "UHF",
-   "name": "小型奇鋐期貨",
-   "sym": "3017",
-   "medvol": 3440,
-   "atr_tick": 8.8,
-   "limdays": 8,
-   "bias": "short",
-   "chip_score": -2,
-   "chip_parts": {
-    "foreign": -1,
-    "trust": -1
-   },
-   "chip_foreign_net_lots": 627.9,
-   "chip_trust_net_lots": -512.9,
-   "pool_rank_score": 1720.0,
-   "momentum": false,
-   "hi10": 2705.0,
-   "limitups10": 0,
-   "prev_vol_lots": 2509,
-   "prev_week_high": 2695.0,
-   "prev_week_low": 2040.0,
-   "day_bars": 18
-  },
-  {
-   "code": "QHF",
-   "name": "小型聯詠期貨",
-   "sym": "3034",
-   "medvol": 1128,
-   "atr_tick": 7.7,
-   "limdays": 1,
+   "code": "SLF",
+   "name": "小型技嘉期貨",
+   "sym": "2376",
+   "medvol": 1252,
+   "atr_tick": 6.2,
+   "limdays": 3,
    "bias": "short",
    "chip_score": 2,
    "chip_parts": {
     "foreign": 1,
     "trust": 1
    },
-   "chip_foreign_net_lots": -130.7,
-   "chip_trust_net_lots": 88.0,
-   "pool_rank_score": 1692.0,
+   "chip_foreign_net_lots": -811.0,
+   "chip_trust_net_lots": 2011.0,
+   "pool_rank_score": 1878.0,
    "momentum": false,
-   "hi10": 462.0,
+   "hi10": 246.0,
    "limitups10": 0,
-   "prev_vol_lots": 1487,
-   "prev_week_high": 449.0,
-   "prev_week_low": 415.5,
-   "day_bars": 18
-  },
-  {
-   "code": "LUF",
-   "name": "臻鼎-KY期貨",
-   "sym": "4958",
-   "medvol": 3330,
-   "atr_tick": 11.3,
-   "limdays": 10,
-   "bias": "short",
-   "chip_score": -2,
-   "chip_parts": {
-    "foreign": -1,
-    "trust": -1
-   },
-   "chip_foreign_net_lots": 3586.1,
-   "chip_trust_net_lots": -1095.7,
-   "pool_rank_score": 1665.0,
-   "momentum": false,
-   "hi10": 373.0,
-   "limitups10": 0,
-   "prev_vol_lots": 16856,
-   "prev_week_high": 321.0,
-   "prev_week_low": 244.0,
-   "day_bars": 18
-  },
-  {
-   "code": "IIF",
-   "name": "晶豪科期貨",
-   "sym": "3006",
-   "medvol": 1182,
-   "atr_tick": 6.1,
-   "limdays": 9,
-   "bias": "short",
-   "chip_score": 1,
-   "chip_parts": {
-    "foreign": 1,
-    "trust": 0
-   },
-   "chip_foreign_net_lots": -531.9,
-   "chip_trust_net_lots": 0.0,
-   "pool_rank_score": 1477.5,
-   "momentum": false,
-   "hi10": 211.0,
-   "limitups10": 1,
-   "prev_vol_lots": 5345,
-   "prev_week_high": 198.5,
-   "prev_week_low": 161.0,
-   "day_bars": 18
-  },
-  {
-   "code": "CFF",
-   "name": "台塑期貨",
-   "sym": "1301",
-   "medvol": 1458,
-   "atr_tick": 6.5,
-   "limdays": 2,
-   "bias": "short",
-   "chip_score": 0,
-   "chip_parts": {
-    "foreign": -1,
-    "trust": 1
-   },
-   "chip_foreign_net_lots": 213.7,
-   "chip_trust_net_lots": 63.9,
-   "pool_rank_score": 1458.0,
-   "momentum": false,
-   "hi10": 61.599998474121094,
-   "limitups10": 0,
-   "prev_vol_lots": 15196,
-   "prev_week_high": 59.0,
-   "prev_week_low": 50.5,
-   "day_bars": 18
-  },
-  {
-   "code": "CLF",
-   "name": "兆豐金期貨",
-   "sym": "2886",
-   "medvol": 2612,
-   "atr_tick": 6.8,
-   "limdays": 3,
-   "bias": "short",
-   "chip_score": -2,
-   "chip_parts": {
-    "foreign": -1,
-    "trust": -1
-   },
-   "chip_foreign_net_lots": 95045.8,
-   "chip_trust_net_lots": -104637.8,
-   "pool_rank_score": 1306.0,
-   "momentum": false,
-   "hi10": 47.900001525878906,
-   "limitups10": 0,
-   "prev_vol_lots": 144086,
-   "prev_week_high": 47.9,
-   "prev_week_low": 44.75,
-   "day_bars": 18
+   "prev_vol_lots": 11727,
+   "prev_week_high": 246.0,
+   "prev_week_low": 235.0,
+   "day_bars": 0
   },
   {
    "code": "KGF",
    "name": "啟碁期貨",
    "sym": "6285",
-   "medvol": 1582,
-   "atr_tick": 6.7,
+   "medvol": 1601,
+   "atr_tick": 6.9,
    "limdays": 11,
    "bias": "long",
    "chip_score": -2,
@@ -622,434 +584,67 @@
     "foreign": -1,
     "trust": -1
    },
-   "chip_foreign_net_lots": -271.6,
-   "chip_trust_net_lots": 3923.0,
-   "pool_rank_score": 791.0,
+   "chip_foreign_net_lots": -1713.1,
+   "chip_trust_net_lots": 1488.0,
+   "pool_rank_score": 800.5,
    "momentum": true,
    "hi10": 301.0,
    "limitups10": 3,
-   "prev_vol_lots": 69051,
-   "prev_week_high": 265.0,
-   "prev_week_low": 196.5,
-   "day_bars": 18
-  }
- ],
- "signals": [
-  {
-   "code": "PUF",
-   "name": "小型聯發科期貨",
-   "sym": "2454",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "11:00",
-   "entry_time": "11:15",
-   "entry": 3545.0,
-   "stop": 3584.21,
-   "target": 3474.43,
-   "atr": 39.21,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 3535.0,
-   "r": 0.26,
-   "atr_tick": 10.9,
-   "prev_week_high": 3790.0,
-   "prev_week_low": 3165.0,
-   "big_tf_aligned": false,
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
-   "code": "HSF",
-   "name": "長榮航期貨",
-   "sym": "2618",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "09:45",
-   "entry_time": "10:00",
-   "entry": 45.65,
-   "stop": 46.07,
-   "target": 44.89,
-   "atr": 0.42,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 45.6,
-   "r": 0.12,
-   "atr_tick": 7.8,
-   "prev_week_high": 46.4,
-   "prev_week_low": 42.15,
-   "big_tf_aligned": false,
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "HSF",
-   "name": "長榮航期貨",
-   "sym": "2618",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:54",
-   "entry_time": "09:55",
-   "entry": 45.8,
-   "stop": 46.21,
-   "target": 45.06,
-   "atr": 0.41,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 45.5,
-   "r": 0.72,
-   "atr_tick": 7.8,
-   "prev_week_high": 46.4,
-   "prev_week_low": 42.15,
-   "big_tf_aligned": false,
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "OLF",
-   "name": "小型大立光期貨",
-   "sym": "3008",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "10:15",
-   "entry_time": "10:30",
-   "entry": 3885.0,
-   "stop": 3938.31,
-   "target": 3789.04,
-   "atr": 53.31,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 3870.0,
-   "r": 0.28,
-   "atr_tick": 13.3,
-   "prev_week_high": 4455.0,
-   "prev_week_low": 3650.0,
-   "big_tf_aligned": false,
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
-   "code": "OLF",
-   "name": "小型大立光期貨",
-   "sym": "3008",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:18",
-   "entry_time": "10:19",
-   "entry": 3875.0,
-   "stop": 3928.95,
-   "target": 3777.88,
-   "atr": 53.95,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 3865.0,
-   "r": 0.19,
-   "atr_tick": 13.3,
-   "prev_week_high": 4455.0,
-   "prev_week_low": 3650.0,
-   "big_tf_aligned": false,
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 3875.0,
-   "deviation_atr": -0.0,
-   "no_chase": false,
-   "notify_time": "10:20:00",
-   "no_chase_r": 0.19
+   "prev_vol_lots": 43206,
+   "prev_week_high": 301.0,
+   "prev_week_low": 266.5,
+   "day_bars": 0
   },
   {
    "code": "QRF",
    "name": "小型華碩期貨",
    "sym": "2357",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:20",
-   "entry_time": "10:21",
-   "entry": 778.0,
-   "stop": 783.6,
-   "target": 767.92,
-   "atr": 5.6,
-   "status": "stop",
-   "exit_time": "12:24",
-   "exit_price": 783.6,
-   "r": -1.0,
-   "atr_tick": 8.1,
-   "prev_week_high": 805.0,
-   "prev_week_low": 700.0,
-   "big_tf_aligned": false,
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
+   "medvol": 1510,
+   "atr_tick": 8.4,
+   "limdays": 2,
+   "bias": "long",
+   "chip_score": -2,
+   "chip_parts": {
     "foreign": -1,
     "trust": -1
    },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": -1.0
+   "chip_foreign_net_lots": -173.3,
+   "chip_trust_net_lots": 375.5,
+   "pool_rank_score": 755.0,
+   "momentum": false,
+   "hi10": 821.0,
+   "limitups10": 0,
+   "prev_vol_lots": 1824,
+   "prev_week_high": 821.0,
+   "prev_week_low": 775.0,
+   "day_bars": 0
   },
   {
-   "code": "DPF",
-   "name": "第一金期貨",
-   "sym": "2892",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "09:30",
-   "entry_time": "09:45",
-   "entry": 32.25,
-   "stop": 32.48,
-   "target": 31.84,
-   "atr": 0.23,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 32.3,
-   "r": -0.22,
-   "atr_tick": 6.5,
-   "prev_week_high": 36.45,
-   "prev_week_low": 32.85,
-   "big_tf_aligned": true,
-   "composite_score": 1,
-   "composite_parts": {
-    "big_tf": 1,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "DPF",
-   "name": "第一金期貨",
-   "sym": "2892",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "09:32",
-   "entry_time": "09:33",
-   "entry": 32.25,
-   "stop": 32.47,
-   "target": 31.85,
-   "atr": 0.22,
-   "status": "time",
-   "exit_time": "13:15",
-   "exit_price": 32.3,
-   "r": -0.22,
-   "atr_tick": 6.5,
-   "prev_week_high": 36.45,
-   "prev_week_low": 32.85,
-   "big_tf_aligned": true,
-   "composite_score": 1,
-   "composite_parts": {
-    "big_tf": 1,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "CFF",
-   "name": "台塑期貨",
-   "sym": "1301",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:19",
-   "entry_time": "10:20",
-   "entry": 58.2,
-   "stop": 58.71,
-   "target": 57.28,
-   "atr": 0.51,
-   "status": "stop",
-   "exit_time": "10:46",
-   "exit_price": 58.71,
-   "r": -1.0,
-   "atr_tick": 6.5,
-   "prev_week_high": 59.0,
-   "prev_week_low": 50.5,
-   "big_tf_aligned": false,
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": 1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "CLF",
-   "name": "兆豐金期貨",
-   "sym": "2886",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "10:30",
-   "entry_time": "10:45",
-   "entry": 41.95,
-   "stop": 42.32,
-   "target": 41.29,
-   "atr": 0.37,
-   "status": "stop",
-   "exit_time": "10:45",
-   "exit_price": 42.32,
-   "r": -1.0,
-   "atr_tick": 6.8,
-   "prev_week_high": 47.9,
-   "prev_week_low": 44.75,
-   "big_tf_aligned": true,
-   "composite_score": -1,
-   "composite_parts": {
-    "big_tf": 1,
-    "gap_chase": 0,
+   "code": "NDF",
+   "name": "威剛期貨",
+   "sym": "3260",
+   "medvol": 1008,
+   "atr_tick": 7.3,
+   "limdays": 4,
+   "bias": "long",
+   "chip_score": -2,
+   "chip_parts": {
     "foreign": -1,
     "trust": -1
    },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "CLF",
-   "name": "兆豐金期貨",
-   "sym": "2886",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:36",
-   "entry_time": "10:37",
-   "entry": 41.95,
-   "stop": 42.33,
-   "target": 41.27,
-   "atr": 0.38,
-   "status": "stop",
-   "exit_time": "10:51",
-   "exit_price": 42.33,
-   "r": -1.0,
-   "atr_tick": 6.8,
-   "prev_week_high": 47.9,
-   "prev_week_low": 44.75,
-   "big_tf_aligned": true,
-   "composite_score": -1,
-   "composite_parts": {
-    "big_tf": 1,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [
-    "美國初領失業救濟/美股提早收盤"
-   ],
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
+   "chip_foreign_net_lots": -1116.4,
+   "chip_trust_net_lots": 2936.3,
+   "pool_rank_score": 504.0,
+   "momentum": false,
+   "hi10": 348.0,
+   "limitups10": 1,
+   "prev_vol_lots": 11966,
+   "prev_week_high": 348.0,
+   "prev_week_low": 306.0,
+   "day_bars": 0
   }
  ],
+ "signals": [],
  "history": [
   {
    "date": "2026-12-21",
@@ -5097,6 +4692,12 @@
     }
    ],
    "pool_version": "2026-12-24"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "forward",
+   "signals": [],
+   "pool_version": "2026-12-28"
   }
  ],
  "stats": {
@@ -5208,12 +4809,12 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 1,
-    "settled": 1,
-    "avg_deviation_atr": 0.0,
+    "recorded": 0,
+    "settled": 0,
+    "avg_deviation_atr": null,
     "over_threshold": 0,
-    "total_r": 0.19,
-    "no_chase_total_r": 0.19
+    "total_r": 0,
+    "no_chase_total_r": 0
    },
    "cumulative": {
     "recorded": 11,
@@ -5251,9 +4852,73 @@
      "avg_r": null,
      "losses": 0,
      "open": 0
+    },
+    "2026-12-28": {
+     "trades": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "losses": 0,
+     "open": 0
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
+  },
+  "AOR": {
+   "start_date": "2026-12-28",
+   "today": {
+    "trades": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "losses": 0,
+    "open": 0
+   },
+   "cumulative": {
+    "trades": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "losses": 0,
+    "open": 0
+   },
+   "fut_today": {
+    "trades": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "losses": 0,
+    "open": 0
+   },
+   "fut_cumulative": {
+    "trades": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "losses": 0,
+    "open": 0
+   },
+   "daily": {
+    "2026-12-28": {
+     "trades": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "losses": 0,
+     "open": 0
+    }
+   },
+   "fut_daily": {
+    "2026-12-28": {
+     "trades": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "losses": 0,
+     "open": 0
+    }
+   },
+   "note": "並行組：HYB且A組且大盤OR同向（加權15分K前兩根區間，訊號當下收盤站上/跌破區間），只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：股期口徑126筆 R+0.274 vs 現行A+B EMA +0.118（review_2026-12-24，同批挑選高估）。2026-12-28起記錄。"
   },
   "FUT": {
    "ORB": {
@@ -5383,6 +5048,14 @@
       "avg_r": null,
       "losses": 0,
       "open": 0
+     },
+     "2026-12-28": {
+      "trades": 0,
+      "wins": 0,
+      "total_r": 0,
+      "avg_r": null,
+      "losses": 0,
+      "open": 0
      }
     }
    },
@@ -5392,7 +5065,8 @@
     "2026-12-23"
    ],
    "pending_dates": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "note": "股期口徑：訊號判定維持現股代理（規則/推播不變），盤後以期交所逐筆股期真價重算進場/停損/停利/R（毛R，未扣成本，與現股前向同口徑）。現股代理高估主推期望約一倍（回測股期R+0.118 vs 代理+0.229），績效判讀以股期口徑為準；逐筆未公布日期待補算。"
   }
