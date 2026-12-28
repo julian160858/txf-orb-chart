@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:16:12+08:00",
+ "updated": "2026-12-28T10:24:11+08:00",
  "date": "2026-12-28",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -1084,10 +1084,10 @@
    "stop": 832.24,
    "target": 862.37,
    "atr": 10.76,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:23",
+   "exit_price": 862.37,
+   "r": 1.8,
    "atr_tick": 8.3,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
@@ -5668,10 +5668,10 @@
      "stop": 832.24,
      "target": 862.37,
      "atr": 10.76,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:23",
+     "exit_price": 862.37,
+     "r": 1.8,
      "atr_tick": 8.3,
      "prev_week_high": 867.0,
      "prev_week_low": 717.0,
@@ -5793,16 +5793,16 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 63,
-    "wins": 29,
-    "total_r": 9.45,
-    "avg_r": 0.15
+    "trades": 64,
+    "wins": 30,
+    "total_r": 11.25,
+    "avg_r": 0.176
    },
    "A": {
-    "trades": 41,
-    "wins": 20,
-    "total_r": 10.15,
-    "avg_r": 0.248
+    "trades": 42,
+    "wins": 21,
+    "total_r": 11.95,
+    "avg_r": 0.285
    },
    "B": {
     "trades": 41,
@@ -5848,10 +5848,10 @@
      "avg_r": -0.435
     },
     "not_aligned": {
-     "trades": 49,
-     "wins": 26,
-     "total_r": 15.54,
-     "avg_r": 0.317
+     "trades": 50,
+     "wins": 27,
+     "total_r": 17.34,
+     "avg_r": 0.347
     }
    },
    "MOM": {
@@ -5893,20 +5893,20 @@
   "HYP": {
    "start_date": "2026-12-24",
    "today": {
-    "trades": 3,
-    "wins": 0,
-    "total_r": -3.0,
-    "avg_r": -1.0,
+    "trades": 4,
+    "wins": 1,
+    "total_r": -1.2,
+    "avg_r": -0.3,
     "losses": 3,
-    "open": 1
+    "open": 0
    },
    "cumulative": {
-    "trades": 3,
-    "wins": 0,
-    "total_r": -3.0,
-    "avg_r": -1.0,
+    "trades": 4,
+    "wins": 1,
+    "total_r": -1.2,
+    "avg_r": -0.3,
     "losses": 3,
-    "open": 1
+    "open": 0
    },
    "daily": {
     "2026-12-24": {
@@ -5918,12 +5918,12 @@
      "open": 0
     },
     "2026-12-28": {
-     "trades": 3,
-     "wins": 0,
-     "total_r": -3.0,
-     "avg_r": -1.0,
+     "trades": 4,
+     "wins": 1,
+     "total_r": -1.2,
+     "avg_r": -0.3,
      "losses": 3,
-     "open": 1
+     "open": 0
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
