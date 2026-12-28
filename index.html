@@ -2009,7 +2009,8 @@
             return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);return e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'—';})()+'</td></tr>';
           }).join('')||'<tr><td colspan="13">'+(strat!=='orb'&&src==='forward'?stratName[strat]+'前向尚無紀錄（2026-12-28 起並行記錄），點「合併」可看回測紀錄':'此篩選無紀錄')+'</td></tr>';
         }
-        fetch('txf_history.json').then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});
+        function loadHist(){fetch('txf_history.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){if(!data)document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});}
+        loadHist();setInterval(loadHist,60000);
         // 首屏 SMC 卡（與 ORB 並列）：掛單/持倉/無訊號，每 60 秒更新
         function renderSmcLive(){
           fetch('smc_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
