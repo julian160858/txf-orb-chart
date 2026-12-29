@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:43:32+08:00",
+ "updated": "2026-12-29T10:47:01+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -74,7 +74,7 @@
    "prev_vol_lots": 5302,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "FTF",
@@ -98,7 +98,7 @@
    "prev_vol_lots": 28862,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CCF",
@@ -122,7 +122,7 @@
    "prev_vol_lots": 35475,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "DIF",
@@ -146,7 +146,7 @@
    "prev_vol_lots": 11405,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "FZF",
@@ -170,7 +170,7 @@
    "prev_vol_lots": 44009,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "PBF",
@@ -194,7 +194,7 @@
    "prev_vol_lots": 8788,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CAF",
@@ -218,7 +218,7 @@
    "prev_vol_lots": 49048,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QSF",
@@ -242,7 +242,7 @@
    "prev_vol_lots": 10161,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QEF",
@@ -266,7 +266,7 @@
    "prev_vol_lots": 17290,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "OLF",
@@ -290,7 +290,7 @@
    "prev_vol_lots": 1584,
    "prev_week_high": 4305.0,
    "prev_week_low": 3830.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "DQF",
@@ -314,7 +314,7 @@
    "prev_vol_lots": 44543,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 7
+   "day_bars": 0
   },
   {
    "code": "CHF",
@@ -338,7 +338,7 @@
    "prev_vol_lots": 48444,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "SFF",
@@ -362,7 +362,7 @@
    "prev_vol_lots": 2927,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "HSF",
@@ -386,7 +386,7 @@
    "prev_vol_lots": 28127,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QZF",
@@ -410,7 +410,7 @@
    "prev_vol_lots": 34161,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "UHF",
@@ -434,7 +434,7 @@
    "prev_vol_lots": 4172,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QGF",
@@ -458,7 +458,7 @@
    "prev_vol_lots": 11732,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "PLF",
@@ -482,7 +482,7 @@
    "prev_vol_lots": 9953,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "OZF",
@@ -506,7 +506,7 @@
    "prev_vol_lots": 13463,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "MBF",
@@ -530,7 +530,7 @@
    "prev_vol_lots": 19560,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 7
+   "day_bars": 0
   },
   {
    "code": "CYF",
@@ -554,7 +554,7 @@
    "prev_vol_lots": 23218,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "KGF",
@@ -578,7 +578,7 @@
    "prev_vol_lots": 25378,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QRF",
@@ -602,7 +602,7 @@
    "prev_vol_lots": 1540,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "NDF",
@@ -626,7 +626,7 @@
    "prev_vol_lots": 8400,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 7
+   "day_bars": 8
   }
  ],
  "signals": [
@@ -659,10 +659,9 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
-    "BASE",
-    "B"
+    "BASE"
    ]
   },
   {
@@ -694,10 +693,9 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
-    "BASE",
-    "B"
+    "BASE"
    ]
   },
   {
@@ -729,12 +727,10 @@
    },
    "event_day": [],
    "market_or_aligned": true,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
+    "A"
    ]
   },
   {
@@ -766,18 +762,11 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 495.0,
-   "deviation_atr": 0.0,
-   "no_chase": false,
-   "notify_time": "10:28:28",
-   "no_chase_r": null
+    "A"
+   ]
   },
   {
    "code": "QEF",
@@ -808,18 +797,11 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 342.0,
-   "deviation_atr": -0.33,
-   "no_chase": false,
-   "notify_time": "09:58:28",
-   "no_chase_r": null
+    "A"
+   ]
   },
   {
    "code": "OLF",
@@ -850,18 +832,11 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 4335.0,
-   "deviation_atr": 0.0,
-   "no_chase": false,
-   "notify_time": "09:52:28",
-   "no_chase_r": -1.0
+    "A"
+   ]
   },
   {
    "code": "SFF",
@@ -892,18 +867,11 @@
    },
    "event_day": [],
    "market_or_aligned": true,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 3470.0,
-   "deviation_atr": 0.0,
-   "no_chase": false,
-   "notify_time": "10:38:28",
-   "no_chase_r": null
+    "A"
+   ]
   },
   {
    "code": "UHF",
@@ -934,12 +902,10 @@
    },
    "event_day": [],
    "market_or_aligned": true,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
+    "A"
    ]
   },
   {
@@ -971,18 +937,11 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": 1.8
+    "A"
+   ]
   },
   {
    "code": "QGF",
@@ -1013,12 +972,10 @@
    },
    "event_day": [],
    "market_or_aligned": true,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
+    "A"
    ]
   },
   {
@@ -1084,18 +1041,11 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
     "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": null,
-   "deviation_atr": null,
-   "no_chase": null,
-   "notify_time": null,
-   "no_chase_r": null
+    "A"
+   ]
   },
   {
    "code": "KGF",
@@ -1126,9 +1076,10 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": false,
+   "market_aligned": true,
    "groups": [
-    "BASE"
+    "BASE",
+    "B"
    ]
   },
   {
@@ -1160,10 +1111,9 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
-    "BASE",
-    "B"
+    "BASE"
    ]
   },
   {
@@ -1195,10 +1145,9 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": true,
+   "market_aligned": false,
    "groups": [
-    "BASE",
-    "B"
+    "BASE"
    ]
   }
  ],
@@ -6353,10 +6302,9 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
-      "BASE",
-      "B"
+      "BASE"
      ]
     },
     {
@@ -6388,10 +6336,9 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
-      "BASE",
-      "B"
+      "BASE"
      ]
     },
     {
@@ -6423,12 +6370,10 @@
      },
      "event_day": [],
      "market_or_aligned": true,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
+      "A"
      ]
     },
     {
@@ -6460,18 +6405,11 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 495.0,
-     "deviation_atr": 0.0,
-     "no_chase": false,
-     "notify_time": "10:28:28",
-     "no_chase_r": null
+      "A"
+     ]
     },
     {
      "code": "QEF",
@@ -6502,18 +6440,11 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 342.0,
-     "deviation_atr": -0.33,
-     "no_chase": false,
-     "notify_time": "09:58:28",
-     "no_chase_r": null
+      "A"
+     ]
     },
     {
      "code": "OLF",
@@ -6544,18 +6475,11 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 4335.0,
-     "deviation_atr": 0.0,
-     "no_chase": false,
-     "notify_time": "09:52:28",
-     "no_chase_r": -1.0
+      "A"
+     ]
     },
     {
      "code": "SFF",
@@ -6586,18 +6510,11 @@
      },
      "event_day": [],
      "market_or_aligned": true,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 3470.0,
-     "deviation_atr": 0.0,
-     "no_chase": false,
-     "notify_time": "10:38:28",
-     "no_chase_r": null
+      "A"
+     ]
     },
     {
      "code": "UHF",
@@ -6628,12 +6545,10 @@
      },
      "event_day": [],
      "market_or_aligned": true,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
+      "A"
      ]
     },
     {
@@ -6665,18 +6580,11 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": null,
-     "deviation_atr": null,
-     "no_chase": null,
-     "notify_time": null,
-     "no_chase_r": 1.8
+      "A"
+     ]
     },
     {
      "code": "QGF",
@@ -6707,12 +6615,10 @@
      },
      "event_day": [],
      "market_or_aligned": true,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
+      "A"
      ]
     },
     {
@@ -6778,18 +6684,11 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
       "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": null,
-     "deviation_atr": null,
-     "no_chase": null,
-     "notify_time": null,
-     "no_chase_r": null
+      "A"
+     ]
     },
     {
      "code": "KGF",
@@ -6820,9 +6719,10 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": false,
+     "market_aligned": true,
      "groups": [
-      "BASE"
+      "BASE",
+      "B"
      ]
     },
     {
@@ -6854,10 +6754,9 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
-      "BASE",
-      "B"
+      "BASE"
      ]
     },
     {
@@ -6889,10 +6788,9 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": true,
+     "market_aligned": false,
      "groups": [
-      "BASE",
-      "B"
+      "BASE"
      ]
     }
    ],
@@ -6914,10 +6812,10 @@
     "avg_r": 0.452
    },
    "B": {
-    "trades": 25,
+    "trades": 24,
     "wins": 10,
-    "total_r": -3.24,
-    "avg_r": -0.13
+    "total_r": -2.24,
+    "avg_r": -0.093
    },
    "AB": {
     "trades": 17,
@@ -6940,16 +6838,16 @@
     "avg_r": 0.261
    },
    "B": {
-    "trades": 44,
-    "wins": 11,
-    "total_r": -17.52,
-    "avg_r": -0.398
+    "trades": 41,
+    "wins": 10,
+    "total_r": -17.32,
+    "avg_r": -0.422
    },
    "AB": {
-    "trades": 30,
-    "wins": 8,
-    "total_r": -10.55,
-    "avg_r": -0.352
+    "trades": 28,
+    "wins": 7,
+    "total_r": -11.35,
+    "avg_r": -0.405
    }
   },
   "MOM": {
@@ -7008,20 +6906,20 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 4,
-    "settled": 1,
-    "avg_deviation_atr": -0.083,
+    "recorded": 0,
+    "settled": 0,
+    "avg_deviation_atr": null,
     "over_threshold": 0,
-    "total_r": -1.0,
-    "no_chase_total_r": -1.0
+    "total_r": 0,
+    "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 17,
-    "settled": 14,
-    "avg_deviation_atr": 0.127,
+    "recorded": 13,
+    "settled": 13,
+    "avg_deviation_atr": 0.191,
     "over_threshold": 3,
-    "total_r": -10.01,
-    "no_chase_total_r": -7.01
+    "total_r": -9.01,
+    "no_chase_total_r": -6.01
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
