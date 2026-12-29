@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:15:32+08:00",
+ "updated": "2026-12-29T10:17:32+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -290,7 +290,7 @@
    "prev_vol_lots": 1584,
    "prev_week_high": 4305.0,
    "prev_week_low": 3830.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DQF",
@@ -362,7 +362,7 @@
    "prev_vol_lots": 2927,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "HSF",
@@ -1022,6 +1022,41 @@
    "stop": 793.26,
    "target": 809.34,
    "atr": 5.74,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.7,
+   "prev_week_high": 821.0,
+   "prev_week_low": 775.0,
+   "big_tf_aligned": false,
+   "composite_score": -3,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": -1,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:16",
+   "entry_time": "10:17",
+   "entry": 802.0,
+   "stop": 796.5,
+   "target": 811.91,
+   "atr": 5.5,
    "status": "open",
    "exit_time": null,
    "exit_price": null,
@@ -6560,6 +6595,41 @@
      "stop": 793.26,
      "target": 809.34,
      "atr": 5.74,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.7,
+     "prev_week_high": 821.0,
+     "prev_week_low": 775.0,
+     "big_tf_aligned": false,
+     "composite_score": -3,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": -1,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:16",
+     "entry_time": "10:17",
+     "entry": 802.0,
+     "stop": 796.5,
+     "target": 811.91,
+     "atr": 5.5,
      "status": "open",
      "exit_time": null,
      "exit_price": null,
