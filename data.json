@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T08:30:40+08:00",
+ "updated": "2026-12-29T09:32:34+08:00",
  "date": "2026-12-29",
- "note": "盤前候選池",
+ "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
   "kind": "day",
   "version_date": "2026-12-29",
@@ -74,7 +74,7 @@
    "prev_vol_lots": 5302,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "FTF",
@@ -98,7 +98,7 @@
    "prev_vol_lots": 28862,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "CCF",
@@ -122,7 +122,7 @@
    "prev_vol_lots": 35475,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "DIF",
@@ -146,7 +146,7 @@
    "prev_vol_lots": 11405,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "FZF",
@@ -170,7 +170,7 @@
    "prev_vol_lots": 44009,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "PBF",
@@ -194,7 +194,7 @@
    "prev_vol_lots": 8788,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "CAF",
@@ -218,7 +218,7 @@
    "prev_vol_lots": 49048,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "QSF",
@@ -242,7 +242,7 @@
    "prev_vol_lots": 10161,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "QEF",
@@ -266,7 +266,7 @@
    "prev_vol_lots": 17290,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "OLF",
@@ -290,7 +290,7 @@
    "prev_vol_lots": 1584,
    "prev_week_high": 4305.0,
    "prev_week_low": 3830.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "DQF",
@@ -314,7 +314,7 @@
    "prev_vol_lots": 44543,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "CHF",
@@ -338,7 +338,7 @@
    "prev_vol_lots": 48444,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "SFF",
@@ -362,7 +362,7 @@
    "prev_vol_lots": 2927,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "HSF",
@@ -386,7 +386,7 @@
    "prev_vol_lots": 28127,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "QZF",
@@ -410,7 +410,7 @@
    "prev_vol_lots": 34161,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "UHF",
@@ -434,7 +434,7 @@
    "prev_vol_lots": 4172,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "QGF",
@@ -458,7 +458,7 @@
    "prev_vol_lots": 11732,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "PLF",
@@ -482,7 +482,7 @@
    "prev_vol_lots": 9953,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "OZF",
@@ -506,7 +506,7 @@
    "prev_vol_lots": 13463,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "MBF",
@@ -530,7 +530,7 @@
    "prev_vol_lots": 19560,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "CYF",
@@ -554,7 +554,7 @@
    "prev_vol_lots": 23218,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "KGF",
@@ -578,7 +578,7 @@
    "prev_vol_lots": 25378,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "QRF",
@@ -602,7 +602,7 @@
    "prev_vol_lots": 1540,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 0
+   "day_bars": 3
   },
   {
    "code": "NDF",
@@ -626,10 +626,46 @@
    "prev_vol_lots": 8400,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 0
+   "day_bars": 3
   }
  ],
- "signals": [],
+ "signals": [
+  {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:31",
+   "entry_time": "09:32",
+   "entry": 895.0,
+   "stop": 879.98,
+   "target": 922.04,
+   "atr": 15.02,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 10.0,
+   "prev_week_high": 867.0,
+   "prev_week_low": 717.0,
+   "big_tf_aligned": true,
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": -1,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  }
+ ],
  "history": [
   {
    "date": "2026-12-21",
@@ -5751,7 +5787,43 @@
   {
    "date": "2026-12-29",
    "kind": "forward",
-   "signals": [],
+   "signals": [
+    {
+     "code": "QGF",
+     "name": "小型瑞昱期貨",
+     "sym": "2379",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:31",
+     "entry_time": "09:32",
+     "entry": 895.0,
+     "stop": 879.98,
+     "target": 922.04,
+     "atr": 15.02,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 10.0,
+     "prev_week_high": 867.0,
+     "prev_week_low": 717.0,
+     "big_tf_aligned": true,
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": -1,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    }
+   ],
    "pool_version": "2026-12-29"
   }
  ],
@@ -5889,7 +5961,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 0
+    "open": 1
    },
    "cumulative": {
     "trades": 5,
@@ -5897,7 +5969,7 @@
     "total_r": -2.2,
     "avg_r": -0.44,
     "losses": 4,
-    "open": 0
+    "open": 1
    },
    "daily": {
     "2026-12-24": {
@@ -5922,7 +5994,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 0
+     "open": 1
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
