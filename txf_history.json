@@ -2739,6 +2739,26 @@
    "prev_close": 37980,
    "r_close": 1.053,
    "orb_same_dir": null
+  },
+  {
+   "date": "2026-12-29",
+   "session": "night",
+   "direction": "short",
+   "version": "smc",
+   "source": "capital_push",
+   "status": "expired_smc",
+   "entry_time": null,
+   "entry": null,
+   "limit": 38936,
+   "stop": 39019,
+   "target": 38770,
+   "exit_time": null,
+   "exit": null,
+   "reason": "expired",
+   "r": null,
+   "pnl": null,
+   "setup_time": "2026-12-29 19:30",
+   "note": "群益推播補記（網頁重播未登記，使用者2026-12-29決定以群益推播為準）；TTL30分鐘過期未成交，0R"
   }
  ],
  "event_calendar": [
