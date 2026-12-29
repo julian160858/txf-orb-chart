@@ -565,6 +565,8 @@
       .fresh-badge.err{background:var(--up)}
       #freshText{font-weight:600;color:var(--dim);font-size:0.875rem}
       #freshPos{margin-left:auto;white-space:nowrap;word-break:keep-all}
+      .exposure-bar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.45rem .7rem;margin:.4rem 0;border:1px solid var(--border,#ccc);border-radius:.5rem;font-size:.92rem}
+      .exposure-bar b{white-space:nowrap}
       .notify-details{margin-top:0.5rem;text-align:right}
       .notify-details>summary{display:inline-flex;align-items:center;min-height:2.5rem;padding:0.375rem 0.875rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:0.875rem;font-weight:700;cursor:pointer;list-style:none}
       .notify-details>summary::-webkit-details-marker{display:none}
@@ -611,6 +613,8 @@
         <button type="button" class="tab-btn" id="tabBtnDealer" role="tab">莊家損益</button>
       </div>
       <div class="fresh-bar" id="freshBar" role="status" aria-live="polite"><span class="fresh-badge" id="freshBadge">載入中</span><span id="freshText">資料狀態確認中…</span><span id="freshPos"></span></div>
+      <div class="exposure-bar" id="exposureBar" role="status" aria-live="polite"><span>曝險總覽載入中…</span></div>
+      <details class="notify-details" id="reconDetails"><summary>群益推播對帳（自動登記）</summary><div id="reconList" style="padding:.4rem .2rem;font-size:.92rem">載入中…</div></details>
       <details class="notify-details"><summary>通知設定・測試</summary>
       <div class="notify-bar">
         <button type="button" class="notify-btn" id="notifyBtn">開啟瀏覽器通知</button>
@@ -3864,6 +3868,56 @@ window.addEventListener('resize',draw);
   }
   update();setInterval(update,2000);
   document.querySelectorAll(".tab-btn").forEach(function(b){b.addEventListener("click",function(){setTimeout(update,50);});});
+})();
+</script>
+
+<script>
+(function(){
+  function tpeToday(){var d=new Date(Date.now()+8*3600*1000);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");}
+  function fmtR(v){return (v>=0?"+":"")+v.toFixed(2)+"R";}
+  function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function load(){
+    var today=tpeToday();
+    Promise.all([
+      fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return null;}),
+      fetch('capital_signals.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('txf_history.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return null;})
+    ]).then(function(res){
+      var data=res[0],cap=res[1],hist=res[2];
+      var main=(data&&data.date===today)?(data.signals||[]).filter(function(s){return s.strategy==="HYB"&&(s.groups||[]).indexOf("AB")>=0;}):[];
+      var capSigs=((cap&&cap.signals)||[]).filter(function(s){return (s.signal_time||"").slice(0,10)===today;});
+      var openLong=0,openShort=0,dayR=0;
+      main.forEach(function(s){
+        if(s.status==="open"){if(s.direction==="long")openLong++;else openShort++;}
+        if(s.r!=null)dayR+=s.r;
+      });
+      var txfDayR=0,txfOpen=0;
+      capSigs.forEach(function(s){
+        if(s.code==="TXF"){if(s.r!=null)txfDayR+=s.r;if(s.status==="open")txfOpen++;}
+        else if(s.status==="open"){if(s.direction==="long")openLong++;else if(s.direction==="short")openShort++;}
+      });
+      var sameDir=Math.max(openLong,openShort);
+      document.getElementById('exposureBar').innerHTML=
+        '<b>同向總曝險 '+sameDir.toFixed(1)+'R</b><span>做多持倉 '+openLong+' 筆・做空持倉 '+openShort+' 筆（每筆 1R）</span>'+
+        '<span>股期主推今日累計 <b>'+fmtR(dayR)+'</b>（'+main.length+' 筆）</span>'+
+        '<span>台指推播今日累計 <b>'+fmtR(txfDayR)+'</b>'+(txfOpen?'・持倉中 '+txfOpen+' 筆':'')+'</span>';
+      // 對帳：群益推播 vs 網頁歷史
+      var trades=(hist&&hist.trades)||[];
+      var rows=capSigs.map(function(s){
+        var matched;
+        if(s.code==="TXF"){
+          matched=trades.some(function(t){return t.date===today&&((s.strategy==="SMC"&&t.version==="smc")||(s.strategy==="GAP"&&t.version==="gap")||(s.strategy==="ORB"&&t.version!=="smc"&&t.version!=="gap"));});
+        }else{
+          matched=(data&&data.signals||[]).some(function(x){return x.strategy===s.strategy;});
+        }
+        return '<div>'+esc(s.signal_time)+' '+esc(s.name||s.code)+' '+esc(s.strategy)+' '+(s.direction==="long"?"做多":s.direction==="short"?"做空":"")+
+          ' 狀態 '+esc(s.status||"")+(s.r!=null?' '+fmtR(s.r):'')+
+          ' <span style="opacity:.75">來源：群益推播・'+(matched?'網頁已登記':'網頁未登記（以推播為準）')+'</span></div>';
+      });
+      document.getElementById('reconList').innerHTML=rows.length?rows.join(''):'今日尚無群益推播登記（新版程式安裝後自動記錄）。';
+    });
+  }
+  load();setInterval(load,60000);
 })();
 </script>
 </body>
