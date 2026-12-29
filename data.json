@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:15:33+08:00",
+ "updated": "2026-12-29T13:16:33+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -194,7 +194,7 @@
    "prev_vol_lots": 8788,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "CAF",
@@ -482,7 +482,7 @@
    "prev_vol_lots": 9953,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 17
+   "day_bars": 18
   },
   {
    "code": "OZF",
@@ -946,8 +946,8 @@
    "atr": 4.54,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 342.5,
-   "r": -0.22,
+   "exit_price": 342.0,
+   "r": -0.33,
    "atr_tick": 11.7,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
@@ -972,7 +972,7 @@
    "deviation_atr": -0.33,
    "no_chase": false,
    "notify_time": "09:58:28",
-   "no_chase_r": -0.22
+   "no_chase_r": -0.33
   },
   {
    "code": "OLF",
@@ -1262,8 +1262,8 @@
    "atr": 15.44,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 913.0,
-   "r": 0.71,
+   "exit_price": 912.0,
+   "r": 0.65,
    "atr_tick": 10.0,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
@@ -1299,8 +1299,8 @@
    "atr": 15.33,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 913.0,
-   "r": 0.13,
+   "exit_price": 912.0,
+   "r": 0.07,
    "atr_tick": 10.0,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
@@ -1481,8 +1481,8 @@
    "atr": 5.5,
    "status": "time",
    "exit_time": "13:15",
-   "exit_price": 805.0,
-   "r": 0.55,
+   "exit_price": 806.0,
+   "r": 0.73,
    "atr_tick": 7.7,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
@@ -6941,8 +6941,8 @@
      "atr": 4.54,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 342.5,
-     "r": -0.22,
+     "exit_price": 342.0,
+     "r": -0.33,
      "atr_tick": 11.7,
      "prev_week_high": 358.5,
      "prev_week_low": 315.0,
@@ -6967,7 +6967,7 @@
      "deviation_atr": -0.33,
      "no_chase": false,
      "notify_time": "09:58:28",
-     "no_chase_r": -0.22
+     "no_chase_r": -0.33
     },
     {
      "code": "OLF",
@@ -7257,8 +7257,8 @@
      "atr": 15.44,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 913.0,
-     "r": 0.71,
+     "exit_price": 912.0,
+     "r": 0.65,
      "atr_tick": 10.0,
      "prev_week_high": 867.0,
      "prev_week_low": 717.0,
@@ -7294,8 +7294,8 @@
      "atr": 15.33,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 913.0,
-     "r": 0.13,
+     "exit_price": 912.0,
+     "r": 0.07,
      "atr_tick": 10.0,
      "prev_week_high": 867.0,
      "prev_week_low": 717.0,
@@ -7476,8 +7476,8 @@
      "atr": 5.5,
      "status": "time",
      "exit_time": "13:15",
-     "exit_price": 805.0,
-     "r": 0.55,
+     "exit_price": 806.0,
+     "r": 0.73,
      "atr_tick": 7.7,
      "prev_week_high": 821.0,
      "prev_week_low": 775.0,
@@ -7506,60 +7506,60 @@
    "BASE": {
     "trades": 63,
     "wins": 34,
-    "total_r": 17.23,
+    "total_r": 17.17,
     "avg_r": 0.273
    },
    "A": {
     "trades": 43,
     "wins": 23,
-    "total_r": 11.74,
-    "avg_r": 0.273
+    "total_r": 11.68,
+    "avg_r": 0.272
    },
    "B": {
     "trades": 36,
     "wins": 14,
-    "total_r": -4.63,
-    "avg_r": -0.129
+    "total_r": -4.69,
+    "avg_r": -0.13
    },
    "AB": {
     "trades": 27,
     "wins": 10,
-    "total_r": -5.0,
-    "avg_r": -0.185
+    "total_r": -5.06,
+    "avg_r": -0.187
    }
   },
   "HYB": {
    "BASE": {
     "trades": 76,
     "wins": 35,
-    "total_r": 13.08,
-    "avg_r": 0.172
+    "total_r": 13.15,
+    "avg_r": 0.173
    },
    "A": {
     "trades": 50,
     "wins": 24,
-    "total_r": 13.43,
-    "avg_r": 0.269
+    "total_r": 13.32,
+    "avg_r": 0.266
    },
    "B": {
     "trades": 50,
     "wins": 14,
-    "total_r": -15.29,
-    "avg_r": -0.306
+    "total_r": -15.22,
+    "avg_r": -0.304
    },
    "AB": {
     "trades": 35,
     "wins": 10,
-    "total_r": -8.87,
-    "avg_r": -0.253
+    "total_r": -8.98,
+    "avg_r": -0.257
    }
   },
   "MOM": {
    "OBS": {
     "trades": 5,
     "wins": 5,
-    "total_r": 5.98,
-    "avg_r": 1.196
+    "total_r": 5.92,
+    "avg_r": 1.184
    }
   },
   "BIG_TF": {
@@ -7567,8 +7567,8 @@
     "aligned": {
      "trades": 10,
      "wins": 6,
-     "total_r": 3.78,
-     "avg_r": 0.378
+     "total_r": 3.72,
+     "avg_r": 0.372
     },
     "not_aligned": {
      "trades": 53,
@@ -7587,16 +7587,16 @@
     "not_aligned": {
      "trades": 59,
      "wins": 31,
-     "total_r": 19.37,
-     "avg_r": 0.328
+     "total_r": 19.44,
+     "avg_r": 0.329
     }
    },
    "MOM": {
     "aligned": {
      "trades": 5,
      "wins": 5,
-     "total_r": 5.98,
-     "avg_r": 1.196
+     "total_r": 5.92,
+     "avg_r": 1.184
     },
     "not_aligned": {
      "trades": 0,
@@ -7614,16 +7614,16 @@
     "settled": 5,
     "avg_deviation_atr": -0.037,
     "over_threshold": 0,
-    "total_r": -1.12,
-    "no_chase_total_r": -1.12
+    "total_r": -1.23,
+    "no_chase_total_r": -1.23
    },
    "cumulative": {
     "recorded": 18,
     "settled": 18,
     "avg_deviation_atr": 0.128,
     "over_threshold": 3,
-    "total_r": -10.13,
-    "no_chase_total_r": -7.13
+    "total_r": -10.24,
+    "no_chase_total_r": -7.24
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
@@ -7632,16 +7632,16 @@
    "today": {
     "trades": 5,
     "wins": 2,
-    "total_r": 1.68,
-    "avg_r": 0.336,
+    "total_r": 1.57,
+    "avg_r": 0.314,
     "losses": 2,
     "open": 0
    },
    "cumulative": {
     "trades": 10,
     "wins": 3,
-    "total_r": -0.52,
-    "avg_r": -0.052,
+    "total_r": -0.63,
+    "avg_r": -0.063,
     "losses": 6,
     "open": 0
    },
@@ -7665,8 +7665,8 @@
     "2026-12-29": {
      "trades": 5,
      "wins": 2,
-     "total_r": 1.68,
-     "avg_r": 0.336,
+     "total_r": 1.57,
+     "avg_r": 0.314,
      "losses": 2,
      "open": 0
     }
