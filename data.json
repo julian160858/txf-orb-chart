@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:34:33+08:00",
+ "updated": "2026-12-29T09:44:33+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -630,6 +630,40 @@
   }
  ],
  "signals": [
+  {
+   "code": "FTF",
+   "name": "華通期貨",
+   "sym": "2313",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:43",
+   "entry_time": "09:44",
+   "entry": 189.5,
+   "stop": 186.19,
+   "target": 195.45,
+   "atr": 3.31,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.3,
+   "prev_week_high": 195.0,
+   "prev_week_low": 168.0,
+   "big_tf_aligned": false,
+   "composite_score": -3,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": -1,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
   {
    "code": "UHF",
    "name": "小型奇鋐期貨",
@@ -5823,6 +5857,40 @@
    "date": "2026-12-29",
    "kind": "forward",
    "signals": [
+    {
+     "code": "FTF",
+     "name": "華通期貨",
+     "sym": "2313",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:43",
+     "entry_time": "09:44",
+     "entry": 189.5,
+     "stop": 186.19,
+     "target": 195.45,
+     "atr": 3.31,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.3,
+     "prev_week_high": 195.0,
+     "prev_week_low": 168.0,
+     "big_tf_aligned": false,
+     "composite_score": -3,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": -1,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
     {
      "code": "UHF",
      "name": "小型奇鋐期貨",
