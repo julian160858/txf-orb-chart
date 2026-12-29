@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:01:36+08:00",
+ "updated": "2026-12-29T11:04:33+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -242,7 +242,7 @@
    "prev_vol_lots": 10161,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QEF",
@@ -1107,10 +1107,10 @@
    "stop": 2471.98,
    "target": 2564.44,
    "atr": 33.02,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "11:00",
+   "exit_price": 2564.44,
+   "r": 1.8,
    "atr_tick": 9.5,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
@@ -6991,10 +6991,10 @@
      "stop": 2471.98,
      "target": 2564.44,
      "atr": 33.02,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "11:00",
+     "exit_price": 2564.44,
+     "r": 1.8,
      "atr_tick": 9.5,
      "prev_week_high": 2575.0,
      "prev_week_low": 2115.0,
@@ -7282,28 +7282,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 53,
-    "wins": 31,
-    "total_r": 20.42,
-    "avg_r": 0.385
+    "trades": 54,
+    "wins": 32,
+    "total_r": 22.22,
+    "avg_r": 0.411
    },
    "A": {
-    "trades": 33,
-    "wins": 20,
-    "total_r": 14.93,
-    "avg_r": 0.452
+    "trades": 34,
+    "wins": 21,
+    "total_r": 16.73,
+    "avg_r": 0.492
    },
    "B": {
-    "trades": 26,
-    "wins": 11,
-    "total_r": -1.44,
-    "avg_r": -0.055
+    "trades": 27,
+    "wins": 12,
+    "total_r": 0.36,
+    "avg_r": 0.013
    },
    "AB": {
-    "trades": 17,
-    "wins": 7,
-    "total_r": -1.81,
-    "avg_r": -0.106
+    "trades": 18,
+    "wins": 8,
+    "total_r": -0.01,
+    "avg_r": -0.001
    }
   },
   "HYB": {
@@ -7349,10 +7349,10 @@
      "avg_r": 0.509
     },
     "not_aligned": {
-     "trades": 45,
-     "wins": 26,
-     "total_r": 16.35,
-     "avg_r": 0.363
+     "trades": 46,
+     "wins": 27,
+     "total_r": 18.15,
+     "avg_r": 0.395
     }
    },
    "HYB": {
