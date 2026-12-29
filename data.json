@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:32:34+08:00",
+ "updated": "2026-12-29T09:34:33+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -630,6 +630,41 @@
   }
  ],
  "signals": [
+  {
+   "code": "UHF",
+   "name": "小型奇鋐期貨",
+   "sym": "3017",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:33",
+   "entry_time": "09:34",
+   "entry": 2490.0,
+   "stop": 2458.54,
+   "target": 2546.63,
+   "atr": 31.46,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 9.5,
+   "prev_week_high": 2575.0,
+   "prev_week_low": 2115.0,
+   "big_tf_aligned": false,
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": -1,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
+   ]
+  },
   {
    "code": "QGF",
    "name": "小型瑞昱期貨",
@@ -5788,6 +5823,41 @@
    "date": "2026-12-29",
    "kind": "forward",
    "signals": [
+    {
+     "code": "UHF",
+     "name": "小型奇鋐期貨",
+     "sym": "3017",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:33",
+     "entry_time": "09:34",
+     "entry": 2490.0,
+     "stop": 2458.54,
+     "target": 2546.63,
+     "atr": 31.46,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 9.5,
+     "prev_week_high": 2575.0,
+     "prev_week_low": 2115.0,
+     "big_tf_aligned": false,
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": -1,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
+    },
     {
      "code": "QGF",
      "name": "小型瑞昱期貨",
