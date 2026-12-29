@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 09:02",
+ "updated": "2026-12-29 13:32",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -19,7 +19,7 @@
   "daily_proxy": "日線代理134筆 R+0.195（非可交易）"
  },
  "note": "跳空順勢並行記錄（只通知、不下單、不改主推）；R含成本16點、單筆風險約3xATR15；累積20–30筆再評估。",
- "last_bar": "2026-12-29 09:00",
+ "last_bar": "2026-12-29 13:30",
  "last_eval": {
   "date": "2026-12-29",
   "prev_close": 37980,
@@ -75,7 +75,9 @@
    "exit": 38410.3,
    "reason": "stop",
    "r": -1.052,
-   "pnl": -3257
+   "pnl": -3257,
+   "r_close": 1.198,
+   "close_exit": 39107.0
   }
  ],
  "stats": {
@@ -83,14 +85,14 @@
   "wins": 0,
   "total_r": -2.1,
   "pnl": -6636,
-  "total_r_close": -0.09,
+  "total_r_close": 1.1,
   "avg_r": -1.05,
   "long": {
    "n": 1,
    "wins": 0,
    "total_r": -1.05,
    "pnl": -3257,
-   "total_r_close": 0
+   "total_r_close": 1.2
   },
   "short": {
    "n": 1,
