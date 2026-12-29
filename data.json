@@ -677,7 +677,10 @@
     "exit_time": "11:45",
     "exit_price": 3673.79,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "FTF",
@@ -724,7 +727,10 @@
     "exit_time": "10:00",
     "exit_price": 185.65,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "FTF",
@@ -771,7 +777,10 @@
     "exit_time": "10:13",
     "exit_price": 185.85,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "CCF",
@@ -820,7 +829,10 @@
     "exit_time": "12:30",
     "exit_price": 84.76,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "CCF",
@@ -874,7 +886,10 @@
     "exit_time": "13:15",
     "exit_price": 85.2,
     "r": -0.15
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QSF",
@@ -923,7 +938,10 @@
     "exit_time": "13:15",
     "exit_price": 498.5,
     "r": 0.32
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QSF",
@@ -977,7 +995,10 @@
     "exit_time": "13:23",
     "exit_price": 498.5,
     "r": 0.32
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QEF",
@@ -1026,7 +1047,10 @@
     "exit_time": "12:15",
     "exit_price": 342.7,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QEF",
@@ -1080,7 +1104,10 @@
     "exit_time": "13:15",
     "exit_price": 343.5,
     "r": -0.21
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "OLF",
@@ -1129,7 +1156,10 @@
     "exit_time": "11:45",
     "exit_price": 4301.66,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "OLF",
@@ -1183,7 +1213,10 @@
     "exit_time": "10:21",
     "exit_price": 4264.04,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "SFF",
@@ -1232,7 +1265,10 @@
     "exit_time": "11:45",
     "exit_price": 3429.07,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "SFF",
@@ -1286,7 +1322,10 @@
     "exit_time": "12:21",
     "exit_price": 3420.32,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QZF",
@@ -1335,7 +1374,10 @@
     "exit_time": "13:15",
     "exit_price": 47.95,
     "r": -0.73
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "UHF",
@@ -1384,7 +1426,10 @@
     "exit_time": "11:00",
     "exit_price": 2568.58,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "UHF",
@@ -1438,7 +1483,10 @@
     "exit_time": "10:41",
     "exit_price": 2550.15,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QGF",
@@ -1487,7 +1535,10 @@
     "exit_time": "10:45",
     "exit_price": 928.99,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QGF",
@@ -1533,7 +1584,10 @@
     "exit_time": "13:15",
     "exit_price": 915.0,
     "r": -0.07
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QGF",
@@ -1587,7 +1641,10 @@
     "exit_time": "10:51",
     "exit_price": 922.97,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "CYF",
@@ -1636,7 +1693,10 @@
     "exit_time": "11:45",
     "exit_price": 286.44,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "KGF",
@@ -1682,7 +1742,10 @@
     "exit_time": "10:44",
     "exit_price": 265.55,
     "r": -1.0
-   }
+   },
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QRF",
@@ -1729,7 +1792,10 @@
     "exit_time": "10:30",
     "exit_price": 808.15,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   },
   {
    "code": "QRF",
@@ -1776,7 +1842,10 @@
     "exit_time": "10:50",
     "exit_price": 812.66,
     "r": 1.8
-   }
+   },
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": 852,
+   "foreign_oi_date": "2026-12-28"
   }
  ],
  "history": [
@@ -1822,7 +1891,10 @@
       "exit_time": "10:30",
       "exit_price": 87.64,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "CCF",
@@ -1867,7 +1939,10 @@
       "exit_time": "10:38",
       "exit_price": 87.54,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "PUF",
@@ -1907,7 +1982,10 @@
       "exit_time": "13:15",
       "exit_price": 3855.0,
       "r": 0.76
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "PUF",
@@ -1952,7 +2030,10 @@
       "exit_time": "09:47",
       "exit_price": 3833.85,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QEF",
@@ -1997,7 +2078,10 @@
       "exit_time": "10:54",
       "exit_price": 351.56,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DQF",
@@ -2037,7 +2121,10 @@
       "exit_time": "10:30",
       "exit_price": 32.47,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DQF",
@@ -2082,7 +2169,10 @@
       "exit_time": "13:15",
       "exit_price": 32.5,
       "r": -0.11
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QSF",
@@ -2120,7 +2210,10 @@
       "exit_time": "09:45",
       "exit_price": 510.31,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QZF",
@@ -2160,7 +2253,10 @@
       "exit_time": "13:15",
       "exit_price": 49.01,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QZF",
@@ -2205,7 +2301,10 @@
       "exit_time": "12:31",
       "exit_price": 48.7,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "CYF",
@@ -2250,7 +2349,10 @@
       "exit_time": "13:15",
       "exit_price": 301.5,
       "r": 0.22
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DIF",
@@ -2290,7 +2392,10 @@
       "exit_time": "13:15",
       "exit_price": 62.0,
       "r": 0.63
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DIF",
@@ -2335,7 +2440,10 @@
       "exit_time": "13:15",
       "exit_price": 61.8,
       "r": 0.7
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "PBF",
@@ -2375,7 +2483,10 @@
       "exit_time": "11:30",
       "exit_price": 549.76,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "PBF",
@@ -2420,7 +2531,10 @@
       "exit_time": "11:29",
       "exit_price": 548.13,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "OLF",
@@ -2460,7 +2574,10 @@
       "exit_time": "10:00",
       "exit_price": 4217.63,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "OLF",
@@ -2505,7 +2622,10 @@
       "exit_time": "10:42",
       "exit_price": 4192.07,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "HSF",
@@ -2543,7 +2663,10 @@
       "exit_time": "09:45",
       "exit_price": 48.42,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "HSF",
@@ -2581,7 +2704,10 @@
       "exit_time": "09:35",
       "exit_price": 46.79,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DEF",
@@ -2618,7 +2744,10 @@
       "exit_time": "13:15",
       "exit_price": 34.25,
       "r": -0.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "DEF",
@@ -2655,7 +2784,10 @@
       "exit_time": "13:18",
       "exit_price": 34.15,
       "r": 0.64
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QRF",
@@ -2693,7 +2825,10 @@
       "exit_time": "13:15",
       "exit_price": 801.0,
       "r": -0.25
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QRF",
@@ -2731,7 +2866,10 @@
       "exit_time": "13:15",
       "exit_price": 810.0,
       "r": 0.86
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "QHF",
@@ -2769,7 +2907,10 @@
       "exit_time": "10:33",
       "exit_price": 455.86,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     },
     {
      "code": "KGF",
@@ -2806,7 +2947,10 @@
       "exit_time": "13:15",
       "exit_price": 276.0,
       "r": 0.29
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2696,
+     "foreign_oi_date": "2026-12-18"
     }
    ]
   },
@@ -2852,7 +2996,10 @@
       "exit_time": "10:15",
       "exit_price": 87.61,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CCF",
@@ -2897,7 +3044,10 @@
       "exit_time": "10:21",
       "exit_price": 87.69,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QEF",
@@ -2937,7 +3087,10 @@
       "exit_time": "10:15",
       "exit_price": 353.14,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QEF",
@@ -2982,7 +3135,10 @@
       "exit_time": "10:19",
       "exit_price": 353.66,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DQF",
@@ -3022,7 +3178,10 @@
       "exit_time": "12:00",
       "exit_price": 31.98,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DQF",
@@ -3067,7 +3226,10 @@
       "exit_time": "12:05",
       "exit_price": 31.98,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QSF",
@@ -3107,7 +3269,10 @@
       "exit_time": "09:45",
       "exit_price": 538.06,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QSF",
@@ -3152,7 +3317,10 @@
       "exit_time": "09:52",
       "exit_price": 536.83,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CHF",
@@ -3190,7 +3358,10 @@
       "exit_time": "10:15",
       "exit_price": 22.48,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CHF",
@@ -3228,7 +3399,10 @@
       "exit_time": "12:11",
       "exit_price": 22.32,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QZF",
@@ -3273,7 +3447,10 @@
       "exit_time": "10:00",
       "exit_price": 49.02,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CYF",
@@ -3313,7 +3490,10 @@
       "exit_time": "10:00",
       "exit_price": 303.52,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CYF",
@@ -3358,7 +3538,10 @@
       "exit_time": "10:20",
       "exit_price": 301.18,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DIF",
@@ -3403,7 +3586,10 @@
       "exit_time": "10:19",
       "exit_price": 62.97,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "PLF",
@@ -3448,7 +3634,10 @@
       "exit_time": "10:10",
       "exit_price": 63.03,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "OLF",
@@ -3488,7 +3677,10 @@
       "exit_time": "10:15",
       "exit_price": 4198.58,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "OLF",
@@ -3533,7 +3725,10 @@
       "exit_time": "12:10",
       "exit_price": 4166.52,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "LUF",
@@ -3573,7 +3768,10 @@
       "exit_time": "10:15",
       "exit_price": 293.21,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "LUF",
@@ -3618,7 +3816,10 @@
       "exit_time": "10:18",
       "exit_price": 293.92,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "UHF",
@@ -3656,7 +3857,10 @@
       "exit_time": "10:30",
       "exit_price": 2399.96,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "OZF",
@@ -3694,7 +3898,10 @@
       "exit_time": "11:30",
       "exit_price": 544.72,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "OZF",
@@ -3732,7 +3939,10 @@
       "exit_time": "10:20",
       "exit_price": 546.7,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CLF",
@@ -3769,7 +3979,10 @@
       "exit_time": "13:15",
       "exit_price": 42.57,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "CLF",
@@ -3806,7 +4019,10 @@
       "exit_time": "13:15",
       "exit_price": 43.2,
       "r": 0.49
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DPF",
@@ -3843,7 +4059,10 @@
       "exit_time": "12:15",
       "exit_price": 33.36,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DPF",
@@ -3880,7 +4099,10 @@
       "exit_time": "12:10",
       "exit_price": 33.48,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QMF",
@@ -3920,7 +4142,10 @@
       "exit_time": "09:45",
       "exit_price": 412.49,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QMF",
@@ -3957,7 +4182,10 @@
       "exit_time": "09:45",
       "exit_price": 412.49,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "QMF",
@@ -4002,7 +4230,10 @@
       "exit_time": "09:48",
       "exit_price": 408.7,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DEF",
@@ -4039,7 +4270,10 @@
       "exit_time": "10:00",
       "exit_price": 33.41,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "DEF",
@@ -4076,7 +4310,10 @@
       "exit_time": "10:12",
       "exit_price": 33.51,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     },
     {
      "code": "KGF",
@@ -4113,7 +4350,10 @@
       "exit_time": "09:45",
       "exit_price": 293.95,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -2857,
+     "foreign_oi_date": "2026-12-21"
     }
    ]
   },
@@ -4157,7 +4397,10 @@
       "exit_time": "11:15",
       "exit_price": 83.05,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "CCF",
@@ -4195,7 +4438,10 @@
       "exit_time": "10:24",
       "exit_price": 83.44,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "PUF",
@@ -4233,7 +4479,10 @@
       "exit_time": "13:15",
       "exit_price": 3540.0,
       "r": 0.92
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "PUF",
@@ -4271,7 +4520,10 @@
       "exit_time": "10:29",
       "exit_price": 3532.42,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QEF",
@@ -4309,7 +4561,10 @@
       "exit_time": "10:15",
       "exit_price": 319.64,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QEF",
@@ -4347,7 +4602,10 @@
       "exit_time": "09:48",
       "exit_price": 324.04,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DQF",
@@ -4385,7 +4643,10 @@
       "exit_time": "13:15",
       "exit_price": 30.6,
       "r": 1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DQF",
@@ -4423,7 +4684,10 @@
       "exit_time": "10:19",
       "exit_price": 30.78,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QSF",
@@ -4461,7 +4725,10 @@
       "exit_time": "13:15",
       "exit_price": 443.0,
       "r": 0.89
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QSF",
@@ -4499,7 +4766,10 @@
       "exit_time": "13:19",
       "exit_price": 443.0,
       "r": 1.49
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "CHF",
@@ -4536,7 +4806,10 @@
       "exit_time": "13:00",
       "exit_price": 21.28,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "CHF",
@@ -4573,7 +4846,10 @@
       "exit_time": "13:15",
       "exit_price": 21.3,
       "r": 1.5
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QZF",
@@ -4611,7 +4887,10 @@
       "exit_time": "13:15",
       "exit_price": 47.0,
       "r": 1.24
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "CYF",
@@ -4649,7 +4928,10 @@
       "exit_time": "10:15",
       "exit_price": 278.58,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "CYF",
@@ -4687,7 +4969,10 @@
       "exit_time": "10:22",
       "exit_price": 280.34,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DIF",
@@ -4725,7 +5010,10 @@
       "exit_time": "13:15",
       "exit_price": 59.8,
       "r": 1.15
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DIF",
@@ -4763,7 +5051,10 @@
       "exit_time": "10:19",
       "exit_price": 60.23,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "PBF",
@@ -4801,7 +5092,10 @@
       "exit_time": "13:15",
       "exit_price": 518.0,
       "r": 0.74
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "PLF",
@@ -4839,7 +5133,10 @@
       "exit_time": "13:15",
       "exit_price": 55.9,
       "r": 1.42
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "PLF",
@@ -4877,7 +5174,10 @@
       "exit_time": "10:31",
       "exit_price": 55.98,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "OLF",
@@ -4915,7 +5215,10 @@
       "exit_time": "10:15",
       "exit_price": 3876.38,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "OLF",
@@ -4953,7 +5256,10 @@
       "exit_time": "10:19",
       "exit_price": 3898.41,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "LUF",
@@ -4991,7 +5297,10 @@
       "exit_time": "13:15",
       "exit_price": 262.0,
       "r": 1.3
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "LUF",
@@ -5029,7 +5338,10 @@
       "exit_time": "10:22",
       "exit_price": 260.06,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "UHF",
@@ -5067,7 +5379,10 @@
       "exit_time": "12:45",
       "exit_price": 2113.77,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "UHF",
@@ -5105,7 +5420,10 @@
       "exit_time": "10:05",
       "exit_price": 2165.23,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "OZF",
@@ -5142,7 +5460,10 @@
       "exit_time": "10:15",
       "exit_price": 504.9,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "OZF",
@@ -5179,7 +5500,10 @@
       "exit_time": "09:57",
       "exit_price": 505.09,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DPF",
@@ -5216,7 +5540,10 @@
       "exit_time": "11:00",
       "exit_price": 32.96,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DPF",
@@ -5253,7 +5580,10 @@
       "exit_time": "13:17",
       "exit_price": 32.75,
       "r": 0.7
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DEF",
@@ -5290,7 +5620,10 @@
       "exit_time": "13:15",
       "exit_price": 31.95,
       "r": 0.76
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "DEF",
@@ -5327,7 +5660,10 @@
       "exit_time": "13:00",
       "exit_price": 31.79,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QHF",
@@ -5364,7 +5700,10 @@
       "exit_time": "10:45",
       "exit_price": 441.51,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     },
     {
      "code": "QHF",
@@ -5401,7 +5740,10 @@
       "exit_time": "10:48",
       "exit_price": 442.01,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 2322,
+     "foreign_oi_date": "2026-12-22"
     }
    ],
    "pool_version": "static(2026-12-18)"
@@ -5458,7 +5800,10 @@
       "exit_time": "13:15",
       "exit_price": 3535.0,
       "r": 0.75
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "HSF",
@@ -5506,7 +5851,10 @@
       "exit_time": "13:15",
       "exit_price": 45.95,
       "r": -0.16
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "HSF",
@@ -5554,7 +5902,10 @@
       "exit_time": "13:15",
       "exit_price": 45.85,
       "r": 0.16
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "OLF",
@@ -5604,7 +5955,10 @@
       "exit_time": "12:15",
       "exit_price": 3930.27,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "OLF",
@@ -5659,7 +6013,10 @@
       "exit_time": "12:20",
       "exit_price": 3925.29,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "QRF",
@@ -5714,7 +6071,10 @@
       "exit_time": "10:50",
       "exit_price": 785.59,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "DPF",
@@ -5762,7 +6122,10 @@
       "exit_time": "10:45",
       "exit_price": 32.47,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "DPF",
@@ -5810,7 +6173,10 @@
       "exit_time": "11:06",
       "exit_price": 32.52,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "CFF",
@@ -5858,7 +6224,10 @@
       "exit_time": "10:50",
       "exit_price": 58.68,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "CLF",
@@ -5906,7 +6275,10 @@
       "exit_time": "10:45",
       "exit_price": 42.57,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     },
     {
      "code": "CLF",
@@ -5954,7 +6326,10 @@
       "exit_time": "11:01",
       "exit_price": 42.64,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 6563,
+     "foreign_oi_date": "2026-12-23"
     }
    ],
    "pool_version": "2026-12-24"
@@ -6008,7 +6383,10 @@
       "exit_time": "09:41",
       "exit_price": 96.54,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "DQF",
@@ -6062,7 +6440,10 @@
       "exit_time": "09:57",
       "exit_price": 29.54,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "CYF",
@@ -6116,7 +6497,10 @@
       "exit_time": "09:53",
       "exit_price": 264.56,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "QZF",
@@ -6170,7 +6554,10 @@
       "exit_time": "09:55",
       "exit_price": 45.24,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "CHF",
@@ -6217,7 +6604,10 @@
       "exit_time": "10:00",
       "exit_price": 20.44,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "DIF",
@@ -6271,7 +6661,10 @@
       "exit_time": "10:00",
       "exit_price": 58.03,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "QSF",
@@ -6325,7 +6718,10 @@
       "exit_time": "09:43",
       "exit_price": 443.18,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "HSF",
@@ -6372,7 +6768,10 @@
       "exit_time": "09:36",
       "exit_price": 45.72,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "UHF",
@@ -6419,7 +6818,10 @@
       "exit_time": "13:15",
       "exit_price": 2440.0,
       "r": 0.86
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "UHF",
@@ -6473,7 +6875,10 @@
       "exit_time": "09:40",
       "exit_price": 2295.02,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "QGF",
@@ -6520,7 +6925,10 @@
       "exit_time": "10:15",
       "exit_price": 869.8,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "QGF",
@@ -6566,7 +6974,10 @@
       "exit_time": "11:45",
       "exit_price": 904.52,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "QGF",
@@ -6613,7 +7024,10 @@
       "exit_time": "10:21",
       "exit_price": 860.83,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "PBF",
@@ -6660,7 +7074,10 @@
       "exit_time": "10:45",
       "exit_price": 546.98,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "PBF",
@@ -6707,7 +7124,10 @@
       "exit_time": "12:26",
       "exit_price": 535.98,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "SLF",
@@ -6753,7 +7173,10 @@
       "exit_time": "11:00",
       "exit_price": 248.27,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "SLF",
@@ -6799,7 +7222,10 @@
       "exit_time": "11:01",
       "exit_price": 247.44,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "KGF",
@@ -6846,7 +7272,10 @@
       "exit_time": "09:45",
       "exit_price": 259.51,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     },
     {
      "code": "NDF",
@@ -6892,7 +7321,10 @@
       "exit_time": "11:30",
       "exit_price": 298.6,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -881,
+     "foreign_oi_date": "2026-12-24"
     }
    ],
    "pool_version": "2026-12-28"
@@ -6948,7 +7380,10 @@
       "exit_time": "11:45",
       "exit_price": 3673.79,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "FTF",
@@ -6995,7 +7430,10 @@
       "exit_time": "10:00",
       "exit_price": 185.65,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "FTF",
@@ -7042,7 +7480,10 @@
       "exit_time": "10:13",
       "exit_price": 185.85,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "CCF",
@@ -7091,7 +7532,10 @@
       "exit_time": "12:30",
       "exit_price": 84.76,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "CCF",
@@ -7145,7 +7589,10 @@
       "exit_time": "13:15",
       "exit_price": 85.2,
       "r": -0.15
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QSF",
@@ -7194,7 +7641,10 @@
       "exit_time": "13:15",
       "exit_price": 498.5,
       "r": 0.32
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QSF",
@@ -7248,7 +7698,10 @@
       "exit_time": "13:23",
       "exit_price": 498.5,
       "r": 0.32
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QEF",
@@ -7297,7 +7750,10 @@
       "exit_time": "12:15",
       "exit_price": 342.7,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QEF",
@@ -7351,7 +7807,10 @@
       "exit_time": "13:15",
       "exit_price": 343.5,
       "r": -0.21
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "OLF",
@@ -7400,7 +7859,10 @@
       "exit_time": "11:45",
       "exit_price": 4301.66,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "OLF",
@@ -7454,7 +7916,10 @@
       "exit_time": "10:21",
       "exit_price": 4264.04,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "SFF",
@@ -7503,7 +7968,10 @@
       "exit_time": "11:45",
       "exit_price": 3429.07,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "SFF",
@@ -7557,7 +8025,10 @@
       "exit_time": "12:21",
       "exit_price": 3420.32,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QZF",
@@ -7606,7 +8077,10 @@
       "exit_time": "13:15",
       "exit_price": 47.95,
       "r": -0.73
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "UHF",
@@ -7655,7 +8129,10 @@
       "exit_time": "11:00",
       "exit_price": 2568.58,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "UHF",
@@ -7709,7 +8186,10 @@
       "exit_time": "10:41",
       "exit_price": 2550.15,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QGF",
@@ -7758,7 +8238,10 @@
       "exit_time": "10:45",
       "exit_price": 928.99,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QGF",
@@ -7804,7 +8287,10 @@
       "exit_time": "13:15",
       "exit_price": 915.0,
       "r": -0.07
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QGF",
@@ -7858,7 +8344,10 @@
       "exit_time": "10:51",
       "exit_price": 922.97,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "CYF",
@@ -7907,7 +8396,10 @@
       "exit_time": "11:45",
       "exit_price": 286.44,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "KGF",
@@ -7953,7 +8445,10 @@
       "exit_time": "10:44",
       "exit_price": 265.55,
       "r": -1.0
-     }
+     },
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QRF",
@@ -8000,7 +8495,10 @@
       "exit_time": "10:30",
       "exit_price": 808.15,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     },
     {
      "code": "QRF",
@@ -8047,7 +8545,10 @@
       "exit_time": "10:50",
       "exit_price": 812.66,
       "r": 1.8
-     }
+     },
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": 852,
+     "foreign_oi_date": "2026-12-28"
     }
    ],
    "pool_version": "2026-12-29"
@@ -8454,6 +8955,66 @@
    ],
    "pending_dates": [],
    "note": "股期口徑：訊號判定維持現股代理（規則/推播不變），盤後以期交所逐筆股期真價重算進場/停損/停利/R（毛R，未扣成本，與現股前向同口徑）。現股代理高估主推期望約一倍（回測股期R+0.118 vs 代理+0.229），績效判讀以股期口徑為準；逐筆未公布日期待補算。"
+  },
+  "FOREIGN_OI": {
+   "start_date": "2026-12-29",
+   "note": "外資淨未平倉變化同向標記（前一交易日變化方向與訊號同向），只標記不改主推/推播/規則。回測 TXF ORB R+0.399、股期主推 +0.457（樣本小、多重檢定灌水）。舊前向以事前已知資料回填。",
+   "ORB": {
+    "aligned": {
+     "trades": 18,
+     "wins": 7,
+     "total_r": -3.0,
+     "avg_r": -0.167
+    },
+    "not_aligned": {
+     "trades": 45,
+     "wins": 27,
+     "total_r": 19.95,
+     "avg_r": 0.443
+    }
+   },
+   "HYB": {
+    "aligned": {
+     "trades": 23,
+     "wins": 7,
+     "total_r": -5.46,
+     "avg_r": -0.237
+    },
+    "not_aligned": {
+     "trades": 53,
+     "wins": 28,
+     "total_r": 18.61,
+     "avg_r": 0.351
+    }
+   },
+   "MOM": {
+    "aligned": {
+     "trades": 1,
+     "wins": 0,
+     "total_r": -0.26,
+     "avg_r": -0.26
+    },
+    "not_aligned": {
+     "trades": 4,
+     "wins": 4,
+     "total_r": 5.85,
+     "avg_r": 1.463
+    }
+   },
+   "MAIN": {
+    "aligned": {
+     "trades": 13,
+     "wins": 3,
+     "total_r": -3.63,
+     "avg_r": -0.279
+    },
+    "not_aligned": {
+     "trades": 22,
+     "wins": 7,
+     "total_r": -5.35,
+     "avg_r": -0.243
+    }
+   }
   }
  }
 }
