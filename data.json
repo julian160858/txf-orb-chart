@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:38:33+08:00",
+ "updated": "2026-12-29T10:43:32+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -954,10 +954,10 @@
    "stop": 2458.54,
    "target": 2546.63,
    "atr": 31.46,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:42",
+   "exit_price": 2546.63,
+   "r": 1.8,
    "atr_tick": 9.5,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
@@ -982,7 +982,7 @@
    "deviation_atr": null,
    "no_chase": null,
    "notify_time": null,
-   "no_chase_r": null
+   "no_chase_r": 1.8
   },
   {
    "code": "QGF",
@@ -6648,10 +6648,10 @@
      "stop": 2458.54,
      "target": 2546.63,
      "atr": 31.46,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:42",
+     "exit_price": 2546.63,
+     "r": 1.8,
      "atr_tick": 9.5,
      "prev_week_high": 2575.0,
      "prev_week_low": 2115.0,
@@ -6676,7 +6676,7 @@
      "deviation_atr": null,
      "no_chase": null,
      "notify_time": null,
-     "no_chase_r": null
+     "no_chase_r": 1.8
     },
     {
      "code": "QGF",
@@ -6928,28 +6928,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 68,
-    "wins": 31,
-    "total_r": 10.05,
-    "avg_r": 0.148
+    "trades": 69,
+    "wins": 32,
+    "total_r": 11.85,
+    "avg_r": 0.172
    },
    "A": {
-    "trades": 44,
-    "wins": 21,
-    "total_r": 9.95,
-    "avg_r": 0.226
+    "trades": 45,
+    "wins": 22,
+    "total_r": 11.75,
+    "avg_r": 0.261
    },
    "B": {
-    "trades": 43,
-    "wins": 10,
-    "total_r": -19.32,
-    "avg_r": -0.449
+    "trades": 44,
+    "wins": 11,
+    "total_r": -17.52,
+    "avg_r": -0.398
    },
    "AB": {
-    "trades": 29,
-    "wins": 7,
-    "total_r": -12.35,
-    "avg_r": -0.426
+    "trades": 30,
+    "wins": 8,
+    "total_r": -10.55,
+    "avg_r": -0.352
    }
   },
   "MOM": {
@@ -6983,10 +6983,10 @@
      "avg_r": -0.473
     },
     "not_aligned": {
-     "trades": 53,
-     "wins": 28,
-     "total_r": 17.14,
-     "avg_r": 0.323
+     "trades": 54,
+     "wins": 29,
+     "total_r": 18.94,
+     "avg_r": 0.351
     }
    },
    "MOM": {
