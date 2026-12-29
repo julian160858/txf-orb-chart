@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 22:32",
+ "updated": "2026-12-29 22:47",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -18,7 +18,7 @@
   "period": "2026-11-13~12-24 期交所逐筆，576組掃描挑選、灌水"
  },
  "note": "SMC平台中央組並行記錄（只通知、不下單、不改主推）；R含成本16點；累積20–30筆再評估。",
- "last_bar": "2026-12-29 22:15",
+ "last_bar": "2026-12-29 22:30",
  "structure": {
   "trend": "short",
   "stage": null,
@@ -82,30 +82,38 @@
   "invalidation": null,
   "fvg": false,
   "ob_estimate": null,
-  "last_close": 38875.0
+  "last_close": 38920.0
  },
- "pending": {
-  "direction": "short",
-  "setup_time": "2026-12-29 22:15",
-  "entry": 38887.0,
-  "stop": 38995.0,
-  "target": 38671.0,
-  "ob": [
-   38887.0,
-   38947.0
-  ],
-  "risk_pts": 108.0,
-  "risk_ntd": 1080,
-  "status": "pending"
- },
+ "pending": null,
  "position": null,
- "history": [],
+ "history": [
+  {
+   "direction": "short",
+   "setup_time": "2026-12-29 22:15",
+   "entry": 38887.0,
+   "stop": 38995.0,
+   "target": 38671.0,
+   "ob": [
+    38887.0,
+    38947.0
+   ],
+   "risk_pts": 108.0,
+   "risk_ntd": 1080,
+   "status": "closed",
+   "entry_time": "2026-12-29 22:30",
+   "exit_time": "2026-12-29 22:30",
+   "exit": 38995.0,
+   "reason": "stop",
+   "r": -1.148,
+   "pnl": -1240
+  }
+ ],
  "stats": {
-  "n": 0,
+  "n": 1,
   "wins": 0,
-  "total_r": 0,
-  "pnl": 0,
+  "total_r": -1.15,
+  "pnl": -1240,
   "expired": 0,
-  "avg_r": null
+  "avg_r": -1.15
  }
 }
