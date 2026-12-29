@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:52:33+08:00",
+ "updated": "2026-12-29T09:58:32+08:00",
  "date": "2026-12-29",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -699,6 +699,48 @@
     "BASE",
     "B"
    ]
+  },
+  {
+   "code": "QEF",
+   "name": "小型國巨期貨",
+   "sym": "2327",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:57",
+   "entry_time": "09:58",
+   "entry": 343.5,
+   "stop": 338.96,
+   "target": 351.68,
+   "atr": 4.54,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 11.7,
+   "prev_week_high": 358.5,
+   "prev_week_low": 315.0,
+   "big_tf_aligned": false,
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": -1,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 342.0,
+   "deviation_atr": -0.33,
+   "no_chase": false,
+   "notify_time": "09:58:28",
+   "no_chase_r": null
   },
   {
    "code": "OLF",
@@ -6055,6 +6097,48 @@
      ]
     },
     {
+     "code": "QEF",
+     "name": "小型國巨期貨",
+     "sym": "2327",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:57",
+     "entry_time": "09:58",
+     "entry": 343.5,
+     "stop": 338.96,
+     "target": 351.68,
+     "atr": 4.54,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 11.7,
+     "prev_week_high": 358.5,
+     "prev_week_low": 315.0,
+     "big_tf_aligned": false,
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": -1,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 342.0,
+     "deviation_atr": -0.33,
+     "no_chase": false,
+     "notify_time": "09:58:28",
+     "no_chase_r": null
+    },
+    {
      "code": "OLF",
      "name": "小型大立光期貨",
      "sym": "3008",
@@ -6328,17 +6412,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 1,
+    "recorded": 2,
     "settled": 0,
-    "avg_deviation_atr": 0.0,
+    "avg_deviation_atr": -0.165,
     "over_threshold": 0,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 14,
+    "recorded": 15,
     "settled": 13,
-    "avg_deviation_atr": 0.177,
+    "avg_deviation_atr": 0.143,
     "over_threshold": 3,
     "total_r": -9.01,
     "no_chase_total_r": -6.01
@@ -6353,7 +6437,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 1
+    "open": 2
    },
    "cumulative": {
     "trades": 5,
@@ -6361,7 +6445,7 @@
     "total_r": -2.2,
     "avg_r": -0.44,
     "losses": 4,
-    "open": 1
+    "open": 2
    },
    "daily": {
     "2026-12-24": {
@@ -6386,7 +6470,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 1
+     "open": 2
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
