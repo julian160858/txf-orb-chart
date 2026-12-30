@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:38:38+08:00",
+ "updated": "2026-12-30T10:40:37+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -935,10 +935,10 @@
    "stop": 59.79,
    "target": 61.22,
    "atr": 0.51,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:40",
+   "exit_price": 61.22,
+   "r": 1.8,
    "atr_tick": 9.3,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
@@ -966,7 +966,7 @@
    "deviation_atr": -0.196,
    "no_chase": false,
    "notify_time": "09:31:33",
-   "no_chase_r": null
+   "no_chase_r": 1.8
   },
   {
    "code": "HSF",
@@ -8217,10 +8217,10 @@
      "stop": 59.79,
      "target": 61.22,
      "atr": 0.51,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:40",
+     "exit_price": 61.22,
+     "r": 1.8,
      "atr_tick": 9.3,
      "prev_week_high": 63.9,
      "prev_week_low": 57.9,
@@ -8248,7 +8248,7 @@
      "deviation_atr": -0.196,
      "no_chase": false,
      "notify_time": "09:31:33",
-     "no_chase_r": null
+     "no_chase_r": 1.8
     },
     {
      "code": "HSF",
@@ -8519,28 +8519,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 78,
-    "wins": 35,
-    "total_r": 11.15,
-    "avg_r": 0.143
+    "trades": 79,
+    "wins": 36,
+    "total_r": 12.95,
+    "avg_r": 0.164
    },
    "A": {
-    "trades": 51,
-    "wins": 24,
-    "total_r": 12.32,
-    "avg_r": 0.242
+    "trades": 52,
+    "wins": 25,
+    "total_r": 14.12,
+    "avg_r": 0.272
    },
    "B": {
-    "trades": 52,
-    "wins": 14,
-    "total_r": -17.22,
-    "avg_r": -0.331
+    "trades": 53,
+    "wins": 15,
+    "total_r": -15.42,
+    "avg_r": -0.291
    },
    "AB": {
-    "trades": 36,
-    "wins": 10,
-    "total_r": -9.98,
-    "avg_r": -0.277
+    "trades": 37,
+    "wins": 11,
+    "total_r": -8.18,
+    "avg_r": -0.221
    }
   },
   "MOM": {
@@ -8574,10 +8574,10 @@
      "avg_r": -0.37
     },
     "not_aligned": {
-     "trades": 61,
-     "wins": 31,
-     "total_r": 17.44,
-     "avg_r": 0.286
+     "trades": 62,
+     "wins": 32,
+     "total_r": 19.24,
+     "avg_r": 0.31
     }
    },
    "MOM": {
@@ -8620,10 +8620,10 @@
      "avg_r": -0.237
     },
     "not_aligned": {
-     "trades": 55,
-     "wins": 28,
-     "total_r": 16.61,
-     "avg_r": 0.302
+     "trades": 56,
+     "wins": 29,
+     "total_r": 18.41,
+     "avg_r": 0.329
     }
    },
    "MOM": {
@@ -8648,10 +8648,10 @@
      "avg_r": -0.279
     },
     "not_aligned": {
-     "trades": 23,
-     "wins": 7,
-     "total_r": -6.35,
-     "avg_r": -0.276
+     "trades": 24,
+     "wins": 8,
+     "total_r": -4.55,
+     "avg_r": -0.19
     }
    }
   },
@@ -8660,19 +8660,19 @@
    "threshold": 0.3,
    "today": {
     "recorded": 5,
-    "settled": 1,
+    "settled": 2,
     "avg_deviation_atr": -0.003,
     "over_threshold": 0,
-    "total_r": -1.0,
-    "no_chase_total_r": -1.0
+    "total_r": 0.8,
+    "no_chase_total_r": 0.8
    },
    "cumulative": {
     "recorded": 23,
-    "settled": 19,
+    "settled": 20,
     "avg_deviation_atr": 0.099,
     "over_threshold": 3,
-    "total_r": -11.24,
-    "no_chase_total_r": -8.24
+    "total_r": -9.44,
+    "no_chase_total_r": -6.44
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
