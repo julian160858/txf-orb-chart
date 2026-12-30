@@ -607,10 +607,55 @@
         #freshPos{margin-left:0}
         .fresh-bar{font-size:0.875rem}
       }
+
+      /* 一般人模式：只改呈現，專業版不動 */
+      .mode-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+      .mode-bar .mode-label{font-weight:800;white-space:nowrap;word-break:keep-all}
+      .mode-btn{border-radius:9999px;border:1.5px solid var(--border);background:var(--surface);padding:.35rem 1rem;font-weight:700;white-space:nowrap;word-break:keep-all}
+      .mode-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+      #simpleHome{display:none}
+      body.simple-mode #simpleHome{display:block}
+      .simple-conclusion{border:2px solid var(--accent);border-radius:1rem;background:var(--surface);padding:.875rem 1rem;margin:.75rem 0;font-size:1.125rem;font-weight:800;line-height:1.6}
+      .simple-conclusion .sub-note{display:block;font-size:.875rem;font-weight:500;color:var(--dim);margin-top:.25rem}
+      .simple-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.75rem;margin:.75rem 0}
+      .simple-card{border:1.5px solid var(--border);border-radius:1rem;background:var(--surface);padding:.75rem .875rem;min-width:0}
+      .simple-card h3{margin:0 0 .25rem;font-size:1.0625rem;white-space:nowrap;word-break:keep-all}
+      .simple-card p{margin:.25rem 0;line-height:1.6}
+      .simple-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.5rem 0 0;text-align:center}
+      .simple-card dl div{background:var(--surface-alt);border-radius:.5rem;padding:.375rem .25rem;min-width:0}
+      .simple-card dt{font-size:.75rem;color:var(--dim);white-space:nowrap;word-break:keep-all}
+      .simple-card dd{margin:0;font-weight:800;white-space:nowrap;word-break:keep-all}
+      .simple-glossary{border:1px solid var(--border);border-radius:1rem;background:var(--surface);padding:.625rem 1rem;margin:.75rem 0;line-height:1.7}
+      .simple-glossary summary{font-weight:800;cursor:pointer;white-space:nowrap;word-break:keep-all}
+      .tab-conclusion{display:none}
+      body.simple-mode .tab-conclusion{display:block}
+      body.simple-mode .notify-details,body.simple-mode #exposureBar{display:none}
+      .simple-research{border:1px dashed var(--border);border-radius:1rem;padding:.625rem 1rem;margin-top:1rem;background:var(--surface)}
+      .simple-research>summary{font-weight:800;cursor:pointer}
+      @media(max-width:640px){.simple-cards{grid-template-columns:1fr}.simple-conclusion{font-size:1.0625rem}}
     </style>
   </head>
   <body>
     <main>
+
+      <div class="mode-bar" id="simpleModeBar" role="group" aria-label="閱讀模式切換">
+        <span class="mode-label">閱讀模式</span>
+        <button type="button" class="mode-btn" id="modeProBtn" aria-pressed="true">專業版</button>
+        <button type="button" class="mode-btn" id="modeSimpleBtn" aria-pressed="false">一般人版</button>
+        <span style="color:var(--dim);font-size:.875rem">一般人版：先看一句結論，再看狀態、圖表、關鍵數字，歷史統計收起來</span>
+      </div>
+      <section id="simpleHome" aria-label="一般人版首屏">
+        <div class="simple-conclusion" id="simpleConclusion">載入中…</div>
+        <div class="simple-cards" id="simpleCards"></div>
+        <details class="simple-glossary"><summary>看不懂的名詞（點開）</summary>
+          <div>做多＝看漲、買進方向；做空＝看跌、賣出方向。<br>
+          停損（認賠價）＝看錯時出場的價位；停利（目標價）＝看對時出場的價位。<br>
+          R＝風險倍數：停損約 -1R、停利約 +1.8R，方便比較每筆賺賠。<br>
+          ORB（開盤突破）＝開盤先畫區間，突破區間才跟進；SMC（回測進場）＝等價格回測關鍵區被拒絕才掛單；跳空跟進＝開盤大幅跳空就順方向。<br>
+          回測＝用過去資料模擬；前向測試＝從現在開始即時記錄驗證；並行組＝同時記錄比較、還沒當主推的策略。<br>
+          本頁只記錄訊號、不下單，不構成投資建議。</div>
+        </details>
+      </section>
       <div class="tab-bar" role="tablist">
         <button type="button" class="tab-btn active" id="tabBtnTxf" role="tab">台指期貨當沖</button>
         <button type="button" class="tab-btn" id="tabBtnTxfSwing" role="tab">台指期貨波段</button>
@@ -4006,6 +4051,107 @@ window.addEventListener('resize',draw);
     });
   }
   load();setInterval(load,60000);
+})();
+</script>
+
+<script>
+(function(){
+  var KEY="txf-reading-mode";
+  var tabs=["tab-txf","tab-txfswing","tab-screener","tab-swing","tab-flow","tab-dealer"];
+  // 每分頁一句白話結論（統一順序①結論，之後依序狀態卡→圖表→關鍵數字→歷史/統計摺疊）
+  tabs.forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var d=document.createElement("div"); d.className="simple-conclusion tab-conclusion"; d.id="concl-"+id;
+    d.textContent="載入中…"; el.insertBefore(d,el.firstChild);
+  });
+  function txt(id){var e=document.getElementById(id);return e?e.textContent.trim().replace(/\s+/g," "):"";}
+  function plain(t){return (t||"").replace(/停損/g,"認賠價").replace(/停利/g,"目標價")
+    .replace(/BOS 觸發價/g,"突破確認價").replace(/限價觸發價/g,"掛單價").replace(/下一個觸發價/g,"等這個價位")
+    .replace(/還差/g,"還差").replace(/參考停損/g,"參考認賠價");}
+  function cardInfo(id){
+    var el=document.getElementById(id); if(!el) return null;
+    var title=el.querySelector(".live-title"), why=el.querySelector(".live-why");
+    var cells=[]; el.querySelectorAll(".live-next div").forEach(function(c){
+      var dt=c.querySelector("dt"),dd=c.querySelector("dd");
+      if(dt&&dd) cells.push([plain(dt.textContent.trim()),dd.textContent.trim()]);
+    });
+    return {cls:el.className,title:title?title.textContent.trim():"",why:why?plain(why.textContent.trim()):"",cells:cells};
+  }
+  function render(){
+    var orb=cardInfo("orbLiveCard"),smc=cardInfo("smcLiveCard"),gap=cardInfo("gapLiveCard");
+    var cards=[["開盤突破（ORB）","開盤先畫區間，價格突破區間、趨勢同向才進場。",orb],
+               ["回測進場（SMC）","等價格回測關鍵區被拒絕，才掛單等成交；掛單不等於已進場。",smc],
+               ["跳空跟進","開盤大幅跳空就順著跳空方向，跳空太小不做。",gap]];
+    var open=cards.filter(function(c){return c[2]&&/持倉|進場中|已進場/.test(c[2].title);});
+    var longs=cards.filter(function(c){return c[2]&&/\blong\b/.test(c[2].cls);}).length;
+    var shorts=cards.filter(function(c){return c[2]&&/\bshort\b/.test(c[2].cls);}).length;
+    var bias=longs>shorts?"目前偏多":shorts>longs?"目前偏空":"目前方向不明確";
+    var sig=open.length?("有 "+open.length+" 個策略持倉中："+open.map(function(c){return c[0];}).join("、"))
+      :"目前沒有持倉中的訊號";
+    var wait=cards.filter(function(c){return c[2]&&c[2].cells.length&&c[2].cells[0][1]!=="—";})
+      .map(function(c){return c[0]+"等 "+c[2].cells[0][1];}).join("；");
+    var concl=bias+"，"+sig+"。"+(wait?("下一步看："+wait+"。"):"");
+    var ce=document.getElementById("simpleConclusion");
+    var html=concl+'<span class="sub-note">三個策略分開記錄、只通知不下單；認賠價＝停損、目標價＝停利、R＝風險倍數。</span>';
+    if(ce.innerHTML!==html) ce.innerHTML=html;
+    var sc=document.getElementById("simpleCards");
+    var cardsHtml=cards.map(function(c){
+      var i=c[2]||{title:"載入中…",why:"",cells:[]};
+      return '<article class="simple-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><p><b>'+plain(i.title)+'</b></p>'+
+        (i.why?'<p>'+i.why+'</p>':'')+
+        (i.cells.length?'<dl>'+i.cells.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join("")+'</dl>':'')+
+        '</article>';
+    }).join("");
+    if(sc.innerHTML!==cardsHtml) sc.innerHTML=cardsHtml;
+    // 各分頁結論（依現有資料即時生成）
+    var per={
+      "tab-txf":concl,
+      "tab-txfswing":"波段四策略："+(txt("txfSwingLiveMeta")||txt("txfSwingMeta")||"載入中…"),
+      "tab-screener":"股期當沖："+(txt("scrTodaySummary")||"今日訊號載入中…"),
+      "tab-swing":"股期波段："+(txt("swPending")?("待進場 "+txt("swPending").slice(0,80)):"目前無新訊號")+"；持倉："+(txt("swPositions").slice(0,80)||"無"),
+      "tab-flow":"大盤金流（近似地圖、不是訊號）："+(txt("flowNow")||"載入中…")+"。只看方向與轉折，不要當進場依據。",
+      "tab-dealer":"莊家損益（地圖、不是訊號）："+(txt("dealerRead")||"載入中…")
+    };
+    tabs.forEach(function(id){
+      var e=document.getElementById("concl-"+id); if(!e) return;
+      var t=plain(per[id]||"");
+      if(e.textContent!==t) e.textContent=t;
+    });
+  }
+  // 一般人版：歷史/統計等研究細節收摺疊；切回專業版還原原位
+  var researchSel=["#txfHist","#txfSwingStats","#txfSwingPerfBox","#txfSwingBody",
+    "#scrStats","#swStats","#dealerCards2","#dealerMobileExtra"];
+  var wrapped=[];
+  function wrapResearch(){
+    researchSel.forEach(function(sel){
+      var el=document.querySelector(sel); if(!el||el.closest(".simple-research")) return;
+      var target=el.closest("section")||el;
+      if(target.closest(".simple-research")) return;
+      var ph=document.createComment("simple-research-placeholder");
+      target.parentNode.insertBefore(ph,target);
+      var det=document.createElement("details"); det.className="simple-research";
+      det.innerHTML="<summary>歷史與統計（研究細節，點開看）</summary>";
+      ph.parentNode.insertBefore(det,ph.nextSibling);
+      det.appendChild(target);
+      wrapped.push({ph:ph,det:det,target:target});
+    });
+  }
+  function unwrapResearch(){
+    wrapped.forEach(function(w){ w.ph.parentNode.insertBefore(w.target,w.ph.nextSibling); w.det.remove(); w.ph.remove(); });
+    wrapped=[];
+  }
+  function setMode(simple,save){
+    document.body.classList.toggle("simple-mode",simple);
+    document.getElementById("modeProBtn").setAttribute("aria-pressed",String(!simple));
+    document.getElementById("modeSimpleBtn").setAttribute("aria-pressed",String(simple));
+    if(simple){render();wrapResearch();}else{unwrapResearch();}
+    if(save){try{localStorage.setItem(KEY,simple?"simple":"pro");}catch(e){}}
+  }
+  document.getElementById("modeProBtn").addEventListener("click",function(){setMode(false,true);});
+  document.getElementById("modeSimpleBtn").addEventListener("click",function(){setMode(true,true);});
+  var saved="pro"; try{saved=localStorage.getItem(KEY)||"pro";}catch(e){}
+  setMode(saved==="simple",false);
+  setInterval(function(){if(document.body.classList.contains("simple-mode"))render();},2000);
 })();
 </script>
 </body>
