@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:15:38+08:00",
+ "updated": "2026-12-30T11:26:57+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -100,7 +100,7 @@
    "prev_vol_lots": 2646,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "PUF",
@@ -124,7 +124,7 @@
    "prev_vol_lots": 5135,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "DQF",
@@ -196,7 +196,7 @@
    "prev_vol_lots": 53858,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "UOF",
@@ -244,7 +244,7 @@
    "prev_vol_lots": 47193,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "CAF",
@@ -460,7 +460,7 @@
    "prev_vol_lots": 42840,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "LUF",
@@ -484,7 +484,7 @@
    "prev_vol_lots": 29995,
    "prev_week_high": 304.5,
    "prev_week_low": 251.5,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "KGF",
@@ -580,7 +580,7 @@
    "prev_vol_lots": 14693,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 9
+   "day_bars": 10
   },
   {
    "code": "NDF",
@@ -628,7 +628,7 @@
    "prev_vol_lots": 1871,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 10
+   "day_bars": 0
   }
  ],
  "signals": [
@@ -1210,91 +1210,6 @@
    ]
   },
   {
-   "code": "QZF",
-   "name": "力積電期貨",
-   "sym": "6770",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "09:30",
-   "entry_time": "09:45",
-   "entry": 47.6,
-   "stop": 47.18,
-   "target": 48.36,
-   "atr": 0.42,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 9.8,
-   "prev_week_high": 49.9,
-   "prev_week_low": 45.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
-   "code": "QZF",
-   "name": "力積電期貨",
-   "sym": "6770",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "09:33",
-   "entry_time": "09:34",
-   "entry": 47.5,
-   "stop": 47.09,
-   "target": 48.24,
-   "atr": 0.41,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 9.8,
-   "prev_week_high": 49.9,
-   "prev_week_low": 45.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 47.45,
-   "deviation_atr": -0.122,
-   "no_chase": false,
-   "notify_time": "09:34:33",
-   "no_chase_r": null
-  },
-  {
    "code": "DPF",
    "name": "第一金期貨",
    "sym": "2892",
@@ -1366,44 +1281,6 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
-  },
-  {
-   "code": "QRF",
-   "name": "小型華碩期貨",
-   "sym": "2357",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "09:53",
-   "entry_time": "09:54",
-   "entry": 801.0,
-   "stop": 795.58,
-   "target": 810.76,
-   "atr": 5.42,
-   "status": "stop",
-   "exit_time": "10:33",
-   "exit_price": 795.58,
-   "r": -1.0,
-   "atr_tick": 7.6,
-   "prev_week_high": 821.0,
-   "prev_week_low": 775.0,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
    ]
   }
  ],
@@ -8694,91 +8571,6 @@
      ]
     },
     {
-     "code": "QZF",
-     "name": "力積電期貨",
-     "sym": "6770",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "09:30",
-     "entry_time": "09:45",
-     "entry": 47.6,
-     "stop": 47.18,
-     "target": 48.36,
-     "atr": 0.42,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 9.8,
-     "prev_week_high": 49.9,
-     "prev_week_low": 45.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ]
-    },
-    {
-     "code": "QZF",
-     "name": "力積電期貨",
-     "sym": "6770",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "09:33",
-     "entry_time": "09:34",
-     "entry": 47.5,
-     "stop": 47.09,
-     "target": 48.24,
-     "atr": 0.41,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 9.8,
-     "prev_week_high": 49.9,
-     "prev_week_low": 45.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 47.45,
-     "deviation_atr": -0.122,
-     "no_chase": false,
-     "notify_time": "09:34:33",
-     "no_chase_r": null
-    },
-    {
      "code": "DPF",
      "name": "第一金期貨",
      "sym": "2892",
@@ -8851,44 +8643,6 @@
      "groups": [
       "BASE"
      ]
-    },
-    {
-     "code": "QRF",
-     "name": "小型華碩期貨",
-     "sym": "2357",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "09:53",
-     "entry_time": "09:54",
-     "entry": 801.0,
-     "stop": 795.58,
-     "target": 810.76,
-     "atr": 5.42,
-     "status": "stop",
-     "exit_time": "10:33",
-     "exit_price": 795.58,
-     "r": -1.0,
-     "atr_tick": 7.6,
-     "prev_week_high": 821.0,
-     "prev_week_low": 775.0,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": -2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
     }
    ],
    "pool_version": "2026-12-30"
@@ -8923,10 +8677,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 79,
+    "trades": 78,
     "wins": 36,
-    "total_r": 12.95,
-    "avg_r": 0.164
+    "total_r": 13.95,
+    "avg_r": 0.179
    },
    "A": {
     "trades": 52,
@@ -8935,10 +8689,10 @@
     "avg_r": 0.272
    },
    "B": {
-    "trades": 53,
+    "trades": 52,
     "wins": 15,
-    "total_r": -15.42,
-    "avg_r": -0.291
+    "total_r": -14.42,
+    "avg_r": -0.277
    },
    "AB": {
     "trades": 37,
@@ -8978,10 +8732,10 @@
      "avg_r": -0.37
     },
     "not_aligned": {
-     "trades": 62,
+     "trades": 61,
      "wins": 32,
-     "total_r": 19.24,
-     "avg_r": 0.31
+     "total_r": 20.24,
+     "avg_r": 0.332
     }
    },
    "MOM": {
@@ -9024,10 +8778,10 @@
      "avg_r": -0.237
     },
     "not_aligned": {
-     "trades": 56,
+     "trades": 55,
      "wins": 29,
-     "total_r": 18.41,
-     "avg_r": 0.329
+     "total_r": 19.41,
+     "avg_r": 0.353
     }
    },
    "MOM": {
@@ -9063,17 +8817,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 6,
+    "recorded": 5,
     "settled": 2,
-    "avg_deviation_atr": -0.002,
+    "avg_deviation_atr": 0.021,
     "over_threshold": 0,
     "total_r": 0.8,
     "no_chase_total_r": 0.8
    },
    "cumulative": {
-    "recorded": 24,
+    "recorded": 23,
     "settled": 20,
-    "avg_deviation_atr": 0.095,
+    "avg_deviation_atr": 0.104,
     "over_threshold": 3,
     "total_r": -9.44,
     "no_chase_total_r": -6.44
@@ -9088,7 +8842,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 2
+    "open": 1
    },
    "cumulative": {
     "trades": 10,
@@ -9096,7 +8850,7 @@
     "total_r": -0.63,
     "avg_r": -0.063,
     "losses": 6,
-    "open": 2
+    "open": 1
    },
    "daily": {
     "2026-12-24": {
@@ -9129,7 +8883,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 2
+     "open": 1
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
