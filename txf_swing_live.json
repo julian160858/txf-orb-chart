@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 23:02",
- "date": "2026-12-30",
+ "generated": "2026-12-31 00:02",
+ "date": "2026-12-31",
  "start_date": "2026-12-24",
  "basis": "txf",
  "note": "前向紙上記錄（台指期貨口徑、含夜盤、只通知不下單）；歷史回測為加權指數代理、不含夜盤，兩口徑價格與訊號時點不同、不可直接相比",
@@ -9,8 +9,8 @@
   "close": 39205.0
  },
  "last_h60": {
-  "time": "2026-12-30 22:00",
-  "close": 38983.0
+  "time": "2026-12-30 23:00",
+  "close": 38607.0
  },
  "strategies": [
   {
@@ -44,7 +44,21 @@
   {
    "id": "rsi",
    "label": "RSI動能",
-   "pending": null,
+   "pending": {
+    "strategy": "rsi",
+    "label": "RSI動能",
+    "direction": "short",
+    "signal_time": "2026-12-30 23:00",
+    "signal_t": 1798642800,
+    "signal_close": 38607.0,
+    "atr": 224.0,
+    "entry_ref": "次根開盤",
+    "stop_ref": 38943.1,
+    "target_ref": 37598.8,
+    "risk_ntd": 3361,
+    "vol_weight": 1.72,
+    "vol_suggested_micro": 2
+   },
    "position": null,
    "history": [
     {
@@ -84,7 +98,21 @@
   {
    "id": "rsi_trail",
    "label": "RSI＋3ATR追蹤",
-   "pending": null,
+   "pending": {
+    "strategy": "rsi_trail",
+    "label": "RSI＋3ATR追蹤",
+    "direction": "short",
+    "signal_time": "2026-12-30 23:00",
+    "signal_t": 1798642800,
+    "signal_close": 38607.0,
+    "atr": 224.0,
+    "entry_ref": "次根開盤",
+    "stop_ref": 38943.1,
+    "target_ref": null,
+    "risk_ntd": 3361,
+    "vol_weight": 1.72,
+    "vol_suggested_micro": 2
+   },
    "position": null,
    "history": [
     {
