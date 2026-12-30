@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:40:37+08:00",
+ "updated": "2026-12-30T10:42:38+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -797,6 +797,51 @@
     "BASE",
     "B"
    ]
+  },
+  {
+   "code": "CAF",
+   "name": "南亞期貨",
+   "sym": "1303",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:41",
+   "entry_time": "10:42",
+   "entry": 191.5,
+   "stop": 188.9,
+   "target": 196.18,
+   "atr": 2.6,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.0,
+   "prev_week_high": 210.0,
+   "prev_week_low": 175.5,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 191.5,
+   "deviation_atr": 0.0,
+   "no_chase": false,
+   "notify_time": "10:42:33",
+   "no_chase_r": null
   },
   {
    "code": "CYF",
@@ -8081,6 +8126,51 @@
      ]
     },
     {
+     "code": "CAF",
+     "name": "南亞期貨",
+     "sym": "1303",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:41",
+     "entry_time": "10:42",
+     "entry": 191.5,
+     "stop": 188.9,
+     "target": 196.18,
+     "atr": 2.6,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.0,
+     "prev_week_high": 210.0,
+     "prev_week_low": 175.5,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 191.5,
+     "deviation_atr": 0.0,
+     "no_chase": false,
+     "notify_time": "10:42:33",
+     "no_chase_r": null
+    },
+    {
      "code": "CYF",
      "name": "南亞科期貨",
      "sym": "2408",
@@ -8659,17 +8749,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 5,
+    "recorded": 6,
     "settled": 2,
-    "avg_deviation_atr": -0.003,
+    "avg_deviation_atr": -0.002,
     "over_threshold": 0,
     "total_r": 0.8,
     "no_chase_total_r": 0.8
    },
    "cumulative": {
-    "recorded": 23,
+    "recorded": 24,
     "settled": 20,
-    "avg_deviation_atr": 0.099,
+    "avg_deviation_atr": 0.095,
     "over_threshold": 3,
     "total_r": -9.44,
     "no_chase_total_r": -6.44
@@ -8684,7 +8774,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 1
+    "open": 2
    },
    "cumulative": {
     "trades": 10,
@@ -8692,7 +8782,7 @@
     "total_r": -0.63,
     "avg_r": -0.063,
     "losses": 6,
-    "open": 1
+    "open": 2
    },
    "daily": {
     "2026-12-24": {
@@ -8725,7 +8815,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 1
+     "open": 2
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
