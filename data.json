@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:45:37+08:00",
+ "updated": "2026-12-30T10:46:38+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -76,7 +76,7 @@
    "prev_vol_lots": 12318,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "SFF",
@@ -100,7 +100,7 @@
    "prev_vol_lots": 2646,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "PUF",
@@ -148,7 +148,7 @@
    "prev_vol_lots": 47041,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "CCF",
@@ -268,7 +268,7 @@
    "prev_vol_lots": 64026,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "UHF",
@@ -316,7 +316,7 @@
    "prev_vol_lots": 29422,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QEF",
@@ -340,7 +340,7 @@
    "prev_vol_lots": 19818,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "DIF",
@@ -436,7 +436,7 @@
    "prev_vol_lots": 11939,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "QZF",
@@ -484,7 +484,7 @@
    "prev_vol_lots": 29995,
    "prev_week_high": 304.5,
    "prev_week_low": 251.5,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "KGF",
@@ -580,7 +580,7 @@
    "prev_vol_lots": 14693,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 7
+   "day_bars": 8
   },
   {
    "code": "NDF",
@@ -628,7 +628,7 @@
    "prev_vol_lots": 1871,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 7
+   "day_bars": 8
   }
  ],
  "signals": [
@@ -845,11 +845,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "10:30",
-   "status": "no_entry_bar",
+   "entry_time": "10:45",
+   "entry": 190.5,
+   "stop": 187.84,
+   "target": 195.29,
+   "atr": 2.66,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 8.0,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "foreign_oi_aligned": false,
    "foreign_oi_change": -3362,
    "foreign_oi_date": "2026-12-29",
@@ -1253,11 +1261,19 @@
    "strategy": "ORB",
    "direction": "short",
    "signal_time": "10:30",
-   "status": "no_entry_bar",
+   "entry_time": "10:45",
+   "entry": 32.2,
+   "stop": 32.36,
+   "target": 31.92,
+   "atr": 0.16,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.2,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "foreign_oi_aligned": true,
    "foreign_oi_change": -3362,
    "foreign_oi_date": "2026-12-29",
@@ -8273,11 +8289,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "10:30",
-     "status": "no_entry_bar",
+     "entry_time": "10:45",
+     "entry": 190.5,
+     "stop": 187.84,
+     "target": 195.29,
+     "atr": 2.66,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 8.0,
      "prev_week_high": 210.0,
      "prev_week_low": 175.5,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "foreign_oi_aligned": false,
      "foreign_oi_change": -3362,
      "foreign_oi_date": "2026-12-29",
@@ -8681,11 +8705,19 @@
      "strategy": "ORB",
      "direction": "short",
      "signal_time": "10:30",
-     "status": "no_entry_bar",
+     "entry_time": "10:45",
+     "entry": 32.2,
+     "stop": 32.36,
+     "target": 31.92,
+     "atr": 0.16,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.2,
      "prev_week_high": 34.9,
      "prev_week_low": 32.05,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "foreign_oi_aligned": true,
      "foreign_oi_change": -3362,
      "foreign_oi_date": "2026-12-29",
