@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 13:32",
+ "updated": "2026-12-30 13:55",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -100,8 +100,8 @@
    "reason": "stop",
    "r": -1.073,
    "pnl": -2365,
-   "r_close": -1.787,
-   "close_exit": 39234.0
+   "r_close": -1.655,
+   "close_exit": 39205.0
   }
  ],
  "stats": {
@@ -109,7 +109,7 @@
   "wins": 0,
   "total_r": -3.17,
   "pnl": -9001,
-  "total_r_close": -0.83,
+  "total_r_close": -0.7,
   "avg_r": -1.057,
   "long": {
    "n": 1,
@@ -123,7 +123,7 @@
    "wins": 0,
    "total_r": -2.12,
    "pnl": -5744,
-   "total_r_close": -1.88
+   "total_r_close": -1.75
   },
   "orb_same": 0
  }
