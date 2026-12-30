@@ -107,6 +107,13 @@
       .live-nums dt { font-size: 0.75rem; color: var(--dim); white-space: nowrap; word-break: keep-all; }
       .live-nums dd { margin: 0; font-size: 1.0625rem; font-weight: 700; }
       .live-meta { margin: 0.5rem 0 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); }
+      /* 狀態一句原因＋下一個觸發價/距離/參考停損：三卡固定欄位 */
+      .live-why { margin: 0.5rem 0 0; font-size: 0.9375rem; font-weight: 700; line-height: 1.5; }
+      .live-next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.5rem 0 0; text-align: center; }
+      .live-next div { border: 1.5px dashed var(--border); border-radius: 0.5rem; background: var(--surface-alt); padding: 0.375rem 0.25rem; min-width: 0; }
+      .live-next dt { font-size: 0.75rem; color: var(--dim); white-space: nowrap; word-break: keep-all; }
+      .live-next dd { margin: 0; font-size: 1rem; font-weight: 800; white-space: nowrap; word-break: keep-all; }
+      @media (max-width: 640px) { .live-why { font-size: 0.875rem; } .live-next { gap: 0.375rem; } .live-next dd { font-size: 0.9375rem; } }
       @media (max-width: 640px) {
         .live-strip { grid-template-columns: 1fr; gap: 0.5rem; }
         .live-card { padding: 0.625rem 0.75rem; }
@@ -1000,7 +1007,7 @@
         }
         if (forming) {
           return Object.assign({}, base, {
-            phase: "forming", rangeHigh: rangeHigh, rangeLow: rangeLow,
+            phase: "forming", rangeHigh: rangeHigh, rangeLow: rangeLow, atr: latestClosed ? latestClosed.atr : null,
             headline: "區間形成中（暫定 " + num(rangeLow) + "–" + num(rangeHigh) + "）",
             note: fmtTime(rangeEnd) + " 區間定案，之後至 " + fmtTime(windowEnd) + " 等待收盤突破。",
             checks: {
@@ -1080,7 +1087,7 @@
         };
         if (ended) {
           return Object.assign({}, base, {
-            phase: "ended", rangeHigh: rangeHigh, rangeLow: rangeLow,
+            phase: "ended", rangeHigh: rangeHigh, rangeLow: rangeLow, atr: refBar ? refBar.atr : null,
             headline: "窗口結束，無訊號",
             note: failedBreakout
               ? fmtTime(failedBreakout.bar.t) + "–" + fmtTime(failedBreakout.bar.t + BAR_SEC) + " K 曾" + (failedBreakout.direction === "long" ? "突破區間高" : "跌破區間低") + "，但" + failedBreakout.reasons.join("、") + "，依趨勢版規則不進場。"
@@ -1089,7 +1096,7 @@
           });
         }
         return Object.assign({}, base, {
-          phase: "waiting", rangeHigh: rangeHigh, rangeLow: rangeLow,
+          phase: "waiting", rangeHigh: rangeHigh, rangeLow: rangeLow, atr: refBar ? refBar.atr : null,
           headline: failedBreakout ? "曾突破但條件不齊，繼續等待" : "等待突破（區間 " + num(rangeLow) + "–" + num(rangeHigh) + "）",
           note: failedBreakout
             ? fmtTime(failedBreakout.bar.t) + "–" + fmtTime(failedBreakout.bar.t + BAR_SEC) + " K " + (failedBreakout.direction === "long" ? "突破" : "跌破") + "但" + failedBreakout.reasons.join("、") + "；窗口至 " + fmtTime(windowEnd) + "，後續 K 棒三條件全成立仍算訊號。"
@@ -1887,6 +1894,15 @@
         updateNotifyUi();
       }
 
+      // 三卡共用：狀態一句原因＋下一個觸發價/還差幾點/參考停損固定欄位
+      window.__liveWhyNext = function (why, trigLabel, trig, dist, refStop) {
+        var f = function (v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString("en-US"); };
+        return '<p class="live-why">' + why + '</p>' +
+          '<dl class="live-next num">' +
+          '<div><dt>' + (trigLabel || "下一個觸發價") + '</dt><dd>' + (typeof trig === "string" ? trig : f(trig)) + '</dd></div>' +
+          '<div><dt>還差幾點</dt><dd>' + (typeof dist === "string" ? dist : f(dist)) + '</dd></div>' +
+          '<div><dt>參考停損</dt><dd style="color:var(--down)">' + (typeof refStop === "string" ? refStop : f(refStop)) + '</dd></div></dl>';
+      };
       // 首屏 ORB 卡：與 SMC 卡並列。優先顯示今日/近6小時訊號，否則目前時段狀態。
       function renderOrbLive(windows, nowEpoch) {
         var el = document.getElementById("orbLiveCard");
@@ -1900,6 +1916,7 @@
           return sameDay || recent;
         }).sort(function (a, b) { return b.signal.signalBarStart - a.signal.signalBarStart; })[0];
         var upd = state.quote ? "更新 " + fmtTime(state.quote.fetchedAt) : "";
+        if (state.quote) window.__txfLastPrice = state.quote.lastPrice;
         if (sigWin) {
           var sig = sigWin.signal, long = sig.direction === "long";
           el.className = "live-card " + (long ? "long" : "short");
@@ -1910,7 +1927,15 @@
             "<div><dt>進場 " + entryDatePrefix(sigWin) + fmtTime(sig.entryTime) + "</dt><dd>" + fmtNum(sig.entryRef) + "</dd></div>" +
             '<div><dt>停損</dt><dd style="color:var(--down)">' + fmtNum(sig.stop) + "</dd></div>" +
             '<div><dt>停利</dt><dd style="color:var(--up)">' + fmtNum(sig.target) + "</dd></div></dl>" +
-            '<p class="live-meta num">訊號 K ' + fmtTime(sig.signalBarStart) + "–" + fmtTime(sig.entryTime) + " 收 " + fmtNum(sig.signalClose) + "</p>";
+            '<p class="live-meta num">訊號 K ' + fmtTime(sig.signalBarStart) + "–" + fmtTime(sig.entryTime) + " 收 " + fmtNum(sig.signalClose) + "</p>" +
+            window.__liveWhyNext(
+              sig.position && sig.position.status === "open"
+                ? "已進場持倉中，守停損 " + fmtNum(sig.stop) + "，目標停利 " + fmtNum(sig.target) + "。"
+                : "訊號已" + (sig.position ? sig.position.label : "成立") + "，等下一個時段開盤區間。",
+              sig.position && sig.position.status === "open" ? "停利觸發價" : "下一個觸發價",
+              sig.position && sig.position.status === "open" ? sig.target : null,
+              sig.position && sig.position.status === "open" && state.quote ? Math.abs(sig.target - state.quote.lastPrice) : null,
+              sig.stop);
           return;
         }
         var cur = windows.find(function (w) { return w.phase === "forming" || w.phase === "waiting"; }) ||
@@ -1918,10 +1943,30 @@
           windows.filter(function (w) { return w.windowEnd <= nowEpoch; }).sort(function (a, b) { return b.windowEnd - a.windowEnd; })[0] ||
           windows[0];
         el.className = "live-card";
+        var lp = state.quote ? state.quote.lastPrice : null;
+        window.__txfLastPrice = lp;
+        var orbWhy, orbTrig = null, orbDist = null, orbStop = null, orbTrigLabel = "下一個觸發價";
+        if ((cur.phase === "waiting" || cur.phase === "forming") && cur.rangeHigh != null && lp != null) {
+          var dHi = Math.abs(cur.rangeHigh - lp), dLo = Math.abs(lp - cur.rangeLow);
+          var toHi = dHi <= dLo;
+          orbTrig = toHi ? cur.rangeHigh : cur.rangeLow;
+          orbDist = toHi ? dHi : dLo;
+          orbStop = cur.atr ? (toHi ? orbTrig - cur.atr : orbTrig + cur.atr) : null;
+          orbWhy = (cur.phase === "forming" ? "開盤區間形成中，暫定" : "等待") +
+            (toHi ? "突破區間高 " : "跌破區間低 ") + fmtNum(orbTrig) + "，還差 " + Math.round(orbDist) + " 點" +
+            (cur.phase === "waiting" ? "（15 分 K 收盤突破才算）" : "") + "。";
+        } else if (cur.phase === "upcoming") {
+          orbWhy = cur.headline + "，區間形成後才有觸發價。";
+        } else if (cur.phase === "ended") {
+          orbWhy = "本時段窗口結束無訊號，等下一個時段開盤區間。";
+        } else {
+          orbWhy = cur.headline + "。";
+        }
         el.innerHTML = '<div class="live-head"><span class="live-badge">ORB</span>' +
           '<span class="live-title">無訊號</span>' +
           '<span class="live-when num">' + cur.label + " " + cur.dateLabel + (upd ? " · " + upd : "") + "</span></div>" +
-          '<p class="live-meta">' + cur.headline + (cur.note ? "。" + cur.note : "") + "</p>";
+          '<p class="live-meta">' + cur.headline + (cur.note ? "。" + cur.note : "") + "</p>" +
+          window.__liveWhyNext(orbWhy, orbTrigLabel, orbTrig, orbDist, orbStop);
       }
 
 
@@ -2415,13 +2460,38 @@
                 '<div><dt>'+(d.position?'進場':'限價掛單')+'</dt><dd>'+x.entry.toLocaleString()+'</dd></div>'+
                 '<div><dt>停損</dt><dd style="color:var(--down)">'+x.stop.toLocaleString()+'</dd></div>'+
                 '<div><dt>停利</dt><dd style="color:var(--up)">'+x.target.toLocaleString()+'</dd></div></dl>'+
-                '<p class="live-meta num">setup '+(x.setup_time||'—')+(x.entry_time?' · 進場 '+x.entry_time:' · TTL 2 根 15 分 K')+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>';
+                '<p class="live-meta num">setup '+(x.setup_time||'—')+(x.entry_time?' · 進場 '+x.entry_time:' · TTL 2 根 15 分 K')+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>'+
+                window.__liveWhyNext(
+                  d.position ? '已進場持倉中，守停損 '+x.stop.toLocaleString()+'，目標停利 '+x.target.toLocaleString()+'。'
+                             : 'setup 成立已掛限價，等價格回測 OB 邊緣 '+x.entry.toLocaleString()+' 成交（TTL 2 根，過期失效）。',
+                  d.position ? '停利觸發價' : '限價觸發價',
+                  d.position ? x.target : x.entry,
+                  window.__txfLastPrice!=null ? Math.abs((d.position?x.target:x.entry)-window.__txfLastPrice) : null,
+                  x.stop);
             }else{
               el.className='live-card';
+              var st=d.structure||{}, ob=st.ob_estimate||null;
+              var lp2=window.__txfLastPrice!=null?window.__txfLastPrice:st.last_close;
+              var smcWhy, smcTrig=null, smcDist=null, smcStop=null, smcLabel='下一個觸發價';
+              if(ob){
+                smcTrig=ob.entry; smcStop=ob.stop; smcLabel='預估限價';
+                smcDist=lp2!=null?Math.abs(ob.entry-lp2):null;
+                smcWhy=(st.bos_status==='confirmed'?'BOS 已確認，':'結構形成中，')+
+                  '等價格'+(st.direction==='long'?'回落':'反彈')+'回測 OB 邊緣 '+Math.round(ob.entry).toLocaleString()+' 被拒絕才掛限價'+
+                  (st.invalidation!=null?'；失效價 '+Math.round(st.invalidation).toLocaleString():'')+'。';
+              }else if(st.bos_level!=null){
+                smcTrig=st.bos_level; smcLabel='BOS 觸發價';
+                smcDist=lp2!=null?Math.abs(st.bos_level-lp2):null;
+                smcStop=st.invalidation!=null?st.invalidation:null;
+                smcWhy='等收盤'+(st.direction==='long'?'突破':'跌破')+' BOS 價 '+Math.round(st.bos_level).toLocaleString()+' 確認結構，之後才等回測 OB。';
+              }else{
+                smcWhy='目前無明確結構，等 CHoCH/BOS 出現才有觸發價。';
+              }
               el.innerHTML='<div class="live-head"><span class="live-badge">SMC 並行</span>'+
                 '<span class="live-title">無訊號</span>'+
                 '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
-                '<p class="live-meta">目前無掛單/持倉 · '+(d.start||'')+' 起前向並行記錄'+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>';
+                '<p class="live-meta">目前無掛單/持倉 · '+(d.start||'')+' 起前向並行記錄'+(d.last_bar?' · 最後 K 棒 '+d.last_bar:'')+'</p>'+
+                window.__liveWhyNext(smcWhy, smcLabel, smcTrig, smcDist, smcStop);
             }
           }).catch(function(){
             var el=document.getElementById('smcLiveCard');if(!el)return;
@@ -2446,7 +2516,12 @@
                 '<div><dt>進場 08:45</dt><dd>'+x.entry.toLocaleString()+'</dd></div>'+
                 '<div><dt>停損</dt><dd style="color:var(--down)">'+x.stop.toLocaleString()+'</dd></div>'+
                 '<div><dt>停利</dt><dd style="color:var(--up)">'+x.target.toLocaleString()+'</dd></div></dl>'+
-                '<p class="live-meta num">跳空 '+(x.gap_pts>0?'+':'')+x.gap_pts+' 點（'+x.gap_atr+'×ATR15，前收 '+x.prev_close.toLocaleString()+'）· 風險約 NT$'+x.risk_ntd.toLocaleString()+' · 13:30 前出場</p>';
+                '<p class="live-meta num">跳空 '+(x.gap_pts>0?'+':'')+x.gap_pts+' 點（'+x.gap_atr+'×ATR15，前收 '+x.prev_close.toLocaleString()+'）· 風險約 NT$'+x.risk_ntd.toLocaleString()+' · 13:30 前出場</p>'+
+                window.__liveWhyNext(
+                  '已進場持倉中，守停損 '+x.stop.toLocaleString()+'，目標停利 '+x.target.toLocaleString()+'，13:30 前出場。',
+                  '停利觸發價', x.target,
+                  window.__txfLastPrice!=null?Math.abs(x.target-window.__txfLastPrice):null,
+                  x.stop);
             }else{
               var hist=(d.history||[]).filter(function(h){return ev&&h.date===ev.date;});
               var last=hist.length?hist[hist.length-1]:null;
@@ -2454,7 +2529,20 @@
               el.innerHTML='<div class="live-head"><span class="live-badge">跳空順勢並行</span>'+
                 '<span class="live-title">'+(last?('已出場 · '+(last.direction==='long'?'做多':'做空')+' '+(last.reason==='stop'?'停損':last.reason==='target'?'停利':'時間出場')):'無訊號')+'</span>'+
                 '<span class="live-when num">更新 '+(d.updated||'—')+'</span></div>'+
-                '<p class="live-meta num">'+(last?('進場 '+last.entry.toLocaleString()+' → 出場 '+last.exit.toLocaleString()+'（'+(last.exit_time||'')+'），'+last.r+'R · 跳空 '+last.gap_pts+' 點（'+last.gap_atr+'×ATR15）'):(ev?('最近判定 '+ev.date+'：跳空 '+(ev.gap_pts>0?'+':'')+ev.gap_pts+' 點（'+ev.gap_atr+'×ATR15），未達 1×ATR15 門檻'):((d.start||'')+' 起前向並行記錄')))+'</p>';
+                '<p class="live-meta num">'+(last?('進場 '+last.entry.toLocaleString()+' → 出場 '+last.exit.toLocaleString()+'（'+(last.exit_time||'')+'），'+last.r+'R · 跳空 '+last.gap_pts+' 點（'+last.gap_atr+'×ATR15）'):(ev?('最近判定 '+ev.date+'：跳空 '+(ev.gap_pts>0?'+':'')+ev.gap_pts+' 點（'+ev.gap_atr+'×ATR15），未達 1×ATR15 門檻'):((d.start||'')+' 起前向並行記錄')))+'</p>'+
+                (function(){
+                  var atr=ev?ev.atr15:null;
+                  if(last) return window.__liveWhyNext(
+                    '今日已出場，等明日 08:45 開盤跳空判定（門檻 ≥1×ATR15'+(atr?'，約 ±'+Math.round(atr)+' 點':'')+'）。',
+                    '明日跳空門檻', atr?'±'+Math.round(atr)+'點':null, null,
+                    atr?'3×ATR≈'+Math.round(3*atr)+'點':null);
+                  if(ev&&atr) return window.__liveWhyNext(
+                    '最近判定跳空 '+Math.abs(ev.gap_pts)+' 點未達門檻 '+Math.round(atr)+' 點，還差 '+Math.max(0,Math.round(atr-Math.abs(ev.gap_pts)))+' 點，等明日 08:45 再判定。',
+                    '跳空門檻', '±'+Math.round(atr)+'點',
+                    Math.max(0,atr-Math.abs(ev.gap_pts)),
+                    '3×ATR≈'+Math.round(3*atr)+'點');
+                  return window.__liveWhyNext('等 08:45 開盤跳空判定，達 1×ATR15 門檻才順勢進場。','跳空門檻',null,null,null);
+                })();
             }
           }).catch(function(){
             var el=document.getElementById('gapLiveCard');if(!el)return;
