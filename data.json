@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:46:37+08:00",
+ "updated": "2026-12-30T09:49:38+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -436,7 +436,7 @@
    "prev_vol_lots": 11939,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 4
+   "day_bars": 0
   },
   {
    "code": "QZF",
@@ -508,7 +508,7 @@
    "prev_vol_lots": 22584,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 4
+   "day_bars": 0
   },
   {
    "code": "QGF",
@@ -556,7 +556,7 @@
    "prev_vol_lots": 9714,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 4
+   "day_bars": 0
   },
   {
    "code": "DPF",
@@ -580,7 +580,7 @@
    "prev_vol_lots": 14693,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 4
+   "day_bars": 0
   },
   {
    "code": "NDF",
@@ -628,10 +628,55 @@
    "prev_vol_lots": 1871,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 4
+   "day_bars": 0
   }
  ],
  "signals": [
+  {
+   "code": "PUF",
+   "name": "小型聯發科期貨",
+   "sym": "2454",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:48",
+   "entry_time": "09:49",
+   "entry": 3685.0,
+   "stop": 3654.31,
+   "target": 3740.25,
+   "atr": 30.69,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 9.9,
+   "prev_week_high": 3900.0,
+   "prev_week_low": 3505.0,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 3690.0,
+   "deviation_atr": 0.163,
+   "no_chase": false,
+   "notify_time": "09:49:33",
+   "no_chase_r": null
+  },
   {
    "code": "FZF",
    "name": "華邦電期貨",
@@ -7636,6 +7681,51 @@
    "kind": "forward",
    "signals": [
     {
+     "code": "PUF",
+     "name": "小型聯發科期貨",
+     "sym": "2454",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:48",
+     "entry_time": "09:49",
+     "entry": 3685.0,
+     "stop": 3654.31,
+     "target": 3740.25,
+     "atr": 30.69,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 9.9,
+     "prev_week_high": 3900.0,
+     "prev_week_low": 3505.0,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 3690.0,
+     "deviation_atr": 0.163,
+     "no_chase": false,
+     "notify_time": "09:49:33",
+     "no_chase_r": null
+    },
+    {
      "code": "FZF",
      "name": "華邦電期貨",
      "sym": "2344",
@@ -8101,17 +8191,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 3,
+    "recorded": 4,
     "settled": 0,
-    "avg_deviation_atr": -0.059,
+    "avg_deviation_atr": -0.004,
     "over_threshold": 0,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 21,
+    "recorded": 22,
     "settled": 18,
-    "avg_deviation_atr": 0.101,
+    "avg_deviation_atr": 0.104,
     "over_threshold": 3,
     "total_r": -10.24,
     "no_chase_total_r": -7.24
