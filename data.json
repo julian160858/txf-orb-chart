@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:45:37+08:00",
+ "updated": "2026-12-30T09:46:37+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -220,7 +220,7 @@
    "prev_vol_lots": 2318,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "FZF",
@@ -244,7 +244,7 @@
    "prev_vol_lots": 47193,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 3
+   "day_bars": 4
   },
   {
    "code": "CAF",
@@ -639,11 +639,19 @@
    "strategy": "ORB",
    "direction": "long",
    "signal_time": "09:30",
-   "status": "no_entry_bar",
+   "entry_time": "09:45",
+   "entry": 101.0,
+   "stop": 99.68,
+   "target": 103.37,
+   "atr": 1.32,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 6.6,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "big_tf_aligned": null,
+   "big_tf_aligned": false,
    "foreign_oi_aligned": false,
    "foreign_oi_change": -3362,
    "foreign_oi_date": "2026-12-29",
@@ -7634,11 +7642,19 @@
      "strategy": "ORB",
      "direction": "long",
      "signal_time": "09:30",
-     "status": "no_entry_bar",
+     "entry_time": "09:45",
+     "entry": 101.0,
+     "stop": 99.68,
+     "target": 103.37,
+     "atr": 1.32,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 6.6,
      "prev_week_high": 110.0,
      "prev_week_low": 97.9,
-     "big_tf_aligned": null,
+     "big_tf_aligned": false,
      "foreign_oi_aligned": false,
      "foreign_oi_change": -3362,
      "foreign_oi_date": "2026-12-29",
