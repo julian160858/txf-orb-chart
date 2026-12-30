@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:31:46+08:00",
+ "updated": "2026-12-30T09:34:38+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -720,6 +720,51 @@
    "deviation_atr": -0.196,
    "no_chase": false,
    "notify_time": "09:31:33",
+   "no_chase_r": null
+  },
+  {
+   "code": "QZF",
+   "name": "力積電期貨",
+   "sym": "6770",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:33",
+   "entry_time": "09:34",
+   "entry": 47.5,
+   "stop": 47.09,
+   "target": 48.24,
+   "atr": 0.41,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 9.8,
+   "prev_week_high": 49.9,
+   "prev_week_low": 45.9,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ],
+   "notify_price": 47.45,
+   "deviation_atr": -0.122,
+   "no_chase": false,
+   "notify_time": "09:34:33",
    "no_chase_r": null
   }
  ],
@@ -7521,6 +7566,51 @@
      "no_chase": false,
      "notify_time": "09:31:33",
      "no_chase_r": null
+    },
+    {
+     "code": "QZF",
+     "name": "力積電期貨",
+     "sym": "6770",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:33",
+     "entry_time": "09:34",
+     "entry": 47.5,
+     "stop": 47.09,
+     "target": 48.24,
+     "atr": 0.41,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 9.8,
+     "prev_week_high": 49.9,
+     "prev_week_low": 45.9,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ],
+     "notify_price": 47.45,
+     "deviation_atr": -0.122,
+     "no_chase": false,
+     "notify_time": "09:34:33",
+     "no_chase_r": null
     }
    ],
    "pool_version": "2026-12-30"
@@ -7695,17 +7785,17 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 2,
+    "recorded": 3,
     "settled": 0,
-    "avg_deviation_atr": -0.028,
+    "avg_deviation_atr": -0.059,
     "over_threshold": 0,
     "total_r": 0,
     "no_chase_total_r": 0
    },
    "cumulative": {
-    "recorded": 20,
+    "recorded": 21,
     "settled": 18,
-    "avg_deviation_atr": 0.112,
+    "avg_deviation_atr": 0.101,
     "over_threshold": 3,
     "total_r": -10.24,
     "no_chase_total_r": -7.24
@@ -7720,7 +7810,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 0
+    "open": 1
    },
    "cumulative": {
     "trades": 10,
@@ -7728,7 +7818,7 @@
     "total_r": -0.63,
     "avg_r": -0.063,
     "losses": 6,
-    "open": 0
+    "open": 1
    },
    "daily": {
     "2026-12-24": {
@@ -7761,7 +7851,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 0
+     "open": 1
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
