@@ -3115,6 +3115,24 @@
    "r": null,
    "pnl": null,
    "setup_time": "2026-12-30 15:00"
+  },
+  {
+   "date": "2026-12-31",
+   "session": "us",
+   "direction": "short",
+   "version": "smc",
+   "source": "forward",
+   "status": "expired_smc",
+   "entry_time": null,
+   "entry": null,
+   "stop": 38625.4,
+   "target": 38096.2,
+   "exit_time": null,
+   "exit": null,
+   "reason": null,
+   "r": null,
+   "pnl": null,
+   "setup_time": "2026-12-31 02:30"
   }
  ],
  "event_calendar": [
