@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:27:38+08:00",
+ "updated": "2026-12-30T11:36:37+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -76,7 +76,7 @@
    "prev_vol_lots": 12318,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "SFF",
@@ -100,7 +100,7 @@
    "prev_vol_lots": 2646,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "PUF",
@@ -124,7 +124,7 @@
    "prev_vol_lots": 5135,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "DQF",
@@ -148,7 +148,7 @@
    "prev_vol_lots": 47041,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "CCF",
@@ -172,7 +172,7 @@
    "prev_vol_lots": 54277,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "CHF",
@@ -196,7 +196,7 @@
    "prev_vol_lots": 53858,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "UOF",
@@ -220,7 +220,7 @@
    "prev_vol_lots": 2318,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "FZF",
@@ -244,7 +244,7 @@
    "prev_vol_lots": 47193,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "CAF",
@@ -268,7 +268,7 @@
    "prev_vol_lots": 64026,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "UHF",
@@ -292,7 +292,7 @@
    "prev_vol_lots": 3184,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "CYF",
@@ -316,7 +316,7 @@
    "prev_vol_lots": 29422,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "QEF",
@@ -340,7 +340,7 @@
    "prev_vol_lots": 19818,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "DIF",
@@ -364,7 +364,7 @@
    "prev_vol_lots": 15566,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "PLF",
@@ -388,7 +388,7 @@
    "prev_vol_lots": 5687,
    "prev_week_high": 64.4,
    "prev_week_low": 55.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "MBF",
@@ -412,7 +412,7 @@
    "prev_vol_lots": 14864,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "HSF",
@@ -436,7 +436,7 @@
    "prev_vol_lots": 11939,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "QZF",
@@ -460,7 +460,7 @@
    "prev_vol_lots": 42840,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "LUF",
@@ -484,7 +484,7 @@
    "prev_vol_lots": 29995,
    "prev_week_high": 304.5,
    "prev_week_low": 251.5,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "KGF",
@@ -508,7 +508,7 @@
    "prev_vol_lots": 22584,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "QGF",
@@ -532,7 +532,7 @@
    "prev_vol_lots": 9042,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "OZF",
@@ -556,7 +556,7 @@
    "prev_vol_lots": 9714,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "DPF",
@@ -580,7 +580,7 @@
    "prev_vol_lots": 14693,
    "prev_week_high": 34.9,
    "prev_week_low": 32.05,
-   "day_bars": 10
+   "day_bars": 11
   },
   {
    "code": "NDF",
@@ -604,7 +604,7 @@
    "prev_vol_lots": 7416,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 10
+   "day_bars": 0
   },
   {
    "code": "QRF",
@@ -628,7 +628,7 @@
    "prev_vol_lots": 1871,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 10
+   "day_bars": 11
   }
  ],
  "signals": [
@@ -803,82 +803,6 @@
    "no_chase_r": -1.0
   },
   {
-   "code": "FZF",
-   "name": "華邦電期貨",
-   "sym": "2344",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "09:30",
-   "entry_time": "09:45",
-   "entry": 101.0,
-   "stop": 99.68,
-   "target": 103.37,
-   "atr": 1.32,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 6.6,
-   "prev_week_high": 110.0,
-   "prev_week_low": 97.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "FZF",
-   "name": "華邦電期貨",
-   "sym": "2344",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "10:17",
-   "entry_time": "10:18",
-   "entry": 100.5,
-   "stop": 99.19,
-   "target": 102.85,
-   "atr": 1.31,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 6.6,
-   "prev_week_high": 110.0,
-   "prev_week_low": 97.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
    "code": "CAF",
    "name": "南亞期貨",
    "sym": "1303",
@@ -1047,167 +971,6 @@
    "no_chase": false,
    "notify_time": "09:31:33",
    "no_chase_r": null
-  },
-  {
-   "code": "DIF",
-   "name": "旺宏期貨",
-   "sym": "2337",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "09:30",
-   "entry_time": "09:45",
-   "entry": 60.7,
-   "stop": 60.14,
-   "target": 61.71,
-   "atr": 0.56,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 9.3,
-   "prev_week_high": 63.9,
-   "prev_week_low": 57.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ]
-  },
-  {
-   "code": "DIF",
-   "name": "旺宏期貨",
-   "sym": "2337",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "09:30",
-   "entry_time": "09:31",
-   "entry": 60.3,
-   "stop": 59.79,
-   "target": 61.22,
-   "atr": 0.51,
-   "status": "target",
-   "exit_time": "10:40",
-   "exit_price": 61.22,
-   "r": 1.8,
-   "atr_tick": 9.3,
-   "prev_week_high": 63.9,
-   "prev_week_low": 57.9,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 60.2,
-   "deviation_atr": -0.196,
-   "no_chase": false,
-   "notify_time": "09:31:33",
-   "no_chase_r": 1.8
-  },
-  {
-   "code": "HSF",
-   "name": "長榮航期貨",
-   "sym": "2618",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "10:15",
-   "entry_time": "10:30",
-   "entry": 47.1,
-   "stop": 46.8,
-   "target": 47.64,
-   "atr": 0.3,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 7.9,
-   "prev_week_high": 48.95,
-   "prev_week_low": 44.5,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "HSF",
-   "name": "長榮航期貨",
-   "sym": "2618",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "10:18",
-   "entry_time": "10:19",
-   "entry": 47.05,
-   "stop": 46.76,
-   "target": 47.57,
-   "atr": 0.29,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 7.9,
-   "prev_week_high": 48.95,
-   "prev_week_low": 44.5,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
   },
   {
    "code": "QZF",
@@ -8287,82 +8050,6 @@
      "no_chase_r": -1.0
     },
     {
-     "code": "FZF",
-     "name": "華邦電期貨",
-     "sym": "2344",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "09:30",
-     "entry_time": "09:45",
-     "entry": 101.0,
-     "stop": 99.68,
-     "target": 103.37,
-     "atr": 1.32,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 6.6,
-     "prev_week_high": 110.0,
-     "prev_week_low": 97.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
-     "code": "FZF",
-     "name": "華邦電期貨",
-     "sym": "2344",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "10:17",
-     "entry_time": "10:18",
-     "entry": 100.5,
-     "stop": 99.19,
-     "target": 102.85,
-     "atr": 1.31,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 6.6,
-     "prev_week_high": 110.0,
-     "prev_week_low": 97.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
      "code": "CAF",
      "name": "南亞期貨",
      "sym": "1303",
@@ -8531,167 +8218,6 @@
      "no_chase": false,
      "notify_time": "09:31:33",
      "no_chase_r": null
-    },
-    {
-     "code": "DIF",
-     "name": "旺宏期貨",
-     "sym": "2337",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "09:30",
-     "entry_time": "09:45",
-     "entry": 60.7,
-     "stop": 60.14,
-     "target": 61.71,
-     "atr": 0.56,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 9.3,
-     "prev_week_high": 63.9,
-     "prev_week_low": 57.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ]
-    },
-    {
-     "code": "DIF",
-     "name": "旺宏期貨",
-     "sym": "2337",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "09:30",
-     "entry_time": "09:31",
-     "entry": 60.3,
-     "stop": 59.79,
-     "target": 61.22,
-     "atr": 0.51,
-     "status": "target",
-     "exit_time": "10:40",
-     "exit_price": 61.22,
-     "r": 1.8,
-     "atr_tick": 9.3,
-     "prev_week_high": 63.9,
-     "prev_week_low": 57.9,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 60.2,
-     "deviation_atr": -0.196,
-     "no_chase": false,
-     "notify_time": "09:31:33",
-     "no_chase_r": 1.8
-    },
-    {
-     "code": "HSF",
-     "name": "長榮航期貨",
-     "sym": "2618",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "10:15",
-     "entry_time": "10:30",
-     "entry": 47.1,
-     "stop": 46.8,
-     "target": 47.64,
-     "atr": 0.3,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 7.9,
-     "prev_week_high": 48.95,
-     "prev_week_low": 44.5,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
-     "code": "HSF",
-     "name": "長榮航期貨",
-     "sym": "2618",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "10:18",
-     "entry_time": "10:19",
-     "entry": 47.05,
-     "stop": 46.76,
-     "target": 47.57,
-     "atr": 0.29,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 7.9,
-     "prev_week_high": 48.95,
-     "prev_week_low": 44.5,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
     },
     {
      "code": "QZF",
@@ -8923,28 +8449,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 79,
-    "wins": 36,
-    "total_r": 12.95,
-    "avg_r": 0.164
+    "trades": 78,
+    "wins": 35,
+    "total_r": 11.15,
+    "avg_r": 0.143
    },
    "A": {
-    "trades": 52,
-    "wins": 25,
-    "total_r": 14.12,
-    "avg_r": 0.272
+    "trades": 51,
+    "wins": 24,
+    "total_r": 12.32,
+    "avg_r": 0.242
    },
    "B": {
-    "trades": 53,
-    "wins": 15,
-    "total_r": -15.42,
-    "avg_r": -0.291
+    "trades": 52,
+    "wins": 14,
+    "total_r": -17.22,
+    "avg_r": -0.331
    },
    "AB": {
-    "trades": 37,
-    "wins": 11,
-    "total_r": -8.18,
-    "avg_r": -0.221
+    "trades": 36,
+    "wins": 10,
+    "total_r": -9.98,
+    "avg_r": -0.277
    }
   },
   "MOM": {
@@ -8978,10 +8504,10 @@
      "avg_r": -0.37
     },
     "not_aligned": {
-     "trades": 62,
-     "wins": 32,
-     "total_r": 19.24,
-     "avg_r": 0.31
+     "trades": 61,
+     "wins": 31,
+     "total_r": 17.44,
+     "avg_r": 0.286
     }
    },
    "MOM": {
@@ -9024,10 +8550,10 @@
      "avg_r": -0.237
     },
     "not_aligned": {
-     "trades": 56,
-     "wins": 29,
-     "total_r": 18.41,
-     "avg_r": 0.329
+     "trades": 55,
+     "wins": 28,
+     "total_r": 16.61,
+     "avg_r": 0.302
     }
    },
    "MOM": {
@@ -9052,10 +8578,10 @@
      "avg_r": -0.279
     },
     "not_aligned": {
-     "trades": 24,
-     "wins": 8,
-     "total_r": -4.55,
-     "avg_r": -0.19
+     "trades": 23,
+     "wins": 7,
+     "total_r": -6.35,
+     "avg_r": -0.276
     }
    }
   },
@@ -9063,20 +8589,20 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 6,
-    "settled": 2,
-    "avg_deviation_atr": -0.002,
+    "recorded": 5,
+    "settled": 1,
+    "avg_deviation_atr": 0.036,
     "over_threshold": 0,
-    "total_r": 0.8,
-    "no_chase_total_r": 0.8
+    "total_r": -1.0,
+    "no_chase_total_r": -1.0
    },
    "cumulative": {
-    "recorded": 24,
-    "settled": 20,
-    "avg_deviation_atr": 0.095,
+    "recorded": 23,
+    "settled": 19,
+    "avg_deviation_atr": 0.108,
     "over_threshold": 3,
-    "total_r": -9.44,
-    "no_chase_total_r": -6.44
+    "total_r": -11.24,
+    "no_chase_total_r": -8.24
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
