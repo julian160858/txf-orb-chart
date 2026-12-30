@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:30:37+08:00",
+ "updated": "2026-12-30T10:31:37+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -124,7 +124,7 @@
    "prev_vol_lots": 5135,
    "prev_week_high": 3900.0,
    "prev_week_low": 3505.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "DQF",
@@ -292,7 +292,7 @@
    "prev_vol_lots": 3184,
    "prev_week_high": 2575.0,
    "prev_week_low": 2115.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "CYF",
@@ -1128,80 +1128,6 @@
    "no_chase": false,
    "notify_time": "09:34:33",
    "no_chase_r": null
-  },
-  {
-   "code": "DPF",
-   "name": "第一金期貨",
-   "sym": "2892",
-   "strategy": "ORB",
-   "direction": "short",
-   "signal_time": "10:15",
-   "entry_time": "10:30",
-   "entry": 32.2,
-   "stop": 32.36,
-   "target": 31.91,
-   "atr": 0.16,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 6.2,
-   "prev_week_high": 34.9,
-   "prev_week_low": 32.05,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": true,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
-   ]
-  },
-  {
-   "code": "DPF",
-   "name": "第一金期貨",
-   "sym": "2892",
-   "strategy": "HYB",
-   "direction": "short",
-   "signal_time": "10:29",
-   "entry_time": "10:30",
-   "entry": 32.2,
-   "stop": 32.36,
-   "target": 31.92,
-   "atr": 0.16,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 6.2,
-   "prev_week_high": 34.9,
-   "prev_week_low": 32.05,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": true,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": 1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": false,
-   "groups": [
-    "BASE"
-   ]
   },
   {
    "code": "QRF",
@@ -8447,80 +8373,6 @@
      "no_chase": false,
      "notify_time": "09:34:33",
      "no_chase_r": null
-    },
-    {
-     "code": "DPF",
-     "name": "第一金期貨",
-     "sym": "2892",
-     "strategy": "ORB",
-     "direction": "short",
-     "signal_time": "10:15",
-     "entry_time": "10:30",
-     "entry": 32.2,
-     "stop": 32.36,
-     "target": 31.91,
-     "atr": 0.16,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 6.2,
-     "prev_week_high": 34.9,
-     "prev_week_low": 32.05,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": true,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
-    },
-    {
-     "code": "DPF",
-     "name": "第一金期貨",
-     "sym": "2892",
-     "strategy": "HYB",
-     "direction": "short",
-     "signal_time": "10:29",
-     "entry_time": "10:30",
-     "entry": 32.2,
-     "stop": 32.36,
-     "target": 31.92,
-     "atr": 0.16,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 6.2,
-     "prev_week_high": 34.9,
-     "prev_week_low": 32.05,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": true,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": 1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": false,
-     "groups": [
-      "BASE"
-     ]
     },
     {
      "code": "QRF",
