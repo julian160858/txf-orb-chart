@@ -663,6 +663,7 @@
         <button type="button" class="tab-btn" id="tabBtnSwing" role="tab">股期波段</button>
         <button type="button" class="tab-btn" id="tabBtnFlow" role="tab">大盤金流</button>
         <button type="button" class="tab-btn" id="tabBtnDealer" role="tab">莊家損益</button>
+        <button type="button" class="tab-btn" id="tabBtnLedger" role="tab">100萬帳本</button>
       </div>
       <div class="fresh-bar" id="freshBar" role="status" aria-live="polite"><span class="fresh-badge" id="freshBadge">載入中</span><span id="freshText">資料狀態確認中…</span><span id="freshPos"></span></div>
       <div class="exposure-bar" id="exposureBar" role="status" aria-live="polite"><span>曝險總覽載入中…</span></div>
@@ -853,7 +854,14 @@
 <footer>主圖：莊家損益（億）vs 結算點位——綠底賺錢區間、紅底虧錢區間、★最大賺錢位置、莊家總損益一條粗線、台指期現價（藍線，約延遲 1 分鐘）。副圖一：各履約價 GEX（億/指數1%，BS gamma×未平倉×乘數，IV 由結算價反推）與 Gamma Flip。副圖二：各履約價 call/put 未平倉量。Call/Put Wall 以分拆 GEX 評分（call 只取現價上方、put 只取下方、排除 ATM、距離 0.5×日ATR14 衰減），Pin Zone 為兩牆走廊；OI 快照歷史每日盤後存檔。資料：期交所選擇權盤後未平倉，交易日 16:30 更新。研究用途，非投資建議。</footer>
       </div>
     </main>
-    <script>
+    <div id="tab-ledger" hidden><section>
+<h2>100 萬紙上帳本</h2>
+<p>2026-12-31 起，假設本金 NT$1,000,000，依現有策略訊號紙上操作：單筆風險約 1% 定口數、同向曝險上限 5%。只記錄、不下單。</p>
+<div id="ledgerSummary">載入中…</div>
+<canvas id="ledgerCurve" height="220" style="width:100%;max-height:240px"></canvas>
+<div id="ledgerTrades"></div>
+</section></div>
+<script>
       "use strict";
       /* 台指期 ORB 即時 K 棒圖（公開版）
          行情：瀏覽器直接抓鉅亨網公開 API（TWF:TXF:FUTURES 1 分 K，延遲約 1 分鐘，
@@ -2610,12 +2618,15 @@
         document.getElementById("tab-swing").hidden = which !== "swing";
         document.getElementById("tab-flow").hidden = which !== "flow";
         document.getElementById("tab-dealer").hidden = which !== "dealer";
+        document.getElementById("tab-ledger").hidden = which !== "ledger";
         document.getElementById("tabBtnTxf").classList.toggle("active", which === "txf");
         document.getElementById("tabBtnTxfSwing").classList.toggle("active", which === "txfswing");
         document.getElementById("tabBtnScreener").classList.toggle("active", which === "screener");
         document.getElementById("tabBtnSwing").classList.toggle("active", which === "swing");
         document.getElementById("tabBtnFlow").classList.toggle("active", which === "flow");
         document.getElementById("tabBtnDealer").classList.toggle("active", which === "dealer");
+        document.getElementById("tabBtnLedger").classList.toggle("active", which === "ledger");
+        if (which === "ledger" && window.ledgerRefresh) window.ledgerRefresh();
         if (which === "txfswing" && window.txfSwingRefresh) window.txfSwingRefresh();
         if (which === "dealer" && window.dealerRefresh) window.dealerRefresh();
         if (which === "flow" && window.flowRefresh) window.flowRefresh();
@@ -2628,11 +2639,13 @@
       document.getElementById("tabBtnSwing").addEventListener("click", function () { switchTab("swing"); });
       document.getElementById("tabBtnFlow").addEventListener("click", function () { switchTab("flow"); });
       document.getElementById("tabBtnDealer").addEventListener("click", function () { switchTab("dealer"); });
+      document.getElementById("tabBtnLedger").addEventListener("click", function () { switchTab("ledger"); });
       if (location.hash === "#txfswing") switchTab("txfswing");
       if (location.hash === "#screener") switchTab("screener");
       if (location.hash === "#swing") switchTab("swing");
       if (location.hash === "#flow") switchTab("flow");
       if (location.hash === "#dealer") switchTab("dealer");
+      if (location.hash === "#ledger") switchTab("ledger");
 
 (function(){
 
@@ -4153,6 +4166,31 @@ window.addEventListener('resize',draw);
   setMode(saved==="simple",false);
   setInterval(function(){if(document.body.classList.contains("simple-mode"))render();},2000);
 })();
+</script>
+
+<script>
+window.ledgerRefresh=function(){
+ fetch("paper_ledger.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+  const fmt=n=>(n==null?"—":Number(n).toLocaleString("zh-TW"));
+  const col=n=>n>0?"#c0392b":(n<0?"#1e8449":"inherit");
+  document.getElementById("ledgerSummary").innerHTML=
+   "<p><b>淨值 NT$"+fmt(d.equity)+"</b>（累計 <span style='color:"+col(d.total_pnl)+"'>"+fmt(d.total_pnl)+"</span>）｜今日損益 <span style='color:"+col(d.today_pnl)+"'>"+fmt(d.today_pnl)+"</span>｜持倉 "+d.open_positions.length+" 筆"+
+   (d.open_positions.length?"："+d.open_positions.map(p=>p.symbol+" "+(p.direction==="long"?"多":"空")+" "+p.qty+"口").join("、"):"")+
+   "<br><small>更新 "+d.updated+"｜"+d.rules.risk_per_trade+"｜"+d.rules.exposure_cap+"</small></p>";
+  const c=document.getElementById("ledgerCurve"),x=c.getContext("2d");
+  c.width=c.clientWidth*2;c.height=440;const pts=d.curve.map(p=>p.equity);
+  const mn=Math.min(...pts,d.capital),mx=Math.max(...pts,d.capital),pad=(mx-mn)*0.1||1000;
+  x.clearRect(0,0,c.width,c.height);x.strokeStyle="#888";x.setLineDash([6,6]);x.beginPath();
+  const y0=c.height-((d.capital-(mn-pad))/((mx+pad)-(mn-pad)))*c.height;x.moveTo(0,y0);x.lineTo(c.width,y0);x.stroke();x.setLineDash([]);
+  x.strokeStyle="#2471a3";x.lineWidth=3;x.beginPath();
+  pts.forEach((v,i)=>{const px=pts.length<2?c.width/2:i/(pts.length-1)*(c.width-20)+10;
+   const py=c.height-((v-(mn-pad))/((mx+pad)-(mn-pad)))*(c.height-20)-10;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+  let t="<table><thead><tr><th>進場</th><th>策略</th><th>商品</th><th>方向</th><th>口數</th><th>進場價</th><th>出場價</th><th>損益 NT$</th><th>淨值</th></tr></thead><tbody>";
+  if(!d.trades.length)t+="<tr><td colspan='9'>尚無交易，2026-12-31 訊號起記</td></tr>";
+  d.trades.slice().reverse().forEach(p=>{t+="<tr><td>"+(p.entry_time||"—")+"</td><td>"+p.strategy+"</td><td>"+p.symbol+"</td><td>"+(p.direction==="long"?"做多":"做空")+"</td><td>"+(p.qty||0)+"</td><td>"+fmt(p.entry)+"</td><td>"+fmt(p.exit)+"</td><td style='color:"+col(p.pnl)+"'>"+fmt(p.pnl)+(p.note?"<br><small>"+p.note+"</small>":"")+"</td><td>"+fmt(p.equity_after)+"</td></tr>";});
+  document.getElementById("ledgerTrades").innerHTML=t+"</tbody></table>";
+ }).catch(()=>{document.getElementById("ledgerSummary").textContent="帳本資料載入失敗，稍後重試。";});
+};
 </script>
 </body>
 </html>
