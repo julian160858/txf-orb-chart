@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:18:38+08:00",
+ "updated": "2026-12-30T10:19:38+08:00",
  "date": "2026-12-30",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -810,10 +810,10 @@
    "stop": 279.16,
    "target": 289.91,
    "atr": 3.84,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:15",
+   "exit_price": 279.16,
+   "r": -1.0,
    "atr_tick": 9.5,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
@@ -967,6 +967,44 @@
    "no_chase": false,
    "notify_time": "09:31:33",
    "no_chase_r": null
+  },
+  {
+   "code": "HSF",
+   "name": "長榮航期貨",
+   "sym": "2618",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:18",
+   "entry_time": "10:19",
+   "entry": 47.05,
+   "stop": 46.76,
+   "target": 47.57,
+   "atr": 0.29,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.9,
+   "prev_week_high": 48.95,
+   "prev_week_low": 44.5,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "QZF",
@@ -7979,10 +8017,10 @@
      "stop": 279.16,
      "target": 289.91,
      "atr": 3.84,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:15",
+     "exit_price": 279.16,
+     "r": -1.0,
      "atr_tick": 9.5,
      "prev_week_high": 308.5,
      "prev_week_low": 263.0,
@@ -8138,6 +8176,44 @@
      "no_chase_r": null
     },
     {
+     "code": "HSF",
+     "name": "長榮航期貨",
+     "sym": "2618",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:18",
+     "entry_time": "10:19",
+     "entry": 47.05,
+     "stop": 46.76,
+     "target": 47.57,
+     "atr": 0.29,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.9,
+     "prev_week_high": 48.95,
+     "prev_week_low": 44.5,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
      "code": "QZF",
      "name": "力積電期貨",
      "sym": "6770",
@@ -8267,28 +8343,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 63,
+    "trades": 64,
     "wins": 34,
-    "total_r": 16.95,
-    "avg_r": 0.269
+    "total_r": 15.95,
+    "avg_r": 0.249
    },
    "A": {
-    "trades": 43,
+    "trades": 44,
     "wins": 23,
-    "total_r": 11.46,
-    "avg_r": 0.267
+    "total_r": 10.46,
+    "avg_r": 0.238
    },
    "B": {
-    "trades": 36,
+    "trades": 37,
     "wins": 14,
-    "total_r": -4.91,
-    "avg_r": -0.136
+    "total_r": -5.91,
+    "avg_r": -0.16
    },
    "AB": {
-    "trades": 27,
+    "trades": 28,
     "wins": 10,
-    "total_r": -5.28,
-    "avg_r": -0.196
+    "total_r": -6.28,
+    "avg_r": -0.224
    }
   },
   "HYB": {
@@ -8334,10 +8410,10 @@
      "avg_r": 0.339
     },
     "not_aligned": {
-     "trades": 53,
+     "trades": 54,
      "wins": 28,
-     "total_r": 13.56,
-     "avg_r": 0.256
+     "total_r": 12.56,
+     "avg_r": 0.233
     }
    },
    "HYB": {
@@ -8380,10 +8456,10 @@
      "avg_r": -0.167
     },
     "not_aligned": {
-     "trades": 45,
+     "trades": 46,
      "wins": 27,
-     "total_r": 19.95,
-     "avg_r": 0.443
+     "total_r": 18.95,
+     "avg_r": 0.412
     }
    },
    "HYB": {
