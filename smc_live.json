@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 11:32",
+ "updated": "2026-12-30 11:47",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -18,7 +18,7 @@
   "period": "2026-11-13~12-24 期交所逐筆，576組掃描挑選、灌水"
  },
  "note": "SMC平台中央組並行記錄（只通知、不下單、不改主推）；R含成本16點；累積20–30筆再評估。",
- "last_bar": "2026-12-30 11:15",
+ "last_bar": "2026-12-30 11:30",
  "structure": {
   "trend": "long",
   "stage": "choch",
@@ -97,7 +97,7 @@
    "risk_pts": 199.8,
    "estimated": true
   },
-  "last_close": 39021.0
+  "last_close": 39049.0
  },
  "pending": null,
  "position": null,
