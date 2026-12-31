@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:50:38+08:00",
+ "updated": "2026-12-31T10:54:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -906,10 +906,10 @@
    "stop": 182.86,
    "target": 174.85,
    "atr": 2.86,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 182.86,
+   "r": -1.0,
    "atr_tick": 7.4,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
@@ -943,10 +943,10 @@
    "stop": 182.86,
    "target": 174.85,
    "atr": 2.86,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:54",
+   "exit_price": 182.86,
+   "r": -1.0,
    "atr_tick": 7.4,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
@@ -1177,10 +1177,10 @@
    "stop": 788.23,
    "target": 756.78,
    "atr": 11.23,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:45",
+   "exit_price": 788.23,
+   "r": -1.0,
    "atr_tick": 13.9,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
@@ -9575,10 +9575,10 @@
      "stop": 182.86,
      "target": 174.85,
      "atr": 2.86,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 182.86,
+     "r": -1.0,
      "atr_tick": 7.4,
      "prev_week_high": 210.0,
      "prev_week_low": 175.5,
@@ -9612,10 +9612,10 @@
      "stop": 182.86,
      "target": 174.85,
      "atr": 2.86,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:54",
+     "exit_price": 182.86,
+     "r": -1.0,
      "atr_tick": 7.4,
      "prev_week_high": 210.0,
      "prev_week_low": 175.5,
@@ -9846,10 +9846,10 @@
      "stop": 788.23,
      "target": 756.78,
      "atr": 11.23,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:45",
+     "exit_price": 788.23,
+     "r": -1.0,
      "atr_tick": 13.9,
      "prev_week_high": 935.0,
      "prev_week_low": 758.0,
@@ -10276,16 +10276,16 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 76,
+    "trades": 78,
     "wins": 41,
-    "total_r": 18.71,
-    "avg_r": 0.246
+    "total_r": 16.71,
+    "avg_r": 0.214
    },
    "A": {
-    "trades": 52,
+    "trades": 53,
     "wins": 28,
-    "total_r": 13.04,
-    "avg_r": 0.251
+    "total_r": 12.04,
+    "avg_r": 0.227
    },
    "B": {
     "trades": 48,
@@ -10302,10 +10302,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 92,
+    "trades": 93,
     "wins": 44,
-    "total_r": 18.27,
-    "avg_r": 0.199
+    "total_r": 17.27,
+    "avg_r": 0.186
    },
    "A": {
     "trades": 59,
@@ -10343,10 +10343,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 65,
+     "trades": 67,
      "wins": 35,
-     "total_r": 16.32,
-     "avg_r": 0.251
+     "total_r": 14.32,
+     "avg_r": 0.214
     }
    },
    "HYB": {
@@ -10357,10 +10357,10 @@
      "avg_r": -0.405
     },
     "not_aligned": {
-     "trades": 74,
+     "trades": 75,
      "wins": 40,
-     "total_r": 25.56,
-     "avg_r": 0.345
+     "total_r": 24.56,
+     "avg_r": 0.327
     }
    },
    "MOM": {
@@ -10383,10 +10383,10 @@
    "note": "外資淨未平倉變化同向標記（前一交易日變化方向與訊號同向），只標記不改主推/推播/規則。回測 TXF ORB R+0.399、股期主推 +0.457（樣本小、多重檢定灌水）。舊前向以事前已知資料回填。",
    "ORB": {
     "aligned": {
-     "trades": 19,
+     "trades": 21,
      "wins": 7,
-     "total_r": -4.0,
-     "avg_r": -0.211
+     "total_r": -6.0,
+     "avg_r": -0.286
     },
     "not_aligned": {
      "trades": 57,
@@ -10397,10 +10397,10 @@
    },
    "HYB": {
     "aligned": {
-     "trades": 24,
+     "trades": 25,
      "wins": 7,
-     "total_r": -6.46,
-     "avg_r": -0.269
+     "total_r": -7.46,
+     "avg_r": -0.298
     },
     "not_aligned": {
      "trades": 68,
