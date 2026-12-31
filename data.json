@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:12:38+08:00",
+ "updated": "2026-12-31T10:15:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -94,7 +94,7 @@
    "prev_vol_lots": 13782,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DQF",
@@ -118,7 +118,7 @@
    "prev_vol_lots": 34074,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CCF",
@@ -142,7 +142,7 @@
    "prev_vol_lots": 35412,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "FZF",
@@ -166,7 +166,7 @@
    "prev_vol_lots": 38133,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "SFF",
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QSF",
@@ -214,7 +214,7 @@
    "prev_vol_lots": 17730,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "UOF",
@@ -238,7 +238,7 @@
    "prev_vol_lots": 2028,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "FTF",
@@ -262,7 +262,7 @@
    "prev_vol_lots": 33541,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CHF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 36596,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QZF",
@@ -310,7 +310,7 @@
    "prev_vol_lots": 21765,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CAF",
@@ -334,7 +334,7 @@
    "prev_vol_lots": 45020,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "CYF",
@@ -358,7 +358,7 @@
    "prev_vol_lots": 26704,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DIF",
@@ -382,7 +382,7 @@
    "prev_vol_lots": 15866,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QGF",
@@ -406,7 +406,7 @@
    "prev_vol_lots": 7756,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "DEF",
@@ -430,7 +430,7 @@
    "prev_vol_lots": 35295,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "HSF",
@@ -454,7 +454,7 @@
    "prev_vol_lots": 20040,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "ULF",
@@ -478,7 +478,7 @@
    "prev_vol_lots": 4032,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "OZF",
@@ -502,7 +502,7 @@
    "prev_vol_lots": 7691,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "MBF",
@@ -526,7 +526,7 @@
    "prev_vol_lots": 9063,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "PBF",
@@ -550,7 +550,7 @@
    "prev_vol_lots": 22844,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "NDF",
@@ -574,7 +574,7 @@
    "prev_vol_lots": 6242,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QMF",
@@ -598,7 +598,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 420.0,
    "prev_week_low": 350.0,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "KGF",
@@ -622,7 +622,7 @@
    "prev_vol_lots": 36883,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 5
+   "day_bars": 6
   },
   {
    "code": "QRF",
@@ -739,6 +739,44 @@
    "code": "FTF",
    "name": "華通期貨",
    "sym": "2313",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "10:00",
+   "entry_time": "10:15",
+   "entry": 182.5,
+   "stop": 179.96,
+   "target": 187.08,
+   "atr": 2.54,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.1,
+   "prev_week_high": 195.0,
+   "prev_week_low": 168.0,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "FTF",
+   "name": "華通期貨",
+   "sym": "2313",
    "strategy": "HYB",
    "direction": "long",
    "signal_time": "10:10",
@@ -772,6 +810,120 @@
     "BASE",
     "B"
    ]
+  },
+  {
+   "code": "CAF",
+   "name": "南亞期貨",
+   "sym": "1303",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:00",
+   "entry_time": "10:15",
+   "entry": 180.0,
+   "stop": 182.86,
+   "target": 174.85,
+   "atr": 2.86,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.4,
+   "prev_week_high": 210.0,
+   "prev_week_low": 175.5,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "10:00",
+   "entry_time": "10:15",
+   "entry": 953.0,
+   "stop": 939.12,
+   "target": 977.98,
+   "atr": 13.88,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.8,
+   "prev_week_high": 867.0,
+   "prev_week_low": 717.0,
+   "big_tf_aligned": true,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 3,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
+   "code": "QGF",
+   "name": "小型瑞昱期貨",
+   "sym": "2379",
+   "strategy": "MOM",
+   "direction": "long",
+   "signal_time": "10:00",
+   "entry_time": "10:15",
+   "entry": 953.0,
+   "stop": 939.12,
+   "target": 977.98,
+   "atr": 13.88,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 8.8,
+   "prev_week_high": 867.0,
+   "prev_week_low": 717.0,
+   "big_tf_aligned": true,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 3,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "groups": [
+    "OBS"
+   ],
+   "market_aligned": null,
+   "market_or_aligned": null
   },
   {
    "code": "QGF",
@@ -1197,6 +1349,36 @@
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
    "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
+   "code": "QRF",
+   "name": "小型華碩期貨",
+   "sym": "2357",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "10:00",
+   "status": "no_entry_bar",
+   "atr_tick": 7.1,
+   "prev_week_high": 821.0,
+   "prev_week_low": 775.0,
+   "big_tf_aligned": null,
    "foreign_oi_aligned": false,
    "foreign_oi_change": -3362,
    "foreign_oi_date": "2026-12-29",
@@ -9061,6 +9243,44 @@
      "code": "FTF",
      "name": "華通期貨",
      "sym": "2313",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "10:00",
+     "entry_time": "10:15",
+     "entry": 182.5,
+     "stop": 179.96,
+     "target": 187.08,
+     "atr": 2.54,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.1,
+     "prev_week_high": 195.0,
+     "prev_week_low": 168.0,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "FTF",
+     "name": "華通期貨",
+     "sym": "2313",
      "strategy": "HYB",
      "direction": "long",
      "signal_time": "10:10",
@@ -9094,6 +9314,120 @@
       "BASE",
       "B"
      ]
+    },
+    {
+     "code": "CAF",
+     "name": "南亞期貨",
+     "sym": "1303",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:00",
+     "entry_time": "10:15",
+     "entry": 180.0,
+     "stop": 182.86,
+     "target": 174.85,
+     "atr": 2.86,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.4,
+     "prev_week_high": 210.0,
+     "prev_week_low": 175.5,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "QGF",
+     "name": "小型瑞昱期貨",
+     "sym": "2379",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "10:00",
+     "entry_time": "10:15",
+     "entry": 953.0,
+     "stop": 939.12,
+     "target": 977.98,
+     "atr": 13.88,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.8,
+     "prev_week_high": 867.0,
+     "prev_week_low": 717.0,
+     "big_tf_aligned": true,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 3,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "QGF",
+     "name": "小型瑞昱期貨",
+     "sym": "2379",
+     "strategy": "MOM",
+     "direction": "long",
+     "signal_time": "10:00",
+     "entry_time": "10:15",
+     "entry": 953.0,
+     "stop": 939.12,
+     "target": 977.98,
+     "atr": 13.88,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 8.8,
+     "prev_week_high": 867.0,
+     "prev_week_low": 717.0,
+     "big_tf_aligned": true,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 3,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "groups": [
+      "OBS"
+     ],
+     "market_aligned": null,
+     "market_or_aligned": null
     },
     {
      "code": "QGF",
@@ -9519,6 +9853,36 @@
      "prev_week_high": 301.0,
      "prev_week_low": 266.5,
      "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
+     "code": "QRF",
+     "name": "小型華碩期貨",
+     "sym": "2357",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "10:00",
+     "status": "no_entry_bar",
+     "atr_tick": 7.1,
+     "prev_week_high": 821.0,
+     "prev_week_low": 775.0,
+     "big_tf_aligned": null,
      "foreign_oi_aligned": false,
      "foreign_oi_change": -3362,
      "foreign_oi_date": "2026-12-29",
