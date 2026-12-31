@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:23:38+08:00",
+ "updated": "2026-12-31T10:25:39+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -1134,10 +1134,10 @@
    "stop": 57.54,
    "target": 59.1,
    "atr": 0.56,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "10:15",
+   "exit_price": 59.1,
+   "r": 1.8,
    "atr_tick": 11.2,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
@@ -9684,10 +9684,10 @@
      "stop": 57.54,
      "target": 59.1,
      "atr": 0.56,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "10:15",
+     "exit_price": 59.1,
+     "r": 1.8,
      "atr_tick": 11.2,
      "prev_week_high": 62.1,
      "prev_week_low": 56.3,
@@ -10038,28 +10038,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 75,
-    "wins": 40,
-    "total_r": 16.91,
-    "avg_r": 0.225
+    "trades": 76,
+    "wins": 41,
+    "total_r": 18.71,
+    "avg_r": 0.246
    },
    "A": {
-    "trades": 51,
-    "wins": 27,
-    "total_r": 11.24,
-    "avg_r": 0.22
+    "trades": 52,
+    "wins": 28,
+    "total_r": 13.04,
+    "avg_r": 0.251
    },
    "B": {
-    "trades": 47,
-    "wins": 20,
-    "total_r": -3.95,
-    "avg_r": -0.084
+    "trades": 48,
+    "wins": 21,
+    "total_r": -2.15,
+    "avg_r": -0.045
    },
    "AB": {
-    "trades": 35,
-    "wins": 14,
-    "total_r": -5.5,
-    "avg_r": -0.157
+    "trades": 36,
+    "wins": 15,
+    "total_r": -3.7,
+    "avg_r": -0.103
    }
   },
   "HYB": {
@@ -10105,10 +10105,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 64,
-     "wins": 34,
-     "total_r": 14.52,
-     "avg_r": 0.227
+     "trades": 65,
+     "wins": 35,
+     "total_r": 16.32,
+     "avg_r": 0.251
     }
    },
    "HYB": {
@@ -10151,10 +10151,10 @@
      "avg_r": -0.211
     },
     "not_aligned": {
-     "trades": 56,
-     "wins": 33,
-     "total_r": 20.91,
-     "avg_r": 0.373
+     "trades": 57,
+     "wins": 34,
+     "total_r": 22.71,
+     "avg_r": 0.398
     }
    },
    "HYB": {
