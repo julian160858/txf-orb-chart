@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T11:33:04+08:00",
+ "updated": "2026-12-31T12:18:01+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 945782,
- "total_pnl": -54218,
- "today_pnl": -54218,
+ "equity": 939535,
+ "total_pnl": -60465,
+ "today_pnl": -60465,
  "open_positions": [
   {
    "key": "stock-2026-12-31-CCF-10:50",
@@ -22,24 +22,6 @@
    "basis": "現股代理(待股期結算)",
    "qty": 7,
    "risk": 9147,
-   "pnl": null
-  },
-  {
-   "key": "stock-2026-12-31-QEF-10:54",
-   "strategy": "股期主推A+B",
-   "symbol": "小型國巨期貨",
-   "direction": "long",
-   "entry_time": "2026-12-31 10:54",
-   "entry": 339.0,
-   "stop": 335.94,
-   "target": 344.5,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
-   "mult": 2000,
-   "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 6247,
    "pnl": null
   }
  ],
@@ -88,6 +70,11 @@
    "date": "2026-12-31",
    "equity": 945782,
    "key": "stock-2026-12-31-QSF-10:54"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 939535,
+   "key": "stock-2026-12-31-QEF-10:54"
   }
  ],
  "trades": [
@@ -271,14 +258,16 @@
    "entry": 339.0,
    "stop": 335.94,
    "target": 344.5,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
+   "exit_time": "2026-12-31 12:15",
+   "exit": 335.94,
+   "status": "closed",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
    "qty": 1,
    "risk": 6247,
-   "pnl": null
+   "pnl": -6247,
+   "cost": 127,
+   "equity_after": 939535
   },
   {
    "key": "stock-2026-12-31-QSF-10:54",
