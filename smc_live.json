@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 23:32",
+ "updated": "2026-12-31 23:47",
  "basis": "txf",
  "start": "2026-12-28",
  "params": {
@@ -18,10 +18,10 @@
   "period": "2026-11-13~12-24 期交所逐筆，576組掃描挑選、灌水"
  },
  "note": "SMC平台中央組並行記錄（只通知、不下單、不改主推）；R含成本16點；累積20–30筆再評估。",
- "last_bar": "2026-12-31 23:15",
+ "last_bar": "2026-12-31 23:30",
  "structure": {
   "trend": "long",
-  "stage": "bos_nofvg",
+  "stage": "bos",
   "direction": "short",
   "swing_highs": [
    {
@@ -84,7 +84,7 @@
   "bos_status": "confirmed",
   "bos_time": "2026-12-31 22:30",
   "invalidation": 39041.0,
-  "fvg": false,
+  "fvg": true,
   "ob_estimate": {
    "ob": [
     38573.0,
@@ -97,7 +97,7 @@
    "risk_pts": 534.6,
    "estimated": true
   },
-  "last_close": 38598.0
+  "last_close": 38575.0
  },
  "pending": null,
  "position": null,
