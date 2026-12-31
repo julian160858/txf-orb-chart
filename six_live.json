@@ -1,33 +1,40 @@
 {
- "updated": "2027-01-01 01:33",
+ "updated": "2027-01-01 01:48",
  "basis": "txf",
  "start": "2027-01-01",
  "note": "六種開源策略：一目/NR10進100萬帳本各1%風險並推播；CMO/Keltner/Vortex/Camarilla只並行記錄；SL1ATR/TP1.8R/最長32根，R含成本16點；只紙上不下單。",
- "last_bar": "2027-01-01 01:15",
+ "last_bar": "2027-01-01 01:30",
  "strategies": {
   "ichimoku": {
    "label": "一目均衡表",
    "in_ledger": true,
    "parallel": false,
    "tp_r": 1.8,
-   "position": {
-    "direction": "short",
-    "signal_time": "2027-01-01 00:45",
-    "entry_time": "2027-01-01 01:00",
-    "entry": 38385.0,
-    "stop": 38501.0,
-    "target": 38176.2,
-    "risk_pts": 116.0,
-    "risk_ntd_1lot": 1160,
-    "status": "open"
-   },
-   "history": [],
+   "position": null,
+   "history": [
+    {
+     "direction": "short",
+     "signal_time": "2027-01-01 00:45",
+     "entry_time": "2027-01-01 01:00",
+     "entry": 38385.0,
+     "stop": 38501.0,
+     "target": 38176.2,
+     "risk_pts": 116.0,
+     "risk_ntd_1lot": 1160,
+     "status": "closed",
+     "exit_time": "2027-01-01 01:30",
+     "exit": 38176.2,
+     "reason": "target",
+     "r": 1.662,
+     "pnl": 1928
+    }
+   ],
    "stats": {
-    "n": 0,
-    "wins": 0,
-    "total_r": 0,
-    "avg_r": null,
-    "pnl_1lot": 0
+    "n": 1,
+    "wins": 1,
+    "total_r": 1.66,
+    "avg_r": 1.66,
+    "pnl_1lot": 1928
    }
   },
   "nr10": {

@@ -3192,6 +3192,27 @@
    "r": null,
    "pnl": null,
    "setup_time": "2026-12-31 23:45"
+  },
+  {
+   "date": "2027-01-01",
+   "session": "us",
+   "direction": "short",
+   "version": "ichimoku",
+   "source": "forward",
+   "status": "traded",
+   "entry_time": "01:00",
+   "entry": 38385.0,
+   "stop": 38501.0,
+   "target": 38176.2,
+   "exit_time": "01:30",
+   "exit": 38176.2,
+   "entry_dt": "2027-01-01 01:00",
+   "exit_dt": "2027-01-01 01:30",
+   "signal_time": "2027-01-01 00:45",
+   "reason": "target",
+   "r": 1.662,
+   "pnl": 1928,
+   "in_ledger": true
   }
  ],
  "event_calendar": [
