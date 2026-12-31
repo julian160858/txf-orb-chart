@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T11:02:19+08:00",
+ "updated": "2026-12-31T11:33:04+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 958441,
- "total_pnl": -41559,
- "today_pnl": -41559,
+ "equity": 945782,
+ "total_pnl": -54218,
+ "today_pnl": -54218,
  "open_positions": [
   {
    "key": "stock-2026-12-31-CCF-10:50",
@@ -40,24 +40,6 @@
    "basis": "現股代理(待股期結算)",
    "qty": 1,
    "risk": 6247,
-   "pnl": null
-  },
-  {
-   "key": "stock-2026-12-31-QSF-10:54",
-   "strategy": "股期主推A+B",
-   "symbol": "小型南電期貨",
-   "direction": "long",
-   "entry_time": "2026-12-31 10:54",
-   "entry": 490.5,
-   "stop": 484.24,
-   "target": 501.77,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
-   "mult": 2000,
-   "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 12659,
    "pnl": null
   }
  ],
@@ -101,6 +83,11 @@
    "date": "2026-12-31",
    "equity": 958441,
    "key": "stock-2026-12-31-MBF-10:11"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 945782,
+   "key": "stock-2026-12-31-QSF-10:54"
   }
  ],
  "trades": [
@@ -302,14 +289,16 @@
    "entry": 490.5,
    "stop": 484.24,
    "target": 501.77,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
+   "exit_time": "2026-12-31 11:18",
+   "exit": 484.24,
+   "status": "closed",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
    "qty": 1,
    "risk": 12659,
-   "pnl": null
+   "pnl": -12659,
+   "cost": 139,
+   "equity_after": 945782
   }
  ]
 }
