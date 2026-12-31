@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:59:38+08:00",
+ "updated": "2026-12-31T10:00:37+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -118,7 +118,7 @@
    "prev_vol_lots": 34074,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CCF",
@@ -142,7 +142,7 @@
    "prev_vol_lots": 35412,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "FZF",
@@ -166,7 +166,7 @@
    "prev_vol_lots": 38133,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "SFF",
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QSF",
@@ -214,7 +214,7 @@
    "prev_vol_lots": 17730,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "UOF",
@@ -238,7 +238,7 @@
    "prev_vol_lots": 2028,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "FTF",
@@ -262,7 +262,7 @@
    "prev_vol_lots": 33541,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CHF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 36596,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QZF",
@@ -334,7 +334,7 @@
    "prev_vol_lots": 45020,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "CYF",
@@ -358,7 +358,7 @@
    "prev_vol_lots": 26704,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DIF",
@@ -406,7 +406,7 @@
    "prev_vol_lots": 7756,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "DEF",
@@ -430,7 +430,7 @@
    "prev_vol_lots": 35295,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "HSF",
@@ -454,7 +454,7 @@
    "prev_vol_lots": 20040,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "ULF",
@@ -478,7 +478,7 @@
    "prev_vol_lots": 4032,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "OZF",
@@ -526,7 +526,7 @@
    "prev_vol_lots": 9063,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "PBF",
@@ -550,7 +550,7 @@
    "prev_vol_lots": 22844,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "NDF",
@@ -574,7 +574,7 @@
    "prev_vol_lots": 6242,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QMF",
@@ -598,7 +598,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 420.0,
    "prev_week_low": 350.0,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "KGF",
@@ -622,7 +622,7 @@
    "prev_vol_lots": 36883,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 4
+   "day_bars": 5
   },
   {
    "code": "QRF",
@@ -650,6 +650,46 @@
   }
  ],
  "signals": [
+  {
+   "code": "SFF",
+   "name": "小型台光電期貨",
+   "sym": "2383",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "10:00",
+   "entry": 3440.0,
+   "stop": 3392.66,
+   "target": 3525.21,
+   "atr": 47.34,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 12.9,
+   "prev_week_high": 3920.0,
+   "prev_week_low": 3085.0,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
   {
    "code": "SFF",
    "name": "小型台光電期貨",
@@ -855,18 +895,103 @@
    ]
   },
   {
+   "code": "MBF",
+   "name": "敬鵬期貨",
+   "sym": "2355",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "10:00",
+   "entry": 58.1,
+   "stop": 57.54,
+   "target": 59.1,
+   "atr": 0.56,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 11.2,
+   "prev_week_high": 62.1,
+   "prev_week_low": 56.3,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "A",
+    "B",
+    "AB"
+   ]
+  },
+  {
    "code": "NDF",
    "name": "威剛期貨",
    "sym": "3260",
    "strategy": "HYB",
    "direction": "short",
    "signal_time": "09:58",
-   "status": "no_entry_bar",
+   "entry_time": "09:59",
+   "entry": 291.5,
+   "stop": 294.34,
+   "target": 286.39,
+   "atr": 2.84,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
    "atr_tick": 7.0,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "big_tf_aligned": null,
+   "big_tf_aligned": true,
    "foreign_oi_aligned": true,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -1,
+   "composite_parts": {
+    "big_tf": 1,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
+   "code": "QMF",
+   "name": "小型上銀期貨",
+   "sym": "2049",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "10:00",
+   "entry": 402.5,
+   "stop": 396.06,
+   "target": 414.08,
+   "atr": 6.44,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 9.6,
+   "prev_week_high": 420.0,
+   "prev_week_low": 350.0,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
    "foreign_oi_change": -3362,
    "foreign_oi_date": "2026-12-29",
    "composite_score": -2,
@@ -878,9 +1003,12 @@
    },
    "event_day": [],
    "market_or_aligned": false,
-   "market_aligned": false,
+   "market_aligned": true,
    "groups": [
-    "BASE"
+    "BASE",
+    "A",
+    "B",
+    "AB"
    ]
   },
   {
@@ -927,6 +1055,44 @@
    "no_chase": false,
    "notify_time": "09:52:33",
    "no_chase_r": null
+  },
+  {
+   "code": "KGF",
+   "name": "啟碁期貨",
+   "sym": "6285",
+   "strategy": "ORB",
+   "direction": "long",
+   "signal_time": "09:45",
+   "entry_time": "10:00",
+   "entry": 286.0,
+   "stop": 280.87,
+   "target": 295.23,
+   "atr": 5.13,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.1,
+   "prev_week_high": 301.0,
+   "prev_week_low": 266.5,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
   },
   {
    "code": "KGF",
@@ -8689,6 +8855,46 @@
      "code": "SFF",
      "name": "小型台光電期貨",
      "sym": "2383",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "10:00",
+     "entry": 3440.0,
+     "stop": 3392.66,
+     "target": 3525.21,
+     "atr": 47.34,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 12.9,
+     "prev_week_high": 3920.0,
+     "prev_week_low": 3085.0,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
+     "code": "SFF",
+     "name": "小型台光電期貨",
+     "sym": "2383",
      "strategy": "HYB",
      "direction": "long",
      "signal_time": "09:51",
@@ -8890,18 +9096,103 @@
      ]
     },
     {
+     "code": "MBF",
+     "name": "敬鵬期貨",
+     "sym": "2355",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "10:00",
+     "entry": 58.1,
+     "stop": 57.54,
+     "target": 59.1,
+     "atr": 0.56,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 11.2,
+     "prev_week_high": 62.1,
+     "prev_week_low": 56.3,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "A",
+      "B",
+      "AB"
+     ]
+    },
+    {
      "code": "NDF",
      "name": "威剛期貨",
      "sym": "3260",
      "strategy": "HYB",
      "direction": "short",
      "signal_time": "09:58",
-     "status": "no_entry_bar",
+     "entry_time": "09:59",
+     "entry": 291.5,
+     "stop": 294.34,
+     "target": 286.39,
+     "atr": 2.84,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
      "atr_tick": 7.0,
      "prev_week_high": 348.0,
      "prev_week_low": 306.0,
-     "big_tf_aligned": null,
+     "big_tf_aligned": true,
      "foreign_oi_aligned": true,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -1,
+     "composite_parts": {
+      "big_tf": 1,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
+     "code": "QMF",
+     "name": "小型上銀期貨",
+     "sym": "2049",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "10:00",
+     "entry": 402.5,
+     "stop": 396.06,
+     "target": 414.08,
+     "atr": 6.44,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 9.6,
+     "prev_week_high": 420.0,
+     "prev_week_low": 350.0,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
      "foreign_oi_change": -3362,
      "foreign_oi_date": "2026-12-29",
      "composite_score": -2,
@@ -8913,9 +9204,12 @@
      },
      "event_day": [],
      "market_or_aligned": false,
-     "market_aligned": false,
+     "market_aligned": true,
      "groups": [
-      "BASE"
+      "BASE",
+      "A",
+      "B",
+      "AB"
      ]
     },
     {
@@ -8962,6 +9256,44 @@
      "no_chase": false,
      "notify_time": "09:52:33",
      "no_chase_r": null
+    },
+    {
+     "code": "KGF",
+     "name": "啟碁期貨",
+     "sym": "6285",
+     "strategy": "ORB",
+     "direction": "long",
+     "signal_time": "09:45",
+     "entry_time": "10:00",
+     "entry": 286.0,
+     "stop": 280.87,
+     "target": 295.23,
+     "atr": 5.13,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.1,
+     "prev_week_high": 301.0,
+     "prev_week_low": 266.5,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
     },
     {
      "code": "KGF",
