@@ -769,7 +769,7 @@
   候選池門檻：日均量中位數 ≥1,000 口、ATR/tick ≥6、觸及漲跌停 ≤11/29 天（同一標的只留量大契約）。<br>
   ORB：09:00–09:30 區間、窗口至 11:00、15 分 K 收盤突破＋EMA20/60＋VWAP 同向，停損 1×ATR、停利 1.8R、13:15 時間出場，同根雙觸先停損。<br>
   混合版 HYB：1 分 K 收盤突破區間＋EMA300/900＋VWAP 同向觸發、停損 1×15 分 ATR、停利 1.8R，與 ORB 並行記錄不取代。注意檢查點每 15 分鐘一次，前向記錄的是「檢查點版混合」，通知延遲可能吃掉回測的進場時機優勢，與回測即時版不同。<br>
-  改善組合並行記錄：A＝ATR/tick ≥8、B＝大盤（加權指數 15 分 K EMA20/60）同向、A+B 兩者組合；今日訊號預設呈現 A+B 混合版（回測期望值最高），通知也只推 A+B 混合版，其他組別不推播。<br>
+  改善組合並行記錄：A＝ATR/tick ≥8、B＝大盤（加權指數 15 分 K EMA20/60）同向、A+B 兩者組合；今日訊號預設呈現 HYB A 組（2026-12-31 起帳本操作改 A 組：前向 A 組 +14.35R/64筆、B 組 -12.63R 拖累），通知也只推 A 組，其他組別不推播；A+B 主推紀錄保留並行比較。<br>
   外資變化同向標記（2026-12-29 起）：前一交易日外資台指期淨未平倉變化方向與訊號同向者加註，統計卡分有/無標記，僅並行記錄、不改主推與通知規則。<br>
   大級別同向標記：進場已突破個股自身前週高（做多）/跌破前週低（做空）者加註，僅並行記錄累積樣本，不改主推與通知規則；候選池顯示每檔前週高/低。<br>
   股期口徑（2026-12-24 起）：訊號判定維持現股代理，盤後以期交所逐筆股期真價重算每筆進場/停損/停利/R（表格「股期R」欄、統計「主推・股期口徑」卡）；現股代理高估主推期望約一倍（回測股期 R+0.118 vs 代理 +0.229），績效判讀以股期口徑為準，逐筆未公布日待補算顯示「—」。<br>
@@ -2662,11 +2662,12 @@ function scrSigTable(sigs){
   }
   return h+'</tbody></table>';
 }
-let scrFilterMode='AB_HYB'; let scrLastData=null; let scrOnlySignal=true;
-const scrFilters=[['AB_HYB','A+B 混合版（主推）'],['AB','A+B 全部'],['A','A 組'],['B','B 組'],['BASE','基準全部'],['OBS','動能觀察']];
+let scrFilterMode='A_HYB'; let scrLastData=null; let scrOnlySignal=true;
+const scrFilters=[['A_HYB','A 組混合版（帳本操作）'],['AB_HYB','A+B 混合版（主推紀錄）'],['AB','A+B 全部'],['A','A 組'],['B','B 組'],['BASE','基準全部'],['OBS','動能觀察']];
 function scrFiltered(d){
   return d.signals.filter(s=>{
     const g=s.groups||[];
+    if(scrFilterMode==='A_HYB') return s.strategy==='HYB'&&g.includes('A');
     if(scrFilterMode==='AB_HYB') return s.strategy==='HYB'&&g.includes('AB');
     if(scrFilterMode==='OBS') return s.strategy==='MOM';
     return g.includes(scrFilterMode);
@@ -2703,7 +2704,7 @@ function scrRenderTodaySummary(d){
   document.getElementById('scrTodaySummary').innerHTML=
     `<div class="today-summary-title">今日整體平倉績效<span class="today-summary-note">目前組別：${label}（隨上方篩選連動）</span></div>`+
     '<div class="today-summary-grid single">'+
-    scrTodaySummaryRow(label,scrFiltered(d),scrFilterMode==='AB_HYB')+
+    scrTodaySummaryRow(label,scrFiltered(d),scrFilterMode==='A_HYB')+
     '</div>'+devHtml;
 }
 function scrRenderSignals(d){
@@ -2842,12 +2843,12 @@ function scrNotify(title,body){
   }
 }
 function scrCheckNotify(d){
-  for(const s of d.signals.filter(x=>x.strategy==='HYB'&&(x.groups||[]).includes('AB'))){
+  for(const s of d.signals.filter(x=>x.strategy==='HYB'&&(x.groups||[]).includes('A'))){
     const key=d.date+'|'+s.code+'|'+s.strategy+'|'+s.signal_time;
     const prev=scrSeen.get(key);
     if(prev===undefined){
       scrSeen.set(key,s.status);
-      if(!scrFirstLoad) scrNotify(`新訊號(A+B混合)：${s.name} ${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy} ${s.direction==='long'?'做多':'做空'}`,
+      if(!scrFirstLoad) scrNotify(`新訊號(A組混合)：${s.name} ${{ORB:'ORB',MOM:'動能',HYB:'混合'}[s.strategy]||s.strategy} ${s.direction==='long'?'做多':'做空'}`,
         `進場參考 ${scrFmt(s.entry)}｜停損 ${scrFmt(s.stop)}｜停利 ${scrFmt(s.target)}（現股代理價）`);
     }else if(prev!==s.status){
       scrSeen.set(key,s.status);
@@ -4030,7 +4031,7 @@ window.addEventListener('resize',draw);
       fetch('txf_history.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return null;})
     ]).then(function(res){
       var data=res[0],cap=res[1],hist=res[2];
-      var main=(data&&data.date===today)?(data.signals||[]).filter(function(s){return s.strategy==="HYB"&&(s.groups||[]).indexOf("AB")>=0;}):[];
+      var main=(data&&data.date===today)?(data.signals||[]).filter(function(s){return s.strategy==="HYB"&&(s.groups||[]).indexOf("A")>=0;}):[];
       var capSigs=((cap&&cap.signals)||[]).filter(function(s){return (s.signal_time||"").slice(0,10)===today;});
       var openLong=0,openShort=0,dayR=0;
       main.forEach(function(s){
@@ -4045,7 +4046,7 @@ window.addEventListener('resize',draw);
       var sameDir=Math.max(openLong,openShort);
       document.getElementById('exposureBar').innerHTML=
         '<b>同向總曝險 '+sameDir.toFixed(1)+'R</b><span>做多持倉 '+openLong+' 筆・做空持倉 '+openShort+' 筆（每筆 1R）</span>'+
-        '<span>股期主推今日累計 <b>'+fmtR(dayR)+'</b>（'+main.length+' 筆）</span>'+
+        '<span>股期A組今日累計 <b>'+fmtR(dayR)+'</b>（'+main.length+' 筆）</span>'+
         '<span>台指推播今日累計 <b>'+fmtR(txfDayR)+'</b>'+(txfOpen?'・持倉中 '+txfOpen+' 筆':'')+'</span>';
       // 對帳：群益推播 vs 網頁歷史
       var trades=(hist&&hist.trades)||[];
