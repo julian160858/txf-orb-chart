@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:40:38+08:00",
+ "updated": "2026-12-31T11:41:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -681,7 +681,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -726,7 +726,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": true,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -766,7 +766,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -811,7 +811,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -849,7 +849,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -889,7 +889,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -934,7 +934,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": true,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -974,7 +974,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1019,7 +1019,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1057,7 +1057,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1095,7 +1095,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1132,7 +1132,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1169,7 +1169,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1209,7 +1209,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1254,7 +1254,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1291,7 +1291,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1328,7 +1328,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1366,7 +1366,7 @@
     "trust": 0
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE",
@@ -1404,7 +1404,7 @@
     "trust": 0
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE",
@@ -1442,7 +1442,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": true,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1482,7 +1482,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1522,7 +1522,7 @@
     "trust": 1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1567,7 +1567,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": false,
    "groups": [
     "BASE"
@@ -1604,7 +1604,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1644,7 +1644,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1689,7 +1689,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1727,7 +1727,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1765,7 +1765,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -1803,7 +1803,7 @@
     "trust": -1
    },
    "event_day": [],
-   "market_or_aligned": null,
+   "market_or_aligned": false,
    "market_aligned": true,
    "groups": [
     "BASE",
@@ -9560,7 +9560,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9605,7 +9605,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": true,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9645,7 +9645,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9690,7 +9690,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9728,7 +9728,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9768,7 +9768,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9813,7 +9813,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": true,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9853,7 +9853,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9898,7 +9898,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9936,7 +9936,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -9974,7 +9974,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -10011,7 +10011,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -10048,7 +10048,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10088,7 +10088,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10133,7 +10133,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -10170,7 +10170,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -10207,7 +10207,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10245,7 +10245,7 @@
       "trust": 0
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE",
@@ -10283,7 +10283,7 @@
       "trust": 0
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE",
@@ -10321,7 +10321,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": true,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10361,7 +10361,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10401,7 +10401,7 @@
       "trust": 1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10446,7 +10446,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": false,
      "groups": [
       "BASE"
@@ -10483,7 +10483,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10523,7 +10523,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10568,7 +10568,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10606,7 +10606,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10644,7 +10644,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
@@ -10682,7 +10682,7 @@
       "trust": -1
      },
      "event_day": [],
-     "market_or_aligned": null,
+     "market_or_aligned": false,
      "market_aligned": true,
      "groups": [
       "BASE",
