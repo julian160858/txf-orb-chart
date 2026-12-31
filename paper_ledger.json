@@ -1,30 +1,11 @@
 {
- "updated": "2026-12-31T10:33:02+08:00",
+ "updated": "2026-12-31T10:47:59+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 943279,
- "total_pnl": -56721,
- "today_pnl": -56721,
- "open_positions": [
-  {
-   "key": "stock-2026-12-31-MBF-10:11",
-   "strategy": "股期主推A+B",
-   "symbol": "敬鵬期貨",
-   "direction": "long",
-   "entry_time": "2026-12-31 10:11",
-   "entry": 58.6,
-   "stop": 58.04,
-   "target": 59.6,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
-   "mult": 2000,
-   "basis": "現股代理(待股期結算)",
-   "qty": 8,
-   "risk": 9798,
-   "pnl": null
-  }
- ],
+ "equity": 958441,
+ "total_pnl": -41559,
+ "today_pnl": -41559,
+ "open_positions": [],
  "rules": {
   "risk_per_trade": "單筆風險約本金1%（NT$10,000）÷停損金額取整、最少1口",
   "exposure_cap": "同向總曝險上限5%本金（NT$50,000），超過跳過並註明",
@@ -60,6 +41,11 @@
    "date": "2026-12-31",
    "equity": 943279,
    "key": "stock-2026-12-31-QMF-09:52"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 958441,
+   "key": "stock-2026-12-31-MBF-10:11"
   }
  ],
  "trades": [
@@ -205,14 +191,16 @@
    "entry": 58.6,
    "stop": 58.04,
    "target": 59.6,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
+   "exit_time": "2026-12-31 10:36",
+   "exit": 59.6,
+   "status": "closed",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
    "qty": 8,
    "risk": 9798,
-   "pnl": null
+   "pnl": 15162,
+   "cost": 838,
+   "equity_after": 958441
   }
  ]
 }
