@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:28:38+08:00",
+ "updated": "2026-12-31T10:30:42+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -142,7 +142,7 @@
    "prev_vol_lots": 35412,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "FZF",
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "QSF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 36596,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "QZF",
@@ -358,7 +358,7 @@
    "prev_vol_lots": 26704,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "DIF",
@@ -382,7 +382,7 @@
    "prev_vol_lots": 15866,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "QGF",
@@ -406,7 +406,7 @@
    "prev_vol_lots": 7756,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "DEF",
@@ -430,7 +430,7 @@
    "prev_vol_lots": 35295,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "HSF",
@@ -478,7 +478,7 @@
    "prev_vol_lots": 4032,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "OZF",
@@ -502,7 +502,7 @@
    "prev_vol_lots": 7691,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "MBF",
@@ -574,7 +574,7 @@
    "prev_vol_lots": 6242,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "QMF",
@@ -598,7 +598,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 420.0,
    "prev_week_low": 350.0,
-   "day_bars": 6
+   "day_bars": 7
   },
   {
    "code": "KGF",
@@ -646,7 +646,7 @@
    "prev_vol_lots": 2228,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 6
+   "day_bars": 7
   }
  ],
  "signals": [
@@ -1007,6 +1007,43 @@
    "no_chase": false,
    "notify_time": "09:54:33",
    "no_chase_r": -1.0
+  },
+  {
+   "code": "DEF",
+   "name": "永豐金期貨",
+   "sym": "2890",
+   "strategy": "ORB",
+   "direction": "short",
+   "signal_time": "10:15",
+   "entry_time": "10:30",
+   "entry": 31.7,
+   "stop": 31.92,
+   "target": 31.31,
+   "atr": 0.22,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.0,
+   "prev_week_high": 35.15,
+   "prev_week_low": 31.7,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
   },
   {
    "code": "DEF",
@@ -9594,6 +9631,43 @@
      "no_chase": false,
      "notify_time": "09:54:33",
      "no_chase_r": -1.0
+    },
+    {
+     "code": "DEF",
+     "name": "永豐金期貨",
+     "sym": "2890",
+     "strategy": "ORB",
+     "direction": "short",
+     "signal_time": "10:15",
+     "entry_time": "10:30",
+     "entry": 31.7,
+     "stop": 31.92,
+     "target": 31.31,
+     "atr": 0.22,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.0,
+     "prev_week_high": 35.15,
+     "prev_week_low": 31.7,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
     },
     {
      "code": "DEF",
