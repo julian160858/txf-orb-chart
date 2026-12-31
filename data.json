@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:45:37+08:00",
+ "updated": "2026-12-31T09:49:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -646,7 +646,7 @@
    "prev_vol_lots": 2228,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 3
+   "day_bars": 4
   }
  ],
  "signals": [
@@ -762,6 +762,44 @@
    "groups": [
     "BASE",
     "A"
+   ]
+  },
+  {
+   "code": "KGF",
+   "name": "啟碁期貨",
+   "sym": "6285",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "09:48",
+   "entry_time": "09:49",
+   "entry": 277.5,
+   "stop": 273.25,
+   "target": 285.16,
+   "atr": 4.25,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 7.1,
+   "prev_week_high": 301.0,
+   "prev_week_low": 266.5,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
    ]
   }
  ],
@@ -8595,6 +8633,44 @@
      "groups": [
       "BASE",
       "A"
+     ]
+    },
+    {
+     "code": "KGF",
+     "name": "啟碁期貨",
+     "sym": "6285",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "09:48",
+     "entry_time": "09:49",
+     "entry": 277.5,
+     "stop": 273.25,
+     "target": 285.16,
+     "atr": 4.25,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 7.1,
+     "prev_week_high": 301.0,
+     "prev_week_low": 266.5,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
      ]
     }
    ],
