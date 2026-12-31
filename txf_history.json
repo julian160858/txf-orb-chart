@@ -3156,6 +3156,24 @@
    "r": null,
    "pnl": null,
    "setup_time": "2026-12-31 02:30"
+  },
+  {
+   "date": "2026-12-31",
+   "session": "night",
+   "direction": "long",
+   "version": "smc",
+   "source": "forward",
+   "status": "traded",
+   "entry_time": "19:45",
+   "entry": 38885.0,
+   "stop": 38768.0,
+   "target": 39119.0,
+   "exit_time": "20:45",
+   "exit": 38768.0,
+   "reason": "stop",
+   "r": -1.137,
+   "pnl": -1330,
+   "setup_time": "2026-12-31 19:30"
   }
  ],
  "event_calendar": [
