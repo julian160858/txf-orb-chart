@@ -1,11 +1,29 @@
 {
- "updated": "2027-01-01T00:33:00+08:00",
+ "updated": "2027-01-01T01:18:13+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
  "equity": 936684,
  "total_pnl": -63316,
  "today_pnl": 0,
- "open_positions": [],
+ "open_positions": [
+  {
+   "key": "txf-ichimoku-2027-01-01 01:00",
+   "strategy": "台指一目",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2027-01-01 01:00",
+   "entry": 38385.0,
+   "stop": 38501.0,
+   "target": 38176.2,
+   "exit_time": null,
+   "exit": null,
+   "status": "open",
+   "mult": 10,
+   "qty": 7,
+   "risk": 8927,
+   "pnl": null
+  }
+ ],
  "rules": {
   "risk_per_trade": "2026-12-31單筆1%；2027-01-01起進攻版單筆2%（NT$20,000，RSI兩變體各半），目標一個月+50%（紙上）",
   "exposure_cap": "進攻版：同向同時曝險上限8%、同向單日累計10%、單日虧損-6%當天停進場，超過跳過並註明",
@@ -323,6 +341,23 @@
    "qty": 0,
    "pnl": 0,
    "note": "未成交/過期，不計損益"
+  },
+  {
+   "key": "txf-ichimoku-2027-01-01 01:00",
+   "strategy": "台指一目",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2027-01-01 01:00",
+   "entry": 38385.0,
+   "stop": 38501.0,
+   "target": 38176.2,
+   "exit_time": null,
+   "exit": null,
+   "status": "open",
+   "mult": 10,
+   "qty": 7,
+   "risk": 8927,
+   "pnl": null
   }
  ]
 }
