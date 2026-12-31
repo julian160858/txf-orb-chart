@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:41:38+08:00",
+ "updated": "2026-12-31T13:00:57+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -94,7 +94,7 @@
    "prev_vol_lots": 13782,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 15
+   "day_bars": 0
   },
   {
    "code": "DQF",
@@ -118,7 +118,7 @@
    "prev_vol_lots": 34074,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "CCF",
@@ -142,7 +142,7 @@
    "prev_vol_lots": 35412,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "FZF",
@@ -166,7 +166,7 @@
    "prev_vol_lots": 38133,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "SFF",
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "QSF",
@@ -214,7 +214,7 @@
    "prev_vol_lots": 17730,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "UOF",
@@ -238,7 +238,7 @@
    "prev_vol_lots": 2028,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "FTF",
@@ -262,7 +262,7 @@
    "prev_vol_lots": 33541,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "CHF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 36596,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "QZF",
@@ -310,7 +310,7 @@
    "prev_vol_lots": 21765,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "CAF",
@@ -334,7 +334,7 @@
    "prev_vol_lots": 45020,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "CYF",
@@ -358,7 +358,7 @@
    "prev_vol_lots": 26704,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "DIF",
@@ -382,7 +382,7 @@
    "prev_vol_lots": 15866,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "QGF",
@@ -406,7 +406,7 @@
    "prev_vol_lots": 7756,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "DEF",
@@ -430,7 +430,7 @@
    "prev_vol_lots": 35295,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "HSF",
@@ -454,7 +454,7 @@
    "prev_vol_lots": 20040,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "ULF",
@@ -478,7 +478,7 @@
    "prev_vol_lots": 4032,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "OZF",
@@ -502,7 +502,7 @@
    "prev_vol_lots": 7691,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 15
+   "day_bars": 0
   },
   {
    "code": "MBF",
@@ -526,7 +526,7 @@
    "prev_vol_lots": 9063,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "PBF",
@@ -550,7 +550,7 @@
    "prev_vol_lots": 22844,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "NDF",
@@ -574,7 +574,7 @@
    "prev_vol_lots": 6242,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "QMF",
@@ -598,7 +598,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 420.0,
    "prev_week_low": 350.0,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "KGF",
@@ -622,7 +622,7 @@
    "prev_vol_lots": 36883,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 15
+   "day_bars": 17
   },
   {
    "code": "QRF",
@@ -646,55 +646,10 @@
    "prev_vol_lots": 2228,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 15
+   "day_bars": 17
   }
  ],
  "signals": [
-  {
-   "code": "QEF",
-   "name": "小型國巨期貨",
-   "sym": "2327",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "10:53",
-   "entry_time": "10:54",
-   "entry": 339.0,
-   "stop": 335.94,
-   "target": 344.5,
-   "atr": 3.06,
-   "status": "stop",
-   "exit_time": "12:15",
-   "exit_price": 335.94,
-   "r": -1.0,
-   "atr_tick": 10.3,
-   "prev_week_high": 358.5,
-   "prev_week_low": 315.0,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
-   ],
-   "notify_price": 338.5,
-   "deviation_atr": -0.163,
-   "no_chase": false,
-   "notify_time": "10:55:33",
-   "no_chase_r": -1.0
-  },
   {
    "code": "CCF",
    "name": "聯電期貨",
@@ -1409,46 +1364,6 @@
    "groups": [
     "BASE",
     "A"
-   ]
-  },
-  {
-   "code": "OZF",
-   "name": "日月光投控期貨",
-   "sym": "3711",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "10:45",
-   "entry_time": "11:00",
-   "entry": 518.0,
-   "stop": 513.42,
-   "target": 526.25,
-   "atr": 4.58,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
-   "atr_tick": 8.4,
-   "prev_week_high": 555.0,
-   "prev_week_low": 496.0,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": 0,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": 1
-   },
-   "event_day": [],
-   "market_or_aligned": true,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "A",
-    "B",
-    "AB"
    ]
   },
   {
@@ -9530,51 +9445,6 @@
    "kind": "forward",
    "signals": [
     {
-     "code": "QEF",
-     "name": "小型國巨期貨",
-     "sym": "2327",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "10:53",
-     "entry_time": "10:54",
-     "entry": 339.0,
-     "stop": 335.94,
-     "target": 344.5,
-     "atr": 3.06,
-     "status": "stop",
-     "exit_time": "12:15",
-     "exit_price": 335.94,
-     "r": -1.0,
-     "atr_tick": 10.3,
-     "prev_week_high": 358.5,
-     "prev_week_low": 315.0,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": -2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ],
-     "notify_price": 338.5,
-     "deviation_atr": -0.163,
-     "no_chase": false,
-     "notify_time": "10:55:33",
-     "no_chase_r": -1.0
-    },
-    {
      "code": "CCF",
      "name": "聯電期貨",
      "sym": "2303",
@@ -10291,46 +10161,6 @@
      ]
     },
     {
-     "code": "OZF",
-     "name": "日月光投控期貨",
-     "sym": "3711",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "10:45",
-     "entry_time": "11:00",
-     "entry": 518.0,
-     "stop": 513.42,
-     "target": 526.25,
-     "atr": 4.58,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
-     "atr_tick": 8.4,
-     "prev_week_high": 555.0,
-     "prev_week_low": 496.0,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": 0,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": 1
-     },
-     "event_day": [],
-     "market_or_aligned": true,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "A",
-      "B",
-      "AB"
-     ]
-    },
-    {
      "code": "MBF",
      "name": "敬鵬期貨",
      "sym": "2355",
@@ -10722,28 +10552,28 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 98,
+    "trades": 97,
     "wins": 44,
-    "total_r": 12.27,
-    "avg_r": 0.125
+    "total_r": 13.27,
+    "avg_r": 0.137
    },
    "A": {
-    "trades": 62,
+    "trades": 61,
     "wins": 30,
-    "total_r": 15.08,
-    "avg_r": 0.243
+    "total_r": 16.08,
+    "avg_r": 0.264
    },
    "B": {
-    "trades": 68,
+    "trades": 67,
     "wins": 23,
-    "total_r": -12.1,
-    "avg_r": -0.178
+    "total_r": -11.1,
+    "avg_r": -0.166
    },
    "AB": {
-    "trades": 46,
+    "trades": 45,
     "wins": 16,
-    "total_r": -6.22,
-    "avg_r": -0.135
+    "total_r": -5.22,
+    "avg_r": -0.116
    }
   },
   "MOM": {
@@ -10777,10 +10607,10 @@
      "avg_r": -0.405
     },
     "not_aligned": {
-     "trades": 80,
+     "trades": 79,
      "wins": 40,
-     "total_r": 19.56,
-     "avg_r": 0.245
+     "total_r": 20.56,
+     "avg_r": 0.26
     }
    },
    "MOM": {
@@ -10823,10 +10653,10 @@
      "avg_r": -0.35
     },
     "not_aligned": {
-     "trades": 71,
+     "trades": 70,
      "wins": 37,
-     "total_r": 21.73,
-     "avg_r": 0.306
+     "total_r": 22.73,
+     "avg_r": 0.325
     }
    },
    "MOM": {
@@ -10851,10 +10681,10 @@
      "avg_r": -0.279
     },
     "not_aligned": {
-     "trades": 33,
+     "trades": 32,
      "wins": 13,
-     "total_r": -2.59,
-     "avg_r": -0.078
+     "total_r": -1.59,
+     "avg_r": -0.05
     }
    }
   },
@@ -10862,20 +10692,20 @@
    "start_date": "2026-12-22",
    "threshold": 0.3,
    "today": {
-    "recorded": 7,
-    "settled": 5,
-    "avg_deviation_atr": 0.092,
+    "recorded": 6,
+    "settled": 4,
+    "avg_deviation_atr": 0.134,
     "over_threshold": 2,
-    "total_r": -2.2,
-    "no_chase_total_r": -4.0
+    "total_r": -1.2,
+    "no_chase_total_r": -3.0
    },
    "cumulative": {
-    "recorded": 31,
-    "settled": 29,
-    "avg_deviation_atr": 0.094,
+    "recorded": 30,
+    "settled": 28,
+    "avg_deviation_atr": 0.103,
     "over_threshold": 5,
-    "total_r": -7.48,
-    "no_chase_total_r": -6.28
+    "total_r": -6.48,
+    "no_chase_total_r": -5.28
    },
    "note": "主推（A+B混合）首次通知時偏離進場參考的ATR倍數（正=不利方向跑掉）；偏離>0.3判定不追，no_chase_r為不追假設結果。2026-12-22起記錄，之前主推無通知價不計入。"
   },
