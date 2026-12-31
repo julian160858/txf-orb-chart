@@ -1,29 +1,11 @@
 {
- "updated": "2026-12-31T10:17:59+08:00",
+ "updated": "2026-12-31T10:33:02+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 955431,
- "total_pnl": -44569,
- "today_pnl": -44569,
+ "equity": 943279,
+ "total_pnl": -56721,
+ "today_pnl": -56721,
  "open_positions": [
-  {
-   "key": "stock-2026-12-31-QMF-09:52",
-   "strategy": "股期主推A+B",
-   "symbol": "小型上銀期貨",
-   "direction": "long",
-   "entry_time": "2026-12-31 09:52",
-   "entry": 399.5,
-   "stop": 393.49,
-   "target": 410.31,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
-   "mult": 2000,
-   "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 12152,
-   "pnl": null
-  },
   {
    "key": "stock-2026-12-31-MBF-10:11",
    "strategy": "股期主推A+B",
@@ -73,6 +55,11 @@
    "date": "2026-12-31",
    "equity": 955431,
    "key": "stock-2026-12-31-QGF-09:54"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 943279,
+   "key": "stock-2026-12-31-QMF-09:52"
   }
  ],
  "trades": [
@@ -159,14 +146,16 @@
    "entry": 399.5,
    "stop": 393.49,
    "target": 410.31,
-   "exit_time": null,
-   "exit": null,
-   "status": "open",
+   "exit_time": "2026-12-31 10:19",
+   "exit": 393.49,
+   "status": "closed",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
    "qty": 1,
    "risk": 12152,
-   "pnl": null
+   "pnl": -12152,
+   "cost": 132,
+   "equity_after": 943279
   },
   {
    "key": "stock-2026-12-31-SFF-09:52",
