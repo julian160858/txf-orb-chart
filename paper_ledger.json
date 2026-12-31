@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:18:11+08:00",
+ "updated": "2027-01-01T00:33:00+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
  "equity": 936684,
@@ -306,6 +306,23 @@
    "pnl": -8999,
    "cost": 809,
    "equity_after": 936684
+  },
+  {
+   "key": "txf-smc-2026-12-31 23:45",
+   "strategy": "台指SMC",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2026-12-31 23:45",
+   "entry": null,
+   "stop": 39107.6,
+   "target": 37503.8,
+   "exit_time": null,
+   "exit": null,
+   "status": "expired",
+   "mult": 10,
+   "qty": 0,
+   "pnl": 0,
+   "note": "未成交/過期，不計損益"
   }
  ]
 }
