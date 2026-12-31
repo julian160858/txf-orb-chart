@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T07:20:27+08:00",
+ "updated": "2026-12-31T09:02:57+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 1000000,
- "total_pnl": 0,
- "today_pnl": 0,
+ "equity": 993209,
+ "total_pnl": -6791,
+ "today_pnl": -6791,
  "open_positions": [
   {
    "key": "txfswing-rsi-2026-12-31 00:00",
@@ -51,6 +51,11 @@
   {
    "date": "2026-12-31",
    "equity": 1000000
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 993209,
+   "key": "txf-gap-2026-12-31-day-08:45"
   }
  ],
  "trades": [
@@ -104,6 +109,25 @@
    "qty": 0,
    "pnl": 0,
    "note": "未成交/過期，不計損益"
+  },
+  {
+   "key": "txf-gap-2026-12-31-day-08:45",
+   "strategy": "台指跳空",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2026-12-31 08:45",
+   "entry": 38425.0,
+   "stop": 38753.0,
+   "target": 37834.7,
+   "exit_time": "2026-12-31 09:00",
+   "exit": 38753.0,
+   "status": "closed",
+   "mult": 10,
+   "qty": 2,
+   "risk": 6791,
+   "pnl": -6791,
+   "cost": 231,
+   "equity_after": 993209
   }
  ]
 }
