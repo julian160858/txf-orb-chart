@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:16:38+08:00",
+ "updated": "2026-12-31T10:18:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -651,6 +651,44 @@
  ],
  "signals": [
   {
+   "code": "FZF",
+   "name": "華邦電期貨",
+   "sym": "2344",
+   "strategy": "HYB",
+   "direction": "long",
+   "signal_time": "10:17",
+   "entry_time": "10:18",
+   "entry": 101.0,
+   "stop": 99.78,
+   "target": 103.2,
+   "atr": 1.22,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 6.6,
+   "prev_week_high": 110.0,
+   "prev_week_low": 97.9,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": false,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 0,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": true,
+   "groups": [
+    "BASE",
+    "B"
+   ]
+  },
+  {
    "code": "SFF",
    "name": "小型台光電期貨",
    "sym": "2383",
@@ -860,10 +898,10 @@
    "stop": 939.12,
    "target": 977.98,
    "atr": 13.88,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "10:15",
+   "exit_price": 939.12,
+   "r": -1.0,
    "atr_tick": 8.8,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
@@ -9126,6 +9164,44 @@
    "kind": "forward",
    "signals": [
     {
+     "code": "FZF",
+     "name": "華邦電期貨",
+     "sym": "2344",
+     "strategy": "HYB",
+     "direction": "long",
+     "signal_time": "10:17",
+     "entry_time": "10:18",
+     "entry": 101.0,
+     "stop": 99.78,
+     "target": 103.2,
+     "atr": 1.22,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 6.6,
+     "prev_week_high": 110.0,
+     "prev_week_low": 97.9,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": false,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 0,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": true,
+     "groups": [
+      "BASE",
+      "B"
+     ]
+    },
+    {
      "code": "SFF",
      "name": "小型台光電期貨",
      "sym": "2383",
@@ -9335,10 +9411,10 @@
      "stop": 939.12,
      "target": 977.98,
      "atr": 13.88,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "10:15",
+     "exit_price": 939.12,
+     "r": -1.0,
      "atr_tick": 8.8,
      "prev_week_high": 867.0,
      "prev_week_low": 717.0,
@@ -9888,28 +9964,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 74,
+    "trades": 75,
     "wins": 40,
-    "total_r": 17.91,
-    "avg_r": 0.242
+    "total_r": 16.91,
+    "avg_r": 0.225
    },
    "A": {
-    "trades": 50,
+    "trades": 51,
     "wins": 27,
-    "total_r": 12.24,
-    "avg_r": 0.245
+    "total_r": 11.24,
+    "avg_r": 0.22
    },
    "B": {
-    "trades": 46,
+    "trades": 47,
     "wins": 20,
-    "total_r": -2.95,
-    "avg_r": -0.064
+    "total_r": -3.95,
+    "avg_r": -0.084
    },
    "AB": {
-    "trades": 34,
+    "trades": 35,
     "wins": 14,
-    "total_r": -4.5,
-    "avg_r": -0.132
+    "total_r": -5.5,
+    "avg_r": -0.157
    }
   },
   "HYB": {
@@ -9949,10 +10025,10 @@
   "BIG_TF": {
    "ORB": {
     "aligned": {
-     "trades": 10,
+     "trades": 11,
      "wins": 6,
-     "total_r": 3.39,
-     "avg_r": 0.339
+     "total_r": 2.39,
+     "avg_r": 0.217
     },
     "not_aligned": {
      "trades": 64,
@@ -10001,10 +10077,10 @@
      "avg_r": -0.211
     },
     "not_aligned": {
-     "trades": 55,
+     "trades": 56,
      "wins": 33,
-     "total_r": 21.91,
-     "avg_r": 0.398
+     "total_r": 20.91,
+     "avg_r": 0.373
     }
    },
    "HYB": {
