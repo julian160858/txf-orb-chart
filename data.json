@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:32:38+08:00",
+ "updated": "2026-12-31T09:34:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -686,6 +686,44 @@
    "groups": [
     "BASE",
     "B"
+   ]
+  },
+  {
+   "code": "ULF",
+   "name": "小型雙鴻期貨",
+   "sym": "3324",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:33",
+   "entry_time": "09:34",
+   "entry": 778.0,
+   "stop": 789.18,
+   "target": 757.88,
+   "atr": 11.18,
+   "status": "open",
+   "exit_time": null,
+   "exit_price": null,
+   "r": null,
+   "atr_tick": 13.9,
+   "prev_week_high": 935.0,
+   "prev_week_low": 758.0,
+   "big_tf_aligned": false,
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": 1,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": 1,
+    "trust": 0
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE",
+    "A"
    ]
   }
  ],
@@ -8444,6 +8482,44 @@
       "BASE",
       "B"
      ]
+    },
+    {
+     "code": "ULF",
+     "name": "小型雙鴻期貨",
+     "sym": "3324",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:33",
+     "entry_time": "09:34",
+     "entry": 778.0,
+     "stop": 789.18,
+     "target": 757.88,
+     "atr": 11.18,
+     "status": "open",
+     "exit_time": null,
+     "exit_price": null,
+     "r": null,
+     "atr_tick": 13.9,
+     "prev_week_high": 935.0,
+     "prev_week_low": 758.0,
+     "big_tf_aligned": false,
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": 1,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": 1,
+      "trust": 0
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE",
+      "A"
+     ]
     }
    ],
    "pool_version": "2026-12-31"
@@ -8643,7 +8719,7 @@
     "total_r": 0,
     "avg_r": null,
     "losses": 0,
-    "open": 0
+    "open": 1
    },
    "cumulative": {
     "trades": 12,
@@ -8651,7 +8727,7 @@
     "total_r": 1.0,
     "avg_r": 0.083,
     "losses": 6,
-    "open": 0
+    "open": 1
    },
    "daily": {
     "2026-12-24": {
@@ -8692,7 +8768,7 @@
      "total_r": 0,
      "avg_r": null,
      "losses": 0,
-     "open": 0
+     "open": 1
     }
    },
    "note": "假設組：HYB且A組且綜合分>=1，只並行記錄前向驗證，不推播、主推（A+B混合）不變。回測參考：綜合分>=1 117筆 R+0.453（composite_score_backtest，同批資料分層、增幅高估）。2026-12-24起記錄，之前訊號無composite_score不計入。"
