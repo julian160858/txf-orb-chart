@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:51:28+08:00",
+ "updated": "2026-12-31T19:11:36+08:00",
  "date": "2026-12-31",
  "note": "盤後結算(cnyes現股代理)",
  "pool_meta": {
@@ -693,7 +693,19 @@
    "deviation_atr": -0.163,
    "no_chase": false,
    "notify_time": "10:55:33",
-   "no_chase_r": -1.0
+   "no_chase_r": -1.0,
+   "fut": {
+    "contract": "202701",
+    "entry": 341.0,
+    "entry_filled": false,
+    "stop": 337.79,
+    "target": 346.79,
+    "atr": 3.21,
+    "status": "stop",
+    "exit_time": "11:20",
+    "exit_price": 337.79,
+    "r": -1.0
+   }
   },
   {
    "code": "CCF",
@@ -733,7 +745,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 84.3,
+    "entry_filled": false,
+    "stop": 83.74,
+    "target": 85.32,
+    "atr": 0.56,
+    "status": "stop",
+    "exit_time": "13:15",
+    "exit_price": 83.74,
+    "r": -1.0
+   }
   },
   {
    "code": "CCF",
@@ -778,7 +802,19 @@
    "deviation_atr": 0.167,
    "no_chase": false,
    "notify_time": "10:50:33",
-   "no_chase_r": -0.17
+   "no_chase_r": -0.17,
+   "fut": {
+    "contract": "202701",
+    "entry": 84.3,
+    "entry_filled": false,
+    "stop": 83.72,
+    "target": 85.35,
+    "atr": 0.58,
+    "status": "time",
+    "exit_time": "13:15",
+    "exit_price": 84.1,
+    "r": -0.34
+   }
   },
   {
    "code": "FZF",
@@ -816,7 +852,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 100.5,
+    "entry_filled": false,
+    "stop": 99.39,
+    "target": 102.5,
+    "atr": 1.11,
+    "status": "stop",
+    "exit_time": "10:39",
+    "exit_price": 99.39,
+    "r": -1.0
+   }
   },
   {
    "code": "SFF",
@@ -856,7 +904,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 3460.0,
+    "entry_filled": false,
+    "stop": 3410.28,
+    "target": 3549.49,
+    "atr": 49.72,
+    "status": "stop",
+    "exit_time": "11:00",
+    "exit_price": 3410.28,
+    "r": -1.0
+   }
   },
   {
    "code": "SFF",
@@ -901,7 +961,19 @@
    "deviation_atr": 0.335,
    "no_chase": true,
    "notify_time": "09:52:33",
-   "no_chase_r": 0
+   "no_chase_r": 0,
+   "fut": {
+    "contract": "202701",
+    "entry": 3440.0,
+    "entry_filled": false,
+    "stop": 3393.38,
+    "target": 3523.91,
+    "atr": 46.62,
+    "status": "time",
+    "exit_time": "13:15",
+    "exit_price": 3400.0,
+    "r": -0.86
+   }
   },
   {
    "code": "QSF",
@@ -941,7 +1013,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 491.5,
+    "entry_filled": false,
+    "stop": 484.74,
+    "target": 503.67,
+    "atr": 6.76,
+    "status": "stop",
+    "exit_time": "12:30",
+    "exit_price": 484.74,
+    "r": -1.0
+   }
   },
   {
    "code": "QSF",
@@ -986,7 +1070,19 @@
    "deviation_atr": 0.0,
    "no_chase": false,
    "notify_time": "10:55:33",
-   "no_chase_r": -1.0
+   "no_chase_r": -1.0,
+   "fut": {
+    "contract": "202701",
+    "entry": 493.0,
+    "entry_filled": false,
+    "stop": 486.14,
+    "target": 505.34,
+    "atr": 6.86,
+    "status": "stop",
+    "exit_time": "12:40",
+    "exit_price": 486.14,
+    "r": -1.0
+   }
   },
   {
    "code": "FTF",
@@ -1024,7 +1120,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 181.5,
+    "entry_filled": false,
+    "stop": 179.03,
+    "target": 185.95,
+    "atr": 2.47,
+    "status": "target",
+    "exit_time": "12:15",
+    "exit_price": 185.95,
+    "r": 1.8
+   }
   },
   {
    "code": "FTF",
@@ -1062,7 +1170,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 181.5,
+    "entry_filled": false,
+    "stop": 179.03,
+    "target": 185.95,
+    "atr": 2.47,
+    "status": "target",
+    "exit_time": "12:26",
+    "exit_price": 185.95,
+    "r": 1.8
+   }
   },
   {
    "code": "CAF",
@@ -1099,7 +1219,19 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 180.5,
+    "entry_filled": false,
+    "stop": 183.18,
+    "target": 175.68,
+    "atr": 2.68,
+    "status": "stop",
+    "exit_time": "10:45",
+    "exit_price": 183.18,
+    "r": -1.0
+   }
   },
   {
    "code": "CAF",
@@ -1136,7 +1268,19 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 180.0,
+    "entry_filled": false,
+    "stop": 182.68,
+    "target": 175.18,
+    "atr": 2.68,
+    "status": "stop",
+    "exit_time": "10:53",
+    "exit_price": 182.68,
+    "r": -1.0
+   }
   },
   {
    "code": "QGF",
@@ -1176,7 +1320,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 955.0,
+    "entry_filled": false,
+    "stop": 941.75,
+    "target": 978.84,
+    "atr": 13.25,
+    "status": "stop",
+    "exit_time": "10:15",
+    "exit_price": 941.75,
+    "r": -1.0
+   }
   },
   {
    "code": "QGF",
@@ -1221,7 +1377,19 @@
    "deviation_atr": -0.483,
    "no_chase": false,
    "notify_time": "09:54:33",
-   "no_chase_r": -1.0
+   "no_chase_r": -1.0,
+   "fut": {
+    "contract": "202701",
+    "entry": 957.0,
+    "entry_filled": false,
+    "stop": 945.22,
+    "target": 978.2,
+    "atr": 11.78,
+    "status": "stop",
+    "exit_time": "10:00",
+    "exit_price": 945.22,
+    "r": -1.0
+   }
   },
   {
    "code": "DEF",
@@ -1258,7 +1426,19 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 31.95,
+    "entry_filled": false,
+    "stop": 32.16,
+    "target": 31.56,
+    "atr": 0.21,
+    "status": "stop",
+    "exit_time": "11:45",
+    "exit_price": 32.16,
+    "r": -1.0
+   }
   },
   {
    "code": "DEF",
@@ -1295,7 +1475,19 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 31.85,
+    "entry_filled": false,
+    "stop": 32.01,
+    "target": 31.56,
+    "atr": 0.16,
+    "status": "stop",
+    "exit_time": "11:02",
+    "exit_price": 32.01,
+    "r": -1.0
+   }
   },
   {
    "code": "HSF",
@@ -1333,7 +1525,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 48.55,
+    "entry_filled": false,
+    "stop": 48.28,
+    "target": 49.03,
+    "atr": 0.27,
+    "status": "stop",
+    "exit_time": "09:43",
+    "exit_price": 48.28,
+    "r": -1.0
+   }
   },
   {
    "code": "ULF",
@@ -1371,7 +1575,19 @@
    "groups": [
     "BASE",
     "A"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 780.0,
+    "entry_filled": false,
+    "stop": 790.74,
+    "target": 760.68,
+    "atr": 10.74,
+    "status": "stop",
+    "exit_time": "09:45",
+    "exit_price": 790.74,
+    "r": -1.0
+   }
   },
   {
    "code": "ULF",
@@ -1409,7 +1625,19 @@
    "groups": [
     "BASE",
     "A"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 782.0,
+    "entry_filled": false,
+    "stop": 792.64,
+    "target": 762.85,
+    "atr": 10.64,
+    "status": "stop",
+    "exit_time": "10:53",
+    "exit_price": 792.64,
+    "r": -1.0
+   }
   },
   {
    "code": "OZF",
@@ -1449,7 +1677,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 520.0,
+    "entry_filled": false,
+    "stop": 515.93,
+    "target": 527.33,
+    "atr": 4.07,
+    "status": "time",
+    "exit_time": "13:15",
+    "exit_price": 516.0,
+    "r": -0.98
+   }
   },
   {
    "code": "MBF",
@@ -1489,7 +1729,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 58.2,
+    "entry_filled": false,
+    "stop": 57.66,
+    "target": 59.18,
+    "atr": 0.54,
+    "status": "target",
+    "exit_time": "10:15",
+    "exit_price": 59.18,
+    "r": 1.8
+   }
   },
   {
    "code": "MBF",
@@ -1534,7 +1786,19 @@
    "deviation_atr": 0.536,
    "no_chase": true,
    "notify_time": "10:11:33",
-   "no_chase_r": 0
+   "no_chase_r": 0,
+   "fut": {
+    "contract": "202701",
+    "entry": 58.7,
+    "entry_filled": false,
+    "stop": 58.16,
+    "target": 59.68,
+    "atr": 0.54,
+    "status": "target",
+    "exit_time": "10:36",
+    "exit_price": 59.68,
+    "r": 1.8
+   }
   },
   {
    "code": "NDF",
@@ -1571,7 +1835,19 @@
    "market_aligned": false,
    "groups": [
     "BASE"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 282.0,
+    "entry_filled": false,
+    "stop": 284.86,
+    "target": 276.84,
+    "atr": 2.86,
+    "status": "stop",
+    "exit_time": "10:26",
+    "exit_price": 284.86,
+    "r": -1.0
+   }
   },
   {
    "code": "QMF",
@@ -1611,7 +1887,19 @@
     "A",
     "B",
     "AB"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 404.0,
+    "entry_filled": false,
+    "stop": 397.65,
+    "target": 415.43,
+    "atr": 6.35,
+    "status": "stop",
+    "exit_time": "10:00",
+    "exit_price": 397.65,
+    "r": -1.0
+   }
   },
   {
    "code": "QMF",
@@ -1656,7 +1944,19 @@
    "deviation_atr": 0.25,
    "no_chase": false,
    "notify_time": "09:52:33",
-   "no_chase_r": -1.0
+   "no_chase_r": -1.0,
+   "fut": {
+    "contract": "202701",
+    "entry": 401.5,
+    "entry_filled": false,
+    "stop": 395.58,
+    "target": 412.15,
+    "atr": 5.92,
+    "status": "stop",
+    "exit_time": "10:17",
+    "exit_price": 395.58,
+    "r": -1.0
+   }
   },
   {
    "code": "KGF",
@@ -1694,7 +1994,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 285.5,
+    "entry_filled": false,
+    "stop": 280.41,
+    "target": 294.66,
+    "atr": 5.09,
+    "status": "stop",
+    "exit_time": "10:15",
+    "exit_price": 280.41,
+    "r": -1.0
+   }
   },
   {
    "code": "KGF",
@@ -1732,7 +2044,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 277.0,
+    "entry_filled": false,
+    "stop": 272.79,
+    "target": 284.58,
+    "atr": 4.21,
+    "status": "target",
+    "exit_time": "09:55",
+    "exit_price": 284.58,
+    "r": 1.8
+   }
   },
   {
    "code": "QRF",
@@ -1770,7 +2094,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 806.0,
+    "entry_filled": true,
+    "stop": 801.69,
+    "target": 813.75,
+    "atr": 4.31,
+    "status": "stop",
+    "exit_time": "10:15",
+    "exit_price": 801.69,
+    "r": -1.0
+   }
   },
   {
    "code": "QRF",
@@ -1808,7 +2144,19 @@
    "groups": [
     "BASE",
     "B"
-   ]
+   ],
+   "fut": {
+    "contract": "202701",
+    "entry": 806.0,
+    "entry_filled": true,
+    "stop": 801.83,
+    "target": 813.51,
+    "atr": 4.17,
+    "status": "stop",
+    "exit_time": "10:27",
+    "exit_price": 801.83,
+    "r": -1.0
+   }
   }
  ],
  "history": [
@@ -9572,7 +9920,19 @@
      "deviation_atr": -0.163,
      "no_chase": false,
      "notify_time": "10:55:33",
-     "no_chase_r": -1.0
+     "no_chase_r": -1.0,
+     "fut": {
+      "contract": "202701",
+      "entry": 341.0,
+      "entry_filled": false,
+      "stop": 337.79,
+      "target": 346.79,
+      "atr": 3.21,
+      "status": "stop",
+      "exit_time": "11:20",
+      "exit_price": 337.79,
+      "r": -1.0
+     }
     },
     {
      "code": "CCF",
@@ -9612,7 +9972,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 84.3,
+      "entry_filled": false,
+      "stop": 83.74,
+      "target": 85.32,
+      "atr": 0.56,
+      "status": "stop",
+      "exit_time": "13:15",
+      "exit_price": 83.74,
+      "r": -1.0
+     }
     },
     {
      "code": "CCF",
@@ -9657,7 +10029,19 @@
      "deviation_atr": 0.167,
      "no_chase": false,
      "notify_time": "10:50:33",
-     "no_chase_r": -0.17
+     "no_chase_r": -0.17,
+     "fut": {
+      "contract": "202701",
+      "entry": 84.3,
+      "entry_filled": false,
+      "stop": 83.72,
+      "target": 85.35,
+      "atr": 0.58,
+      "status": "time",
+      "exit_time": "13:15",
+      "exit_price": 84.1,
+      "r": -0.34
+     }
     },
     {
      "code": "FZF",
@@ -9695,7 +10079,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 100.5,
+      "entry_filled": false,
+      "stop": 99.39,
+      "target": 102.5,
+      "atr": 1.11,
+      "status": "stop",
+      "exit_time": "10:39",
+      "exit_price": 99.39,
+      "r": -1.0
+     }
     },
     {
      "code": "SFF",
@@ -9735,7 +10131,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 3460.0,
+      "entry_filled": false,
+      "stop": 3410.28,
+      "target": 3549.49,
+      "atr": 49.72,
+      "status": "stop",
+      "exit_time": "11:00",
+      "exit_price": 3410.28,
+      "r": -1.0
+     }
     },
     {
      "code": "SFF",
@@ -9780,7 +10188,19 @@
      "deviation_atr": 0.335,
      "no_chase": true,
      "notify_time": "09:52:33",
-     "no_chase_r": 0
+     "no_chase_r": 0,
+     "fut": {
+      "contract": "202701",
+      "entry": 3440.0,
+      "entry_filled": false,
+      "stop": 3393.38,
+      "target": 3523.91,
+      "atr": 46.62,
+      "status": "time",
+      "exit_time": "13:15",
+      "exit_price": 3400.0,
+      "r": -0.86
+     }
     },
     {
      "code": "QSF",
@@ -9820,7 +10240,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 491.5,
+      "entry_filled": false,
+      "stop": 484.74,
+      "target": 503.67,
+      "atr": 6.76,
+      "status": "stop",
+      "exit_time": "12:30",
+      "exit_price": 484.74,
+      "r": -1.0
+     }
     },
     {
      "code": "QSF",
@@ -9865,7 +10297,19 @@
      "deviation_atr": 0.0,
      "no_chase": false,
      "notify_time": "10:55:33",
-     "no_chase_r": -1.0
+     "no_chase_r": -1.0,
+     "fut": {
+      "contract": "202701",
+      "entry": 493.0,
+      "entry_filled": false,
+      "stop": 486.14,
+      "target": 505.34,
+      "atr": 6.86,
+      "status": "stop",
+      "exit_time": "12:40",
+      "exit_price": 486.14,
+      "r": -1.0
+     }
     },
     {
      "code": "FTF",
@@ -9903,7 +10347,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 181.5,
+      "entry_filled": false,
+      "stop": 179.03,
+      "target": 185.95,
+      "atr": 2.47,
+      "status": "target",
+      "exit_time": "12:15",
+      "exit_price": 185.95,
+      "r": 1.8
+     }
     },
     {
      "code": "FTF",
@@ -9941,7 +10397,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 181.5,
+      "entry_filled": false,
+      "stop": 179.03,
+      "target": 185.95,
+      "atr": 2.47,
+      "status": "target",
+      "exit_time": "12:26",
+      "exit_price": 185.95,
+      "r": 1.8
+     }
     },
     {
      "code": "CAF",
@@ -9978,7 +10446,19 @@
      "market_aligned": false,
      "groups": [
       "BASE"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 180.5,
+      "entry_filled": false,
+      "stop": 183.18,
+      "target": 175.68,
+      "atr": 2.68,
+      "status": "stop",
+      "exit_time": "10:45",
+      "exit_price": 183.18,
+      "r": -1.0
+     }
     },
     {
      "code": "CAF",
@@ -10015,7 +10495,19 @@
      "market_aligned": false,
      "groups": [
       "BASE"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 180.0,
+      "entry_filled": false,
+      "stop": 182.68,
+      "target": 175.18,
+      "atr": 2.68,
+      "status": "stop",
+      "exit_time": "10:53",
+      "exit_price": 182.68,
+      "r": -1.0
+     }
     },
     {
      "code": "QGF",
@@ -10055,7 +10547,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 955.0,
+      "entry_filled": false,
+      "stop": 941.75,
+      "target": 978.84,
+      "atr": 13.25,
+      "status": "stop",
+      "exit_time": "10:15",
+      "exit_price": 941.75,
+      "r": -1.0
+     }
     },
     {
      "code": "QGF",
@@ -10100,7 +10604,19 @@
      "deviation_atr": -0.483,
      "no_chase": false,
      "notify_time": "09:54:33",
-     "no_chase_r": -1.0
+     "no_chase_r": -1.0,
+     "fut": {
+      "contract": "202701",
+      "entry": 957.0,
+      "entry_filled": false,
+      "stop": 945.22,
+      "target": 978.2,
+      "atr": 11.78,
+      "status": "stop",
+      "exit_time": "10:00",
+      "exit_price": 945.22,
+      "r": -1.0
+     }
     },
     {
      "code": "DEF",
@@ -10137,7 +10653,19 @@
      "market_aligned": false,
      "groups": [
       "BASE"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 31.95,
+      "entry_filled": false,
+      "stop": 32.16,
+      "target": 31.56,
+      "atr": 0.21,
+      "status": "stop",
+      "exit_time": "11:45",
+      "exit_price": 32.16,
+      "r": -1.0
+     }
     },
     {
      "code": "DEF",
@@ -10174,7 +10702,19 @@
      "market_aligned": false,
      "groups": [
       "BASE"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 31.85,
+      "entry_filled": false,
+      "stop": 32.01,
+      "target": 31.56,
+      "atr": 0.16,
+      "status": "stop",
+      "exit_time": "11:02",
+      "exit_price": 32.01,
+      "r": -1.0
+     }
     },
     {
      "code": "HSF",
@@ -10212,7 +10752,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 48.55,
+      "entry_filled": false,
+      "stop": 48.28,
+      "target": 49.03,
+      "atr": 0.27,
+      "status": "stop",
+      "exit_time": "09:43",
+      "exit_price": 48.28,
+      "r": -1.0
+     }
     },
     {
      "code": "ULF",
@@ -10250,7 +10802,19 @@
      "groups": [
       "BASE",
       "A"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 780.0,
+      "entry_filled": false,
+      "stop": 790.74,
+      "target": 760.68,
+      "atr": 10.74,
+      "status": "stop",
+      "exit_time": "09:45",
+      "exit_price": 790.74,
+      "r": -1.0
+     }
     },
     {
      "code": "ULF",
@@ -10288,7 +10852,19 @@
      "groups": [
       "BASE",
       "A"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 782.0,
+      "entry_filled": false,
+      "stop": 792.64,
+      "target": 762.85,
+      "atr": 10.64,
+      "status": "stop",
+      "exit_time": "10:53",
+      "exit_price": 792.64,
+      "r": -1.0
+     }
     },
     {
      "code": "OZF",
@@ -10328,7 +10904,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 520.0,
+      "entry_filled": false,
+      "stop": 515.93,
+      "target": 527.33,
+      "atr": 4.07,
+      "status": "time",
+      "exit_time": "13:15",
+      "exit_price": 516.0,
+      "r": -0.98
+     }
     },
     {
      "code": "MBF",
@@ -10368,7 +10956,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 58.2,
+      "entry_filled": false,
+      "stop": 57.66,
+      "target": 59.18,
+      "atr": 0.54,
+      "status": "target",
+      "exit_time": "10:15",
+      "exit_price": 59.18,
+      "r": 1.8
+     }
     },
     {
      "code": "MBF",
@@ -10413,7 +11013,19 @@
      "deviation_atr": 0.536,
      "no_chase": true,
      "notify_time": "10:11:33",
-     "no_chase_r": 0
+     "no_chase_r": 0,
+     "fut": {
+      "contract": "202701",
+      "entry": 58.7,
+      "entry_filled": false,
+      "stop": 58.16,
+      "target": 59.68,
+      "atr": 0.54,
+      "status": "target",
+      "exit_time": "10:36",
+      "exit_price": 59.68,
+      "r": 1.8
+     }
     },
     {
      "code": "NDF",
@@ -10450,7 +11062,19 @@
      "market_aligned": false,
      "groups": [
       "BASE"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 282.0,
+      "entry_filled": false,
+      "stop": 284.86,
+      "target": 276.84,
+      "atr": 2.86,
+      "status": "stop",
+      "exit_time": "10:26",
+      "exit_price": 284.86,
+      "r": -1.0
+     }
     },
     {
      "code": "QMF",
@@ -10490,7 +11114,19 @@
       "A",
       "B",
       "AB"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 404.0,
+      "entry_filled": false,
+      "stop": 397.65,
+      "target": 415.43,
+      "atr": 6.35,
+      "status": "stop",
+      "exit_time": "10:00",
+      "exit_price": 397.65,
+      "r": -1.0
+     }
     },
     {
      "code": "QMF",
@@ -10535,7 +11171,19 @@
      "deviation_atr": 0.25,
      "no_chase": false,
      "notify_time": "09:52:33",
-     "no_chase_r": -1.0
+     "no_chase_r": -1.0,
+     "fut": {
+      "contract": "202701",
+      "entry": 401.5,
+      "entry_filled": false,
+      "stop": 395.58,
+      "target": 412.15,
+      "atr": 5.92,
+      "status": "stop",
+      "exit_time": "10:17",
+      "exit_price": 395.58,
+      "r": -1.0
+     }
     },
     {
      "code": "KGF",
@@ -10573,7 +11221,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 285.5,
+      "entry_filled": false,
+      "stop": 280.41,
+      "target": 294.66,
+      "atr": 5.09,
+      "status": "stop",
+      "exit_time": "10:15",
+      "exit_price": 280.41,
+      "r": -1.0
+     }
     },
     {
      "code": "KGF",
@@ -10611,7 +11271,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 277.0,
+      "entry_filled": false,
+      "stop": 272.79,
+      "target": 284.58,
+      "atr": 4.21,
+      "status": "target",
+      "exit_time": "09:55",
+      "exit_price": 284.58,
+      "r": 1.8
+     }
     },
     {
      "code": "QRF",
@@ -10649,7 +11321,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 806.0,
+      "entry_filled": true,
+      "stop": 801.69,
+      "target": 813.75,
+      "atr": 4.31,
+      "status": "stop",
+      "exit_time": "10:15",
+      "exit_price": 801.69,
+      "r": -1.0
+     }
     },
     {
      "code": "QRF",
@@ -10687,7 +11371,19 @@
      "groups": [
       "BASE",
       "B"
-     ]
+     ],
+     "fut": {
+      "contract": "202701",
+      "entry": 806.0,
+      "entry_filled": true,
+      "stop": 801.83,
+      "target": 813.51,
+      "atr": 4.17,
+      "status": "stop",
+      "exit_time": "10:27",
+      "exit_price": 801.83,
+      "r": -1.0
+     }
     }
    ],
    "pool_version": "2026-12-31"
@@ -11048,69 +11744,69 @@
   "FUT": {
    "ORB": {
     "BASE": {
-     "trades": 72,
-     "wins": 38,
-     "total_r": 22.32,
-     "avg_r": 0.31,
-     "losses": 33,
+     "trades": 85,
+     "wins": 40,
+     "total_r": 14.94,
+     "avg_r": 0.176,
+     "losses": 44,
      "open": 0
     },
     "A": {
-     "trades": 49,
-     "wins": 27,
-     "total_r": 14.01,
-     "avg_r": 0.286,
-     "losses": 22,
+     "trades": 57,
+     "wins": 28,
+     "total_r": 8.83,
+     "avg_r": 0.155,
+     "losses": 29,
      "open": 0
     },
     "B": {
-     "trades": 44,
-     "wins": 18,
-     "total_r": -0.58,
-     "avg_r": -0.013,
-     "losses": 26,
+     "trades": 54,
+     "wins": 20,
+     "total_r": -4.96,
+     "avg_r": -0.092,
+     "losses": 34,
      "open": 0
     },
     "AB": {
-     "trades": 33,
-     "wins": 14,
-     "total_r": -1.33,
-     "avg_r": -0.04,
-     "losses": 19,
+     "trades": 40,
+     "wins": 15,
+     "total_r": -5.51,
+     "avg_r": -0.138,
+     "losses": 25,
      "open": 0
     }
    },
    "HYB": {
     "BASE": {
-     "trades": 86,
-     "wins": 42,
-     "total_r": 18.74,
-     "avg_r": 0.218,
-     "losses": 44,
+     "trades": 102,
+     "wins": 45,
+     "total_r": 11.94,
+     "avg_r": 0.117,
+     "losses": 57,
      "open": 0
     },
     "A": {
-     "trades": 56,
-     "wins": 28,
-     "total_r": 17.01,
-     "avg_r": 0.304,
-     "losses": 28,
+     "trades": 64,
+     "wins": 29,
+     "total_r": 12.61,
+     "avg_r": 0.197,
+     "losses": 35,
      "open": 0
     },
     "B": {
-     "trades": 59,
-     "wins": 20,
-     "total_r": -10.06,
-     "avg_r": -0.171,
-     "losses": 39,
+     "trades": 71,
+     "wins": 23,
+     "total_r": -12.86,
+     "avg_r": -0.181,
+     "losses": 48,
      "open": 0
     },
     "AB": {
-     "trades": 41,
-     "wins": 14,
-     "total_r": -5.26,
-     "avg_r": -0.128,
-     "losses": 27,
+     "trades": 48,
+     "wins": 15,
+     "total_r": -8.66,
+     "avg_r": -0.18,
+     "losses": 33,
      "open": 0
     }
    },
@@ -11126,19 +11822,19 @@
    },
    "MAIN": {
     "today": {
-     "trades": 0,
-     "wins": 0,
-     "total_r": 0,
-     "avg_r": null,
-     "losses": 0,
+     "trades": 7,
+     "wins": 1,
+     "total_r": -3.4,
+     "avg_r": -0.486,
+     "losses": 6,
      "open": 0
     },
     "cumulative": {
-     "trades": 41,
-     "wins": 14,
-     "total_r": -5.26,
-     "avg_r": -0.128,
-     "losses": 27,
+     "trades": 48,
+     "wins": 15,
+     "total_r": -8.66,
+     "avg_r": -0.18,
+     "losses": 33,
      "open": 0
     },
     "daily": {
@@ -11199,11 +11895,11 @@
       "open": 0
      },
      "2026-12-31": {
-      "trades": 0,
-      "wins": 0,
-      "total_r": 0,
-      "avg_r": null,
-      "losses": 0,
+      "trades": 7,
+      "wins": 1,
+      "total_r": -3.4,
+      "avg_r": -0.486,
+      "losses": 6,
       "open": 0
      }
     }
@@ -11215,11 +11911,10 @@
     "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
-   ],
-   "pending_dates": [
+    "2026-12-30",
     "2026-12-31"
    ],
+   "pending_dates": [],
    "note": "股期口徑：訊號判定維持現股代理（規則/推播不變），盤後以期交所逐筆股期真價重算進場/停損/停利/R（毛R，未扣成本，與現股前向同口徑）。現股代理高估主推期望約一倍（回測股期R+0.118 vs 代理+0.229），績效判讀以股期口徑為準；逐筆未公布日期待補算。"
   }
  }
