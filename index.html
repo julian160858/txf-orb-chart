@@ -691,6 +691,8 @@
         <section class="live-card" id="smcLiveCard" data-strategy="smc" role="button" tabindex="0" aria-pressed="false" aria-label="切換到 SMC 並行檢視" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
         <section class="live-card" id="gapLiveCard" data-strategy="gap" role="button" tabindex="0" aria-pressed="false" aria-label="切換到跳空順勢並行檢視" aria-live="polite"><div class="live-head"><span class="live-badge">跳空順勢並行</span><span class="live-title">載入中…</span></div></section>
       </div>
+      <p class="live-hint">開源六策略（2027-01-01 起前向）：一目均衡表、NR10 進 100 萬帳本各 1% 風險並推播；CMO、Keltner、Vortex、Camarilla 只並行記錄。SL 1ATR／TP 1.8R／最長 32 根，R 含成本 16 點，只紙上不下單。</p>
+      <div class="live-strip" id="sixStrip" aria-label="開源六策略即時狀態"></div>
       <section class="card" id="txfStratNote" hidden>
         <div id="stratNoteSmc" hidden><h2 style="margin:0;font-size:1.125rem">SMC 並行（全盤連續，不分盤面）</h2>
         <p class="live-meta">15 分 K 日夜連續判定，不分日盤／夜盤／美股開盤：CHoCH＋BOS＋FVG＋訂單塊邊緣限價（f0）、停損 1.5×、停利 2R、k=1、掛單 TTL 2 根、最長持倉 48 根，2026-12-28 起前向並行記錄，只通知記錄不下單。圖上方先給方向與關鍵價位，圖上標最近 swing 高低、CHoCH 觸發點、BOS/失效線與 OB 區（setup 成立後改實際值），歷史紀錄只顯示 SMC。</p></div>
@@ -2493,7 +2495,7 @@
             return kb.localeCompare(ka);});
           document.getElementById('txfHistBody').innerHTML=rows.map(function(t){
             var res=t.status==='expired_smc'?'掛單失效':t.status!=='traded'?'取消':t.reason==='target'?'停利':t.reason==='stop'?'停損':t.reason==='gap_stop'?'跳空停損':'時間出場';
-            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);var foi=t.foreign_oi_aligned?' <span class="tag" title="前一交易日外資淨未平倉變化同向（'+(t.foreign_oi_date||'')+' 變化 '+(t.foreign_oi_change>0?'+':'')+t.foreign_oi_change+' 口），只標記不改規則">外資變化同向</span>':'';return (e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'')+foi||'—';})()+'</td></tr>';
+            return '<tr><td>'+t.date+'</td><td>'+sessName[t.session]+'</td><td>'+(t.version==='orig'?'原版':t.version==='smc'?'SMC並行':t.version==='gap'?'跳空順勢':t.version==='ichimoku'?'一目·帳本':t.version==='nr10'?'NR10·帳本':t.version==='cmo'?'CMO並行':t.version==='keltner'?'Keltner並行':t.version==='vortex'?'Vortex並行':t.version==='camarilla'?'Camarilla並行':'B版')+'</td><td><span class="tag">'+srcName[t.source]+'</span></td><td>'+(t.direction==='long'?'做多':'做空')+'</td><td>'+(t.entry?t.entry.toLocaleString():'—')+(t.entry_time?' '+t.entry_time:'')+'</td><td>'+(t.stop?t.stop.toLocaleString():'—')+'</td><td>'+(t.target?t.target.toLocaleString():'—')+'</td><td>'+(t.exit?t.exit.toLocaleString():'—')+'</td><td>'+res+'</td><td>'+(t.r==null?'—':fmtR(t.r))+'</td><td>'+(t.pnl==null?'—':'NT$'+t.pnl.toLocaleString())+'</td><td>'+(function(){var e=evOf(t);var foi=t.foreign_oi_aligned?' <span class="tag" title="前一交易日外資淨未平倉變化同向（'+(t.foreign_oi_date||'')+' 變化 '+(t.foreign_oi_change>0?'+':'')+t.foreign_oi_change+' 口），只標記不改規則">外資變化同向</span>':'';return (e?'<span class="tag event" title="'+(e.detail||'')+'">'+e.tag+'</span>':'')+foi||'—';})()+'</td></tr>';
           }).join('')||'<tr><td colspan="13">'+(strat!=='orb'&&src==='forward'?stratName[strat]+'前向尚無紀錄（2026-12-28 起並行記錄），點「合併」可看回測紀錄':'此篩選無紀錄')+'</td></tr>';
         }
         function loadHist(){fetch('txf_history.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){data=d;render();}).catch(function(){if(!data)document.getElementById('txfHistBody').innerHTML='<tr><td colspan="13">歷史紀錄載入失敗</td></tr>';});}
@@ -2605,6 +2607,26 @@
         }
         renderGapLive();
         setInterval(renderGapLive,60000);
+        // 開源六策略卡：一目/NR10進帳本、其餘並行，每60秒更新
+        function renderSixLive(){
+          fetch('six_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+            var el=document.getElementById('sixStrip');if(!el)return;
+            var order=['ichimoku','nr10','cmo','keltner','vortex','camarilla'];
+            el.innerHTML=order.map(function(k){
+              var s=(d.strategies||{})[k];if(!s)return '';
+              var x=s.position, st=s.stats||{};
+              var badge=s.label+(s.in_ledger?' · 帳本1%':' · 並行');
+              var title=x?('持倉中 · '+(x.direction==='long'?'做多':'做空')):'無持倉';
+              var meta=x?('進場 '+x.entry_time+' '+x.entry.toLocaleString()+' · 停損 '+x.stop.toLocaleString()+' · 停利 '+x.target.toLocaleString())
+                        :('前向 '+(st.n||0)+' 筆 · '+(st.total_r>0?'+':'')+(st.total_r||0)+'R'+(st.avg_r!=null?' · 平均 '+(st.avg_r>0?'+':'')+st.avg_r+'R':''));
+              return '<section class="live-card'+(x?(x.direction==='long'?' long':' short'):'')+'"><div class="live-head"><span class="live-badge">'+badge+'</span><span class="live-title">'+title+'</span><span class="live-when num">更新 '+(d.updated||'—')+'</span></div><p class="live-meta num">'+meta+'</p></section>';
+            }).join('');
+          }).catch(function(){
+            var el=document.getElementById('sixStrip');if(el)el.innerHTML='<section class="live-card"><div class="live-head"><span class="live-badge">開源六策略</span><span class="live-title">狀態載入失敗</span></div><p class="live-meta">six_live.json 讀取失敗，稍後自動重試。</p></section>';
+          });
+        }
+        renderSixLive();
+        setInterval(renderSixLive,60000);
         render();
       })();
     </script>

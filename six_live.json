@@ -1,0 +1,132 @@
+{
+ "updated": "2026-12-31 19:22",
+ "basis": "txf",
+ "start": "2027-01-01",
+ "note": "六種開源策略：一目/NR10進100萬帳本各1%風險並推播；CMO/Keltner/Vortex/Camarilla只並行記錄；SL1ATR/TP1.8R/最長32根，R含成本16點；只紙上不下單。",
+ "last_bar": "2026-12-31 19:00",
+ "strategies": {
+  "ichimoku": {
+   "label": "一目均衡表",
+   "in_ledger": true,
+   "parallel": false,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   }
+  },
+  "nr10": {
+   "label": "NR10窄幅突破",
+   "in_ledger": true,
+   "parallel": false,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   },
+   "tp25_parallel": {
+    "position": null,
+    "history": [],
+    "stats": {
+     "n": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "pnl_1lot": 0
+    }
+   }
+  },
+  "cmo": {
+   "label": "CMO14零軸",
+   "in_ledger": false,
+   "parallel": true,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   },
+   "tp25_parallel": {
+    "position": null,
+    "history": [],
+    "stats": {
+     "n": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "pnl_1lot": 0
+    }
+   }
+  },
+  "keltner": {
+   "label": "Keltner突破",
+   "in_ledger": false,
+   "parallel": true,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   },
+   "tp25_parallel": {
+    "position": null,
+    "history": [],
+    "stats": {
+     "n": 0,
+     "wins": 0,
+     "total_r": 0,
+     "avg_r": null,
+     "pnl_1lot": 0
+    }
+   }
+  },
+  "vortex": {
+   "label": "Vortex交叉",
+   "in_ledger": false,
+   "parallel": true,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   }
+  },
+  "camarilla": {
+   "label": "Camarilla H3/L3",
+   "in_ledger": false,
+   "parallel": true,
+   "tp_r": 1.8,
+   "position": null,
+   "history": [],
+   "stats": {
+    "n": 0,
+    "wins": 0,
+    "total_r": 0,
+    "avg_r": null,
+    "pnl_1lot": 0
+   }
+  }
+ }
+}
