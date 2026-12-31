@@ -3133,6 +3133,29 @@
    "prev_close": 39062,
    "r_close": -1.655,
    "orb_same_dir": null
+  },
+  {
+   "date": "2026-12-31",
+   "session": "day",
+   "direction": "short",
+   "version": "gap",
+   "source": "forward",
+   "status": "traded",
+   "entry_time": "08:45",
+   "entry": 38425.0,
+   "stop": 38753.0,
+   "target": 37834.7,
+   "exit_time": "09:00",
+   "exit": 38753.0,
+   "reason": "stop",
+   "r": -1.049,
+   "pnl": -3440,
+   "gap_pts": -780.0,
+   "gap_atr": -7.13,
+   "atr15": 109.3,
+   "prev_close": 39205,
+   "r_close": null,
+   "orb_same_dir": null
   }
  ],
  "event_calendar": [
