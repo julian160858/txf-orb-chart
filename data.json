@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:54:37+08:00",
+ "updated": "2026-12-31T09:59:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -855,6 +855,35 @@
    ]
   },
   {
+   "code": "NDF",
+   "name": "威剛期貨",
+   "sym": "3260",
+   "strategy": "HYB",
+   "direction": "short",
+   "signal_time": "09:58",
+   "status": "no_entry_bar",
+   "atr_tick": 7.0,
+   "prev_week_high": 348.0,
+   "prev_week_low": 306.0,
+   "big_tf_aligned": null,
+   "foreign_oi_aligned": true,
+   "foreign_oi_change": -3362,
+   "foreign_oi_date": "2026-12-29",
+   "composite_score": -2,
+   "composite_parts": {
+    "big_tf": 0,
+    "gap_chase": 0,
+    "foreign": -1,
+    "trust": -1
+   },
+   "event_day": [],
+   "market_or_aligned": false,
+   "market_aligned": false,
+   "groups": [
+    "BASE"
+   ]
+  },
+  {
    "code": "QMF",
    "name": "小型上銀期貨",
    "sym": "2049",
@@ -911,10 +940,10 @@
    "stop": 273.25,
    "target": 285.16,
    "atr": 4.25,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "target",
+   "exit_time": "09:59",
+   "exit_price": 285.16,
+   "r": 1.8,
    "atr_tick": 7.1,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
@@ -8861,6 +8890,35 @@
      ]
     },
     {
+     "code": "NDF",
+     "name": "威剛期貨",
+     "sym": "3260",
+     "strategy": "HYB",
+     "direction": "short",
+     "signal_time": "09:58",
+     "status": "no_entry_bar",
+     "atr_tick": 7.0,
+     "prev_week_high": 348.0,
+     "prev_week_low": 306.0,
+     "big_tf_aligned": null,
+     "foreign_oi_aligned": true,
+     "foreign_oi_change": -3362,
+     "foreign_oi_date": "2026-12-29",
+     "composite_score": -2,
+     "composite_parts": {
+      "big_tf": 0,
+      "gap_chase": 0,
+      "foreign": -1,
+      "trust": -1
+     },
+     "event_day": [],
+     "market_or_aligned": false,
+     "market_aligned": false,
+     "groups": [
+      "BASE"
+     ]
+    },
+    {
      "code": "QMF",
      "name": "小型上銀期貨",
      "sym": "2049",
@@ -8917,10 +8975,10 @@
      "stop": 273.25,
      "target": 285.16,
      "atr": 4.25,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "target",
+     "exit_time": "09:59",
+     "exit_price": 285.16,
+     "r": 1.8,
      "atr_tick": 7.1,
      "prev_week_high": 301.0,
      "prev_week_low": 266.5,
@@ -8976,10 +9034,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 87,
-    "wins": 42,
-    "total_r": 17.67,
-    "avg_r": 0.203
+    "trades": 88,
+    "wins": 43,
+    "total_r": 19.47,
+    "avg_r": 0.221
    },
    "A": {
     "trades": 56,
@@ -8988,10 +9046,10 @@
     "avg_r": 0.326
    },
    "B": {
-    "trades": 60,
-    "wins": 21,
-    "total_r": -9.7,
-    "avg_r": -0.162
+    "trades": 61,
+    "wins": 22,
+    "total_r": -7.9,
+    "avg_r": -0.13
    },
    "AB": {
     "trades": 41,
@@ -9031,10 +9089,10 @@
      "avg_r": -0.37
     },
     "not_aligned": {
-     "trades": 70,
-     "wins": 38,
-     "total_r": 23.96,
-     "avg_r": 0.342
+     "trades": 71,
+     "wins": 39,
+     "total_r": 25.76,
+     "avg_r": 0.363
     }
    },
    "MOM": {
@@ -9077,10 +9135,10 @@
      "avg_r": -0.269
     },
     "not_aligned": {
-     "trades": 63,
-     "wins": 35,
-     "total_r": 24.13,
-     "avg_r": 0.383
+     "trades": 64,
+     "wins": 36,
+     "total_r": 25.93,
+     "avg_r": 0.405
     }
    },
    "MOM": {
