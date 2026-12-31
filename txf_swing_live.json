@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 05:02",
+ "generated": "2026-12-31 10:02",
  "date": "2026-12-31",
  "start_date": "2026-12-24",
  "basis": "txf",
@@ -9,8 +9,8 @@
   "close": 39205.0
  },
  "last_h60": {
-  "time": "2026-12-31 04:00",
-  "close": 38470.0
+  "time": "2026-12-31 08:45",
+  "close": 38740.0
  },
  "strategies": [
   {
@@ -45,25 +45,7 @@
    "id": "rsi",
    "label": "RSI動能",
    "pending": null,
-   "position": {
-    "strategy": "rsi",
-    "label": "RSI動能",
-    "direction": "short",
-    "signal_time": "2026-12-30 23:00",
-    "entry_time": "2026-12-31 00:00",
-    "entry_t": 1798646400,
-    "entry": 38609.0,
-    "stop": 38945.0,
-    "target": 37601.0,
-    "atr": 224.0,
-    "risk_pts": 336.0,
-    "risk_ntd": 3360,
-    "vol_weight": 1.72,
-    "vol_suggested_micro": 2,
-    "bars_held": 4,
-    "extreme": 38609.0,
-    "trail_stop": null
-   },
+   "position": null,
    "history": [
     {
      "strategy": "rsi",
@@ -89,39 +71,46 @@
      "reason": "stop",
      "r": -1.037,
      "pnl": -3965
+    },
+    {
+     "strategy": "rsi",
+     "label": "RSI動能",
+     "direction": "short",
+     "signal_time": "2026-12-30 23:00",
+     "entry_time": "2026-12-31 00:00",
+     "entry_t": 1798646400,
+     "entry": 38609.0,
+     "stop": 38945.0,
+     "target": 37601.0,
+     "atr": 224.0,
+     "risk_pts": 336.0,
+     "risk_ntd": 3360,
+     "vol_weight": 1.72,
+     "vol_suggested_micro": 2,
+     "bars_held": 5,
+     "extreme": 38609.0,
+     "trail_stop": null,
+     "exit_time": "2026-12-31 08:45",
+     "exit_t": 1798677900,
+     "exit": 38945.0,
+     "reason": "stop",
+     "r": -1.042,
+     "pnl": -3500
     }
    ],
    "stats": {
-    "n": 1,
+    "n": 2,
     "wins": 0,
-    "total_r": -1.04,
-    "avg_r": -1.037,
-    "pnl": -3965
+    "total_r": -2.08,
+    "avg_r": -1.039,
+    "pnl": -7465
    }
   },
   {
    "id": "rsi_trail",
    "label": "RSI＋3ATR追蹤",
    "pending": null,
-   "position": {
-    "strategy": "rsi_trail",
-    "label": "RSI＋3ATR追蹤",
-    "direction": "short",
-    "signal_time": "2026-12-30 23:00",
-    "entry_time": "2026-12-31 00:00",
-    "entry_t": 1798646400,
-    "entry": 38609.0,
-    "stop": 38945.0,
-    "target": null,
-    "atr": 224.0,
-    "risk_pts": 336.0,
-    "risk_ntd": 3360,
-    "vol_weight": 1.72,
-    "vol_suggested_micro": 2,
-    "bars_held": 4,
-    "extreme": 38215.0,
-    "trail_stop": 38887.0
-   },
+   "position": null,
    "history": [
     {
      "strategy": "rsi_trail",
@@ -147,14 +136,39 @@
      "reason": "stop",
      "r": -1.037,
      "pnl": -3965
+    },
+    {
+     "strategy": "rsi_trail",
+     "label": "RSI＋3ATR追蹤",
+     "direction": "short",
+     "signal_time": "2026-12-30 23:00",
+     "entry_time": "2026-12-31 00:00",
+     "entry_t": 1798646400,
+     "entry": 38609.0,
+     "stop": 38945.0,
+     "target": null,
+     "atr": 224.0,
+     "risk_pts": 336.0,
+     "risk_ntd": 3360,
+     "vol_weight": 1.72,
+     "vol_suggested_micro": 2,
+     "bars_held": 5,
+     "extreme": 38215.0,
+     "trail_stop": 38887.0,
+     "exit_time": "2026-12-31 08:45",
+     "exit_t": 1798677900,
+     "exit": 38887.0,
+     "reason": "stop",
+     "r": -0.869,
+     "pnl": -2920
     }
    ],
    "stats": {
-    "n": 1,
+    "n": 2,
     "wins": 0,
-    "total_r": -1.04,
-    "avg_r": -1.037,
-    "pnl": -3965
+    "total_r": -1.91,
+    "avg_r": -0.953,
+    "pnl": -6885
    }
   }
  ]
