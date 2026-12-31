@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-31T13:17:59+08:00",
+ "updated": "2026-12-31T13:29:19+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 937388,
- "total_pnl": -62612,
- "today_pnl": -62612,
+ "equity": 949752,
+ "total_pnl": -50248,
+ "today_pnl": -50248,
  "open_positions": [],
  "rules": {
   "risk_per_trade": "單筆風險約本金1%（NT$10,000）÷停損金額取整、最少1口",
   "exposure_cap": "同向總曝險上限5%本金（NT$50,000），超過跳過並註明",
-  "costs": "微台每點NT$10、手續費NT$50/邊；股期每口2,000股、手續費假設NT$50/邊；交易稅十萬分之二/邊",
+  "costs": "微台每點NT$10、手續費NT$50/邊；股期每口2,000股、小型股期每口100股、手續費假設NT$50/邊；交易稅十萬分之二/邊",
   "scope": "台指ORB/SMC/跳空/台指波段四策略、股期主推A+B、股期波段；2026-12-31起，歷史不回填；只紙上不下單"
  },
  "curve": [
@@ -34,32 +34,37 @@
   },
   {
    "date": "2026-12-31",
-   "equity": 955431,
+   "equity": 971039,
    "key": "stock-2026-12-31-QGF-09:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 943279,
+   "equity": 961203,
    "key": "stock-2026-12-31-QMF-09:52"
   },
   {
    "date": "2026-12-31",
-   "equity": 958441,
+   "equity": 976365,
    "key": "stock-2026-12-31-MBF-10:11"
   },
   {
    "date": "2026-12-31",
-   "equity": 945782,
+   "equity": 966902,
    "key": "stock-2026-12-31-QSF-10:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 939535,
+   "equity": 957126,
    "key": "stock-2026-12-31-QEF-10:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 937388,
+   "equity": 951899,
+   "key": "stock-2026-12-31-SFF-09:52"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 949752,
    "key": "stock-2026-12-31-CCF-10:50"
   }
  ],
@@ -150,13 +155,13 @@
    "exit_time": "2026-12-31 10:19",
    "exit": 393.49,
    "status": "closed",
-   "mult": 2000,
+   "mult": 100,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 12152,
-   "pnl": -12152,
-   "cost": 132,
-   "equity_after": 943279
+   "qty": 14,
+   "risk": 9836,
+   "pnl": -9836,
+   "cost": 1422,
+   "equity_after": 961203
   },
   {
    "key": "stock-2026-12-31-SFF-09:52",
@@ -170,12 +175,13 @@
    "exit_time": "2026-12-31 13:15",
    "exit": 3390.0,
    "status": "closed",
-   "mult": 2000,
+   "mult": 100,
    "basis": "現股代理(待股期結算)",
-   "qty": 0,
-   "pnl": 0,
-   "risk_planned": 90033,
-   "note": "跳過：同向曝險 12,152＋本筆 90,033 超過上限 50,000"
+   "qty": 2,
+   "risk": 9193,
+   "pnl": -5227,
+   "cost": 227,
+   "equity_after": 951899
   },
   {
    "key": "stock-2026-12-31-QGF-09:54",
@@ -189,13 +195,13 @@
    "exit_time": "2026-12-31 10:02",
    "exit": 941.57,
    "status": "closed",
-   "mult": 2000,
+   "mult": 100,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 25036,
-   "pnl": -25036,
-   "cost": 176,
-   "equity_after": 955431
+   "qty": 7,
+   "risk": 9428,
+   "pnl": -9428,
+   "cost": 727,
+   "equity_after": 971039
   },
   {
    "key": "stock-2026-12-31-MBF-10:11",
@@ -215,7 +221,7 @@
    "risk": 9798,
    "pnl": 15162,
    "cost": 838,
-   "equity_after": 958441
+   "equity_after": 976365
   },
   {
    "key": "stock-2026-12-31-CCF-10:50",
@@ -235,7 +241,7 @@
    "risk": 9147,
    "pnl": -2147,
    "cost": 747,
-   "equity_after": 937388
+   "equity_after": 949752
   },
   {
    "key": "stock-2026-12-31-QEF-10:54",
@@ -249,13 +255,13 @@
    "exit_time": "2026-12-31 12:15",
    "exit": 335.94,
    "status": "closed",
-   "mult": 2000,
+   "mult": 100,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 6247,
-   "pnl": -6247,
-   "cost": 127,
-   "equity_after": 939535
+   "qty": 24,
+   "risk": 9777,
+   "pnl": -9776,
+   "cost": 2432,
+   "equity_after": 957126
   },
   {
    "key": "stock-2026-12-31-QSF-10:54",
@@ -269,13 +275,13 @@
    "exit_time": "2026-12-31 11:18",
    "exit": 484.24,
    "status": "closed",
-   "mult": 2000,
+   "mult": 100,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 12659,
-   "pnl": -12659,
-   "cost": 139,
-   "equity_after": 945782
+   "qty": 13,
+   "risk": 9464,
+   "pnl": -9463,
+   "cost": 1325,
+   "equity_after": 966902
   }
  ]
 }
