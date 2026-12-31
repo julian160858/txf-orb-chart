@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:06:37+08:00",
+ "updated": "2026-12-31T11:11:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -1235,10 +1235,10 @@
    "stop": 31.92,
    "target": 31.31,
    "atr": 0.22,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "11:00",
+   "exit_price": 31.92,
+   "r": -1.0,
    "atr_tick": 7.0,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
@@ -10114,10 +10114,10 @@
      "stop": 31.92,
      "target": 31.31,
      "atr": 0.22,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "11:00",
+     "exit_price": 31.92,
+     "r": -1.0,
      "atr_tick": 7.0,
      "prev_week_high": 35.15,
      "prev_week_low": 31.7,
@@ -10696,10 +10696,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 80,
+    "trades": 81,
     "wins": 41,
-    "total_r": 14.71,
-    "avg_r": 0.184
+    "total_r": 13.71,
+    "avg_r": 0.169
    },
    "A": {
     "trades": 55,
@@ -10763,10 +10763,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 69,
+     "trades": 70,
      "wins": 35,
-     "total_r": 12.32,
-     "avg_r": 0.179
+     "total_r": 11.32,
+     "avg_r": 0.162
     }
    },
    "HYB": {
@@ -10803,10 +10803,10 @@
    "note": "外資淨未平倉變化同向標記（前一交易日變化方向與訊號同向），只標記不改主推/推播/規則。回測 TXF ORB R+0.399、股期主推 +0.457（樣本小、多重檢定灌水）。舊前向以事前已知資料回填。",
    "ORB": {
     "aligned": {
-     "trades": 21,
+     "trades": 22,
      "wins": 7,
-     "total_r": -6.0,
-     "avg_r": -0.286
+     "total_r": -7.0,
+     "avg_r": -0.318
     },
     "not_aligned": {
      "trades": 59,
