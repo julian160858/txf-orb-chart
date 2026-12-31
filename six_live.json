@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01 01:48",
+ "updated": "2027-01-01 02:03",
  "basis": "txf",
  "start": "2027-01-01",
  "note": "六種開源策略：一目/NR10進100萬帳本各1%風險並推播；CMO/Keltner/Vortex/Camarilla只並行記錄；SL1ATR/TP1.8R/最長32根，R含成本16點；只紙上不下單。",
- "last_bar": "2027-01-01 01:30",
+ "last_bar": "2027-01-01 01:45",
  "strategies": {
   "ichimoku": {
    "label": "一目均衡表",
@@ -43,23 +43,57 @@
    "parallel": false,
    "tp_r": 1.8,
    "position": null,
-   "history": [],
+   "history": [
+    {
+     "direction": "short",
+     "signal_time": "2027-01-01 01:30",
+     "entry_time": "2027-01-01 01:45",
+     "entry": 38089.0,
+     "stop": 38209.5,
+     "target": 37872.2,
+     "risk_pts": 120.5,
+     "risk_ntd_1lot": 1205,
+     "status": "closed",
+     "exit_time": "2027-01-01 01:45",
+     "exit": 38209.5,
+     "reason": "stop",
+     "r": -1.133,
+     "pnl": -1365
+    }
+   ],
    "stats": {
-    "n": 0,
+    "n": 1,
     "wins": 0,
-    "total_r": 0,
-    "avg_r": null,
-    "pnl_1lot": 0
+    "total_r": -1.13,
+    "avg_r": -1.13,
+    "pnl_1lot": -1365
    },
    "tp25_parallel": {
     "position": null,
-    "history": [],
+    "history": [
+     {
+      "direction": "short",
+      "signal_time": "2027-01-01 01:30",
+      "entry_time": "2027-01-01 01:45",
+      "entry": 38089.0,
+      "stop": 38209.5,
+      "target": 37787.8,
+      "risk_pts": 120.5,
+      "risk_ntd_1lot": 1205,
+      "status": "closed",
+      "exit_time": "2027-01-01 01:45",
+      "exit": 38209.5,
+      "reason": "stop",
+      "r": -1.133,
+      "pnl": -1365
+     }
+    ],
     "stats": {
-     "n": 0,
+     "n": 1,
      "wins": 0,
-     "total_r": 0,
-     "avg_r": null,
-     "pnl_1lot": 0
+     "total_r": -1.13,
+     "avg_r": -1.13,
+     "pnl_1lot": -1365
     }
    }
   },
@@ -94,24 +128,31 @@
    "in_ledger": false,
    "parallel": true,
    "tp_r": 1.8,
-   "position": {
-    "direction": "short",
-    "signal_time": "2027-01-01 01:00",
-    "entry_time": "2027-01-01 01:15",
-    "entry": 38279.0,
-    "stop": 38396.1,
-    "target": 38068.3,
-    "risk_pts": 117.1,
-    "risk_ntd_1lot": 1171,
-    "status": "open"
-   },
-   "history": [],
+   "position": null,
+   "history": [
+    {
+     "direction": "short",
+     "signal_time": "2027-01-01 01:00",
+     "entry_time": "2027-01-01 01:15",
+     "entry": 38279.0,
+     "stop": 38396.1,
+     "target": 38068.3,
+     "risk_pts": 117.1,
+     "risk_ntd_1lot": 1171,
+     "status": "closed",
+     "exit_time": "2027-01-01 01:45",
+     "exit": 38068.3,
+     "reason": "target",
+     "r": 1.663,
+     "pnl": 1947
+    }
+   ],
    "stats": {
-    "n": 0,
-    "wins": 0,
-    "total_r": 0,
-    "avg_r": null,
-    "pnl_1lot": 0
+    "n": 1,
+    "wins": 1,
+    "total_r": 1.66,
+    "avg_r": 1.66,
+    "pnl_1lot": 1947
    },
    "tp25_parallel": {
     "position": {
@@ -156,13 +197,30 @@
    "parallel": true,
    "tp_r": 1.8,
    "position": null,
-   "history": [],
+   "history": [
+    {
+     "direction": "short",
+     "signal_time": "2027-01-01 01:30",
+     "entry_time": "2027-01-01 01:45",
+     "entry": 38089.0,
+     "stop": 38209.5,
+     "target": 37872.2,
+     "risk_pts": 120.5,
+     "risk_ntd_1lot": 1205,
+     "status": "closed",
+     "exit_time": "2027-01-01 01:45",
+     "exit": 38209.5,
+     "reason": "stop",
+     "r": -1.133,
+     "pnl": -1365
+    }
+   ],
    "stats": {
-    "n": 0,
+    "n": 1,
     "wins": 0,
-    "total_r": 0,
-    "avg_r": null,
-    "pnl_1lot": 0
+    "total_r": -1.13,
+    "avg_r": -1.13,
+    "pnl_1lot": -1365
    }
   }
  }

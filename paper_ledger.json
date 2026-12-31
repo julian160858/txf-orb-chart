@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T01:48:06+08:00",
+ "updated": "2027-01-01T02:03:07+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 950493,
- "total_pnl": -49507,
- "today_pnl": 13809,
+ "equity": 941251,
+ "total_pnl": -58749,
+ "today_pnl": 4567,
  "open_positions": [],
  "rules": {
   "risk_per_trade": "2026-12-31單筆1%；2027-01-01起進攻版單筆2%（NT$20,000，RSI兩變體各半），目標一個月+50%（紙上）",
@@ -76,6 +76,11 @@
    "date": "2027-01-01",
    "equity": 950493,
    "key": "txf-ichimoku-2027-01-01 01:00"
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 941251,
+   "key": "txf-nr10-2027-01-01 01:45"
   }
  ],
  "trades": [
@@ -347,6 +352,25 @@
    "pnl": 13809,
    "cost": 807,
    "equity_after": 950493
+  },
+  {
+   "key": "txf-nr10-2027-01-01 01:45",
+   "strategy": "台指NR10",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2027-01-01 01:45",
+   "entry": 38089.0,
+   "stop": 38209.5,
+   "target": 37872.2,
+   "exit_time": "2027-01-01 01:45",
+   "exit": 38209.5,
+   "status": "closed",
+   "mult": 10,
+   "qty": 7,
+   "risk": 9242,
+   "pnl": -9242,
+   "cost": 807,
+   "equity_after": 941251
   }
  ]
 }
