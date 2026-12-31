@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:03:38+08:00",
+ "updated": "2026-12-31T11:06:37+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -707,10 +707,10 @@
    "stop": 83.71,
    "target": 85.36,
    "atr": 0.59,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "11:00",
+   "exit_price": 83.71,
+   "r": -1.0,
    "atr_tick": 9.1,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
@@ -9586,10 +9586,10 @@
      "stop": 83.71,
      "target": 85.36,
      "atr": 0.59,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "11:00",
+     "exit_price": 83.71,
+     "r": -1.0,
      "atr_tick": 9.1,
      "prev_week_high": 88.6,
      "prev_week_low": 81.3,
@@ -10696,28 +10696,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 79,
+    "trades": 80,
     "wins": 41,
-    "total_r": 15.71,
-    "avg_r": 0.199
+    "total_r": 14.71,
+    "avg_r": 0.184
    },
    "A": {
-    "trades": 54,
+    "trades": 55,
     "wins": 28,
-    "total_r": 11.04,
-    "avg_r": 0.204
+    "total_r": 10.04,
+    "avg_r": 0.183
    },
    "B": {
-    "trades": 49,
+    "trades": 50,
     "wins": 21,
-    "total_r": -3.15,
-    "avg_r": -0.064
+    "total_r": -4.15,
+    "avg_r": -0.083
    },
    "AB": {
-    "trades": 37,
+    "trades": 38,
     "wins": 15,
-    "total_r": -4.7,
-    "avg_r": -0.127
+    "total_r": -5.7,
+    "avg_r": -0.15
    }
   },
   "HYB": {
@@ -10763,10 +10763,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 68,
+     "trades": 69,
      "wins": 35,
-     "total_r": 13.32,
-     "avg_r": 0.196
+     "total_r": 12.32,
+     "avg_r": 0.179
     }
    },
    "HYB": {
@@ -10809,10 +10809,10 @@
      "avg_r": -0.286
     },
     "not_aligned": {
-     "trades": 58,
+     "trades": 59,
      "wins": 34,
-     "total_r": 21.71,
-     "avg_r": 0.374
+     "total_r": 20.71,
+     "avg_r": 0.351
     }
    },
    "HYB": {
