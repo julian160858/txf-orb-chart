@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:41:38+08:00",
+ "updated": "2026-12-31T12:14:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -94,7 +94,7 @@
    "prev_vol_lots": 13782,
    "prev_week_high": 358.5,
    "prev_week_low": 315.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "DQF",
@@ -118,7 +118,7 @@
    "prev_vol_lots": 34074,
    "prev_week_high": 32.95,
    "prev_week_low": 29.9,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "CCF",
@@ -142,7 +142,7 @@
    "prev_vol_lots": 35412,
    "prev_week_high": 88.6,
    "prev_week_low": 81.3,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "FZF",
@@ -166,7 +166,7 @@
    "prev_vol_lots": 38133,
    "prev_week_high": 110.0,
    "prev_week_low": 97.9,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "SFF",
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "QSF",
@@ -214,7 +214,7 @@
    "prev_vol_lots": 17730,
    "prev_week_high": 534.0,
    "prev_week_low": 423.5,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "UOF",
@@ -238,7 +238,7 @@
    "prev_vol_lots": 2028,
    "prev_week_high": 4800.0,
    "prev_week_low": 4110.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "FTF",
@@ -262,7 +262,7 @@
    "prev_vol_lots": 33541,
    "prev_week_high": 195.0,
    "prev_week_low": 168.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "CHF",
@@ -286,7 +286,7 @@
    "prev_vol_lots": 36596,
    "prev_week_high": 23.3,
    "prev_week_low": 20.8,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "QZF",
@@ -310,7 +310,7 @@
    "prev_vol_lots": 21765,
    "prev_week_high": 49.9,
    "prev_week_low": 45.9,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "CAF",
@@ -334,7 +334,7 @@
    "prev_vol_lots": 45020,
    "prev_week_high": 210.0,
    "prev_week_low": 175.5,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "CYF",
@@ -358,7 +358,7 @@
    "prev_vol_lots": 26704,
    "prev_week_high": 308.5,
    "prev_week_low": 263.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "DIF",
@@ -382,7 +382,7 @@
    "prev_vol_lots": 15866,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "QGF",
@@ -406,7 +406,7 @@
    "prev_vol_lots": 7756,
    "prev_week_high": 867.0,
    "prev_week_low": 717.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "DEF",
@@ -430,7 +430,7 @@
    "prev_vol_lots": 35295,
    "prev_week_high": 35.15,
    "prev_week_low": 31.7,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "HSF",
@@ -454,7 +454,7 @@
    "prev_vol_lots": 20040,
    "prev_week_high": 48.95,
    "prev_week_low": 44.5,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "ULF",
@@ -478,7 +478,7 @@
    "prev_vol_lots": 4032,
    "prev_week_high": 935.0,
    "prev_week_low": 758.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "OZF",
@@ -502,7 +502,7 @@
    "prev_vol_lots": 7691,
    "prev_week_high": 555.0,
    "prev_week_low": 496.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "MBF",
@@ -526,7 +526,7 @@
    "prev_vol_lots": 9063,
    "prev_week_high": 62.1,
    "prev_week_low": 56.3,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "PBF",
@@ -550,7 +550,7 @@
    "prev_vol_lots": 22844,
    "prev_week_high": 583.0,
    "prev_week_low": 515.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "NDF",
@@ -574,7 +574,7 @@
    "prev_vol_lots": 6242,
    "prev_week_high": 348.0,
    "prev_week_low": 306.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "QMF",
@@ -598,7 +598,7 @@
    "prev_vol_lots": 7631,
    "prev_week_high": 420.0,
    "prev_week_low": 350.0,
-   "day_bars": 11
+   "day_bars": 13
   },
   {
    "code": "KGF",
@@ -622,7 +622,7 @@
    "prev_vol_lots": 36883,
    "prev_week_high": 301.0,
    "prev_week_low": 266.5,
-   "day_bars": 11
+   "day_bars": 0
   },
   {
    "code": "QRF",
@@ -646,7 +646,7 @@
    "prev_vol_lots": 2228,
    "prev_week_high": 821.0,
    "prev_week_low": 775.0,
-   "day_bars": 11
+   "day_bars": 13
   }
  ],
  "signals": [
@@ -1657,82 +1657,6 @@
    "no_chase": false,
    "notify_time": "09:52:33",
    "no_chase_r": -1.0
-  },
-  {
-   "code": "KGF",
-   "name": "啟碁期貨",
-   "sym": "6285",
-   "strategy": "ORB",
-   "direction": "long",
-   "signal_time": "09:45",
-   "entry_time": "10:00",
-   "entry": 286.0,
-   "stop": 280.87,
-   "target": 295.23,
-   "atr": 5.13,
-   "status": "stop",
-   "exit_time": "10:00",
-   "exit_price": 280.87,
-   "r": -1.0,
-   "atr_tick": 7.1,
-   "prev_week_high": 301.0,
-   "prev_week_low": 266.5,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
-  },
-  {
-   "code": "KGF",
-   "name": "啟碁期貨",
-   "sym": "6285",
-   "strategy": "HYB",
-   "direction": "long",
-   "signal_time": "09:48",
-   "entry_time": "09:49",
-   "entry": 277.5,
-   "stop": 273.25,
-   "target": 285.16,
-   "atr": 4.25,
-   "status": "target",
-   "exit_time": "09:59",
-   "exit_price": 285.16,
-   "r": 1.8,
-   "atr_tick": 7.1,
-   "prev_week_high": 301.0,
-   "prev_week_low": 266.5,
-   "big_tf_aligned": false,
-   "foreign_oi_aligned": false,
-   "foreign_oi_change": -3362,
-   "foreign_oi_date": "2026-12-29",
-   "composite_score": -2,
-   "composite_parts": {
-    "big_tf": 0,
-    "gap_chase": 0,
-    "foreign": -1,
-    "trust": -1
-   },
-   "event_day": [],
-   "market_or_aligned": false,
-   "market_aligned": true,
-   "groups": [
-    "BASE",
-    "B"
-   ]
   },
   {
    "code": "QRF",
@@ -10538,82 +10462,6 @@
      "no_chase_r": -1.0
     },
     {
-     "code": "KGF",
-     "name": "啟碁期貨",
-     "sym": "6285",
-     "strategy": "ORB",
-     "direction": "long",
-     "signal_time": "09:45",
-     "entry_time": "10:00",
-     "entry": 286.0,
-     "stop": 280.87,
-     "target": 295.23,
-     "atr": 5.13,
-     "status": "stop",
-     "exit_time": "10:00",
-     "exit_price": 280.87,
-     "r": -1.0,
-     "atr_tick": 7.1,
-     "prev_week_high": 301.0,
-     "prev_week_low": 266.5,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": -2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
-     "code": "KGF",
-     "name": "啟碁期貨",
-     "sym": "6285",
-     "strategy": "HYB",
-     "direction": "long",
-     "signal_time": "09:48",
-     "entry_time": "09:49",
-     "entry": 277.5,
-     "stop": 273.25,
-     "target": 285.16,
-     "atr": 4.25,
-     "status": "target",
-     "exit_time": "09:59",
-     "exit_price": 285.16,
-     "r": 1.8,
-     "atr_tick": 7.1,
-     "prev_week_high": 301.0,
-     "prev_week_low": 266.5,
-     "big_tf_aligned": false,
-     "foreign_oi_aligned": false,
-     "foreign_oi_change": -3362,
-     "foreign_oi_date": "2026-12-29",
-     "composite_score": -2,
-     "composite_parts": {
-      "big_tf": 0,
-      "gap_chase": 0,
-      "foreign": -1,
-      "trust": -1
-     },
-     "event_day": [],
-     "market_or_aligned": false,
-     "market_aligned": true,
-     "groups": [
-      "BASE",
-      "B"
-     ]
-    },
-    {
      "code": "QRF",
      "name": "小型華碩期貨",
      "sym": "2357",
@@ -10696,10 +10544,10 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 82,
+    "trades": 81,
     "wins": 41,
-    "total_r": 12.71,
-    "avg_r": 0.155
+    "total_r": 13.71,
+    "avg_r": 0.169
    },
    "A": {
     "trades": 55,
@@ -10708,10 +10556,10 @@
     "avg_r": 0.183
    },
    "B": {
-    "trades": 51,
+    "trades": 50,
     "wins": 21,
-    "total_r": -5.15,
-    "avg_r": -0.101
+    "total_r": -4.15,
+    "avg_r": -0.083
    },
    "AB": {
     "trades": 38,
@@ -10722,10 +10570,10 @@
   },
   "HYB": {
    "BASE": {
-    "trades": 97,
-    "wins": 44,
-    "total_r": 13.27,
-    "avg_r": 0.137
+    "trades": 96,
+    "wins": 43,
+    "total_r": 11.47,
+    "avg_r": 0.119
    },
    "A": {
     "trades": 61,
@@ -10734,10 +10582,10 @@
     "avg_r": 0.264
    },
    "B": {
-    "trades": 67,
-    "wins": 23,
-    "total_r": -11.1,
-    "avg_r": -0.166
+    "trades": 66,
+    "wins": 22,
+    "total_r": -12.9,
+    "avg_r": -0.195
    },
    "AB": {
     "trades": 45,
@@ -10763,10 +10611,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 71,
+     "trades": 70,
      "wins": 35,
-     "total_r": 10.32,
-     "avg_r": 0.145
+     "total_r": 11.32,
+     "avg_r": 0.162
     }
    },
    "HYB": {
@@ -10777,10 +10625,10 @@
      "avg_r": -0.405
     },
     "not_aligned": {
-     "trades": 79,
-     "wins": 40,
-     "total_r": 20.56,
-     "avg_r": 0.26
+     "trades": 78,
+     "wins": 39,
+     "total_r": 18.76,
+     "avg_r": 0.241
     }
    },
    "MOM": {
@@ -10809,10 +10657,10 @@
      "avg_r": -0.318
     },
     "not_aligned": {
-     "trades": 60,
+     "trades": 59,
      "wins": 34,
-     "total_r": 19.71,
-     "avg_r": 0.329
+     "total_r": 20.71,
+     "avg_r": 0.351
     }
    },
    "HYB": {
@@ -10823,10 +10671,10 @@
      "avg_r": -0.35
     },
     "not_aligned": {
-     "trades": 70,
-     "wins": 37,
-     "total_r": 22.73,
-     "avg_r": 0.325
+     "trades": 69,
+     "wins": 36,
+     "total_r": 20.93,
+     "avg_r": 0.303
     }
    },
    "MOM": {
