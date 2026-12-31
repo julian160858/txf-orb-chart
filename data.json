@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:00:38+08:00",
+ "updated": "2026-12-31T11:02:38+08:00",
  "date": "2026-12-31",
  "note": "盤中逐分鐘檢查(cnyes現股代理)",
  "pool_meta": {
@@ -190,7 +190,7 @@
    "prev_vol_lots": 2099,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QSF",
@@ -382,7 +382,7 @@
    "prev_vol_lots": 15866,
    "prev_week_high": 63.9,
    "prev_week_low": 57.9,
-   "day_bars": 8
+   "day_bars": 9
   },
   {
    "code": "QGF",
@@ -830,10 +830,10 @@
    "stop": 3392.66,
    "target": 3525.21,
    "atr": 47.34,
-   "status": "open",
-   "exit_time": null,
-   "exit_price": null,
-   "r": null,
+   "status": "stop",
+   "exit_time": "11:00",
+   "exit_price": 3392.66,
+   "r": -1.0,
    "atr_tick": 12.9,
    "prev_week_high": 3920.0,
    "prev_week_low": 3085.0,
@@ -9709,10 +9709,10 @@
      "stop": 3392.66,
      "target": 3525.21,
      "atr": 47.34,
-     "status": "open",
-     "exit_time": null,
-     "exit_price": null,
-     "r": null,
+     "status": "stop",
+     "exit_time": "11:00",
+     "exit_price": 3392.66,
+     "r": -1.0,
      "atr_tick": 12.9,
      "prev_week_high": 3920.0,
      "prev_week_low": 3085.0,
@@ -10696,28 +10696,28 @@
  "stats": {
   "ORB": {
    "BASE": {
-    "trades": 78,
+    "trades": 79,
     "wins": 41,
-    "total_r": 16.71,
-    "avg_r": 0.214
+    "total_r": 15.71,
+    "avg_r": 0.199
    },
    "A": {
-    "trades": 53,
+    "trades": 54,
     "wins": 28,
-    "total_r": 12.04,
-    "avg_r": 0.227
+    "total_r": 11.04,
+    "avg_r": 0.204
    },
    "B": {
-    "trades": 48,
+    "trades": 49,
     "wins": 21,
-    "total_r": -2.15,
-    "avg_r": -0.045
+    "total_r": -3.15,
+    "avg_r": -0.064
    },
    "AB": {
-    "trades": 36,
+    "trades": 37,
     "wins": 15,
-    "total_r": -3.7,
-    "avg_r": -0.103
+    "total_r": -4.7,
+    "avg_r": -0.127
    }
   },
   "HYB": {
@@ -10763,10 +10763,10 @@
      "avg_r": 0.217
     },
     "not_aligned": {
-     "trades": 67,
+     "trades": 68,
      "wins": 35,
-     "total_r": 14.32,
-     "avg_r": 0.214
+     "total_r": 13.32,
+     "avg_r": 0.196
     }
    },
    "HYB": {
@@ -10809,10 +10809,10 @@
      "avg_r": -0.286
     },
     "not_aligned": {
-     "trades": 57,
+     "trades": 58,
      "wins": 34,
-     "total_r": 22.71,
-     "avg_r": 0.398
+     "total_r": 21.71,
+     "avg_r": 0.374
     }
    },
    "HYB": {
