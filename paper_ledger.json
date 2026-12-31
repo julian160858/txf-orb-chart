@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T10:02:20+08:00",
+ "updated": "2026-12-31T10:17:59+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 980467,
- "total_pnl": -19533,
- "today_pnl": -19533,
+ "equity": 955431,
+ "total_pnl": -44569,
+ "today_pnl": -44569,
  "open_positions": [
   {
    "key": "stock-2026-12-31-QMF-09:52",
@@ -25,21 +25,21 @@
    "pnl": null
   },
   {
-   "key": "stock-2026-12-31-QGF-09:54",
+   "key": "stock-2026-12-31-MBF-10:11",
    "strategy": "股期主推A+B",
-   "symbol": "小型瑞昱期貨",
+   "symbol": "敬鵬期貨",
    "direction": "long",
-   "entry_time": "2026-12-31 09:54",
-   "entry": 954.0,
-   "stop": 941.57,
-   "target": 976.38,
+   "entry_time": "2026-12-31 10:11",
+   "entry": 58.6,
+   "stop": 58.04,
+   "target": 59.6,
    "exit_time": null,
    "exit": null,
    "status": "open",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 25036,
+   "qty": 8,
+   "risk": 9798,
    "pnl": null
   }
  ],
@@ -68,6 +68,11 @@
    "date": "2026-12-31",
    "equity": 980467,
    "key": "txf-gap-2026-12-31-day-08:45"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 955431,
+   "key": "stock-2026-12-31-QGF-09:54"
   }
  ],
  "trades": [
@@ -191,13 +196,33 @@
    "entry": 954.0,
    "stop": 941.57,
    "target": 976.38,
+   "exit_time": "2026-12-31 10:02",
+   "exit": 941.57,
+   "status": "closed",
+   "mult": 2000,
+   "basis": "現股代理(待股期結算)",
+   "qty": 1,
+   "risk": 25036,
+   "pnl": -25036,
+   "cost": 176,
+   "equity_after": 955431
+  },
+  {
+   "key": "stock-2026-12-31-MBF-10:11",
+   "strategy": "股期主推A+B",
+   "symbol": "敬鵬期貨",
+   "direction": "long",
+   "entry_time": "2026-12-31 10:11",
+   "entry": 58.6,
+   "stop": 58.04,
+   "target": 59.6,
    "exit_time": null,
    "exit": null,
    "status": "open",
    "mult": 2000,
    "basis": "現股代理(待股期結算)",
-   "qty": 1,
-   "risk": 25036,
+   "qty": 8,
+   "risk": 9798,
    "pnl": null
   }
  ]
