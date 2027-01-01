@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T02:03:07+08:00",
+ "updated": "2027-01-01T08:55:46+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
- "equity": 941251,
- "total_pnl": -58749,
- "today_pnl": 4567,
+ "equity": 985243,
+ "total_pnl": -14757,
+ "today_pnl": 34328,
  "open_positions": [],
  "rules": {
   "risk_per_trade": "2026-12-31單筆1%；2027-01-01起進攻版單筆2%（NT$20,000，RSI兩變體各半），目標一個月+50%（紙上）",
@@ -19,71 +19,100 @@
   },
   {
    "date": "2026-12-31",
-   "equity": 993049,
+   "equity": 1014231,
+   "key": "txf-orig-2026-12-30-us-00:00"
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 1007280,
    "key": "txfswing-rsi-2026-12-31 00:00"
   },
   {
    "date": "2026-12-31",
-   "equity": 987258,
+   "equity": 1001489,
    "key": "txfswing-rsi_trail-2026-12-31 00:00"
   },
   {
    "date": "2026-12-31",
-   "equity": 980467,
+   "equity": 994698,
    "key": "txf-gap-2026-12-31-day-08:45"
   },
   {
    "date": "2026-12-31",
-   "equity": 971494,
+   "equity": 985725,
    "key": "stock-2026-12-31-QGF-09:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 961784,
+   "equity": 976015,
    "key": "stock-2026-12-31-QMF-09:52"
   },
   {
    "date": "2026-12-31",
-   "equity": 976626,
+   "equity": 990857,
    "key": "stock-2026-12-31-MBF-10:11"
   },
   {
    "date": "2026-12-31",
-   "equity": 966912,
+   "equity": 981143,
    "key": "stock-2026-12-31-QEF-10:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 957457,
+   "equity": 971688,
    "key": "stock-2026-12-31-QSF-10:54"
   },
   {
    "date": "2026-12-31",
-   "equity": 949230,
+   "equity": 963461,
    "key": "stock-2026-12-31-SFF-09:52"
   },
   {
    "date": "2026-12-31",
-   "equity": 945683,
+   "equity": 959914,
    "key": "stock-2026-12-31-CCF-10:50"
   },
   {
    "date": "2026-12-31",
-   "equity": 936684,
+   "equity": 950915,
    "key": "txf-smc-2026-12-31-night-19:45"
   },
   {
    "date": "2027-01-01",
-   "equity": 950493,
+   "equity": 980676,
+   "key": "txf-orig-2026-12-31-us-00:00"
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 994485,
    "key": "txf-ichimoku-2027-01-01 01:00"
   },
   {
    "date": "2027-01-01",
-   "equity": 941251,
+   "equity": 985243,
    "key": "txf-nr10-2027-01-01 01:45"
   }
  ],
  "trades": [
+  {
+   "key": "txf-orig-2026-12-30-us-00:00",
+   "strategy": "台指ORB",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2026-12-31 00:00",
+   "entry": 38609.0,
+   "stop": 38714.24,
+   "target": 38419.57,
+   "exit_time": "2026-12-31 00:46",
+   "exit": 38419.57,
+   "status": "closed",
+   "mult": 10,
+   "qty": 8,
+   "risk": 9343,
+   "pnl": 14231,
+   "cost": 923,
+   "equity_after": 1014231
+  },
   {
    "key": "txfswing-rsi-2026-12-31 00:00",
    "strategy": "台指波段·RSI動能",
@@ -101,7 +130,7 @@
    "risk": 6951,
    "pnl": -6951,
    "cost": 231,
-   "equity_after": 993049
+   "equity_after": 1007280
   },
   {
    "key": "txfswing-rsi_trail-2026-12-31 00:00",
@@ -120,7 +149,7 @@
    "risk": 6951,
    "pnl": -5791,
    "cost": 231,
-   "equity_after": 987258
+   "equity_after": 1001489
   },
   {
    "key": "txf-smc-2026-12-31 02:30",
@@ -145,7 +174,7 @@
    "symbol": "微台",
    "direction": "short",
    "entry_time": "2026-12-31 08:45",
-   "entry": 38425.0,
+   "entry": 38425,
    "stop": 38753.0,
    "target": 37834.7,
    "exit_time": "2026-12-31 09:00",
@@ -156,7 +185,7 @@
    "risk": 6791,
    "pnl": -6791,
    "cost": 231,
-   "equity_after": 980467
+   "equity_after": 994698
   },
   {
    "key": "stock-2026-12-31-QMF-09:52",
@@ -176,7 +205,7 @@
    "risk": 9710,
    "pnl": -9710,
    "cost": 1422,
-   "equity_after": 961784
+   "equity_after": 976015
   },
   {
    "key": "stock-2026-12-31-SFF-09:52",
@@ -196,7 +225,7 @@
    "risk": 9552,
    "pnl": -8227,
    "cost": 227,
-   "equity_after": 949230
+   "equity_after": 963461
   },
   {
    "key": "stock-2026-12-31-QGF-09:54",
@@ -216,7 +245,7 @@
    "risk": 8973,
    "pnl": -8973,
    "cost": 727,
-   "equity_after": 971494
+   "equity_after": 985725
   },
   {
    "key": "stock-2026-12-31-MBF-10:11",
@@ -236,7 +265,7 @@
    "risk": 9478,
    "pnl": 14842,
    "cost": 838,
-   "equity_after": 976626
+   "equity_after": 990857
   },
   {
    "key": "stock-2026-12-31-CCF-10:50",
@@ -256,7 +285,7 @@
    "risk": 8867,
    "pnl": -3547,
    "cost": 747,
-   "equity_after": 945683
+   "equity_after": 959914
   },
   {
    "key": "stock-2026-12-31-QEF-10:54",
@@ -276,7 +305,7 @@
    "risk": 9714,
    "pnl": -9714,
    "cost": 2331,
-   "equity_after": 966912
+   "equity_after": 981143
   },
   {
    "key": "stock-2026-12-31-QSF-10:54",
@@ -296,7 +325,7 @@
    "risk": 9456,
    "pnl": -9455,
    "cost": 1223,
-   "equity_after": 957457
+   "equity_after": 971688
   },
   {
    "key": "txf-smc-2026-12-31-night-19:45",
@@ -315,7 +344,7 @@
    "risk": 8999,
    "pnl": -8999,
    "cost": 809,
-   "equity_after": 936684
+   "equity_after": 950915
   },
   {
    "key": "txf-smc-2026-12-31 23:45",
@@ -335,6 +364,25 @@
    "note": "未成交/過期，不計損益"
   },
   {
+   "key": "txf-orig-2026-12-31-us-00:00",
+   "strategy": "台指ORB",
+   "symbol": "微台",
+   "direction": "short",
+   "entry_time": "2027-01-01 00:00",
+   "entry": 38548.0,
+   "stop": 38681.59,
+   "target": 38307.53,
+   "exit_time": "2027-01-01 01:11",
+   "exit": 38307.53,
+   "status": "closed",
+   "mult": 10,
+   "qty": 13,
+   "risk": 18867,
+   "pnl": 29761,
+   "cost": 1500,
+   "equity_after": 980676
+  },
+  {
    "key": "txf-ichimoku-2027-01-01 01:00",
    "strategy": "台指一目",
    "symbol": "微台",
@@ -351,7 +399,7 @@
    "risk": 8927,
    "pnl": 13809,
    "cost": 807,
-   "equity_after": 950493
+   "equity_after": 994485
   },
   {
    "key": "txf-nr10-2027-01-01 01:45",
@@ -370,7 +418,7 @@
    "risk": 9242,
    "pnl": -9242,
    "cost": 807,
-   "equity_after": 941251
+   "equity_after": 985243
   }
  ]
 }

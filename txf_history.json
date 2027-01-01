@@ -3297,6 +3297,55 @@
    "prev_close": 39205,
    "r_close": -1.406,
    "orb_same_dir": null
+  },
+  {
+   "date": "2026-12-30",
+   "session": "us",
+   "direction": "short",
+   "version": "orig",
+   "source": "capital_push",
+   "status": "traded",
+   "entry_time": "00:00",
+   "entry": 38609.0,
+   "stop": 38714.24,
+   "target": 38419.57,
+   "exit_time": "00:46",
+   "exit": 38419.57,
+   "entry_dt": "2026-12-31 00:00",
+   "exit_dt": "2026-12-31 00:46",
+   "signal_time": "2026-12-30 23:45",
+   "reason": "target",
+   "r": 1.8,
+   "pnl": null,
+   "groups": [
+    "BASE",
+    "B"
+   ],
+   "note": "群益推播補記（2027-01-01 查核：ORB 推播未寫入歷史檔致帳本漏記，以群益推播為準）"
+  },
+  {
+   "date": "2026-12-31",
+   "session": "us",
+   "direction": "short",
+   "version": "orig",
+   "source": "capital_push",
+   "status": "traded",
+   "entry_time": "00:00",
+   "entry": 38548.0,
+   "stop": 38681.59,
+   "target": 38307.53,
+   "exit_time": "01:11",
+   "exit": 38307.53,
+   "entry_dt": "2027-01-01 00:00",
+   "exit_dt": "2027-01-01 01:11",
+   "signal_time": "2026-12-31 23:45",
+   "reason": "target",
+   "r": 1.8,
+   "pnl": null,
+   "groups": [
+    "BASE"
+   ],
+   "note": "群益推播補記（2027-01-01 查核：ORB 推播未寫入歷史檔致帳本漏記，以群益推播為準）"
   }
  ],
  "event_calendar": [
