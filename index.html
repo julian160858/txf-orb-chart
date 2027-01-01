@@ -187,7 +187,7 @@
       .toast-close { flex-shrink: 0; border: 0; background: transparent; padding: 0 0.25rem; font-size: 1.25rem; line-height: 1; color: var(--dim); min-height: 2rem; }
       @keyframes toast-in { from { opacity: 0; transform: translateY(-0.5rem); } to { opacity: 1; transform: translateY(0); } }
       @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
-      nav.tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      nav.tabs { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
       .tab { border-radius: 0.75rem; border: 1px solid var(--border); background: var(--surface-alt); padding: 0.625rem 0.5rem; text-align: left; }
       .tab.active { border-color: var(--accent); background: var(--surface); }
       .tab .t1 { display: flex; align-items: center; gap: 0.375rem; font-weight: 600; }
@@ -685,7 +685,7 @@
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn" aria-label="重新整理行情">↻ 重新整理</button>
       </div>
-      <p class="live-hint">點按卡片切換策略檢視（ORB 分日盤／夜盤／美股開盤；SMC 全盤連續不分盤面）</p>
+      <p class="live-hint">點按卡片切換策略檢視（ORB 分日盤／美股開盤；SMC 全盤連續不分盤面）</p>
       <div class="live-strip" role="group" aria-label="即時訊號狀態，點按切換策略（ORB 與 SMC）">
         <section class="live-card" id="orbLiveCard" data-strategy="orb" role="button" tabindex="0" aria-pressed="true" aria-label="切換到 ORB 檢視" aria-live="polite"><div class="live-head"><span class="live-badge">ORB</span><span class="live-title">載入中…</span></div></section>
         <section class="live-card" id="smcLiveCard" data-strategy="smc" role="button" tabindex="0" aria-pressed="false" aria-label="切換到 SMC 並行檢視" aria-live="polite"><div class="live-head"><span class="live-badge">SMC 並行</span><span class="live-title">載入中…</span></div></section>
@@ -974,7 +974,6 @@
       // ---------- ORB windows ----------
       var WINDOW_DEFS = [
         { id: "day", label: "日盤", rangeH: 9, rangeMi: 0, endAfterSec: 4 * 3600 + 45 * 60 },   // session ends 13:45
-        { id: "night", label: "夜盤", rangeH: 15, rangeMi: 0, endAfterSec: 14 * 3600 },          // session ends 05:00 next day
         { id: "us", label: "美股時段", rangeH: 22, rangeMi: 30, endAfterSec: 6 * 3600 + 30 * 60 }, // session ends 05:00 next day
       ];
 
@@ -2153,7 +2152,7 @@
         var recent = windows.filter(function (w) { return w.windowEnd <= nowEpoch; })
           .sort(function (a, b) { return b.windowEnd - a.windowEnd; })[0];
         var currentId = (active || upcoming || recent || windows[0]).id;
-        var selectedId = state.picked || currentId;
+        var selectedId = (state.picked && state.picked !== "night") ? state.picked : currentId; // 15:00夜盤已移除版面，舊選擇回退目前時段
         var win = windows.find(function (w) { return w.id === selectedId; }) || windows[0];
 
         var rangeIdx = enriched.findIndex(function (b) { return b.t >= win.rangeStart; });
@@ -2290,7 +2289,7 @@
           if (win.signal.position) {
             h += '<div class="position-line num" role="status"><span class="position-tag ' + positionTagClass(win) + '">持倉狀態</span>' +
               positionSummaryHtml(win) + "</div>" +
-              '<p class="note">判定口徑：進場後逐根 15 分 K 以高低價檢查是否觸及停損/停利（含進場當根，用該根高低價近似進場後走勢）；同一根同時觸及時保守判定先停損，與回測口徑一致。浮動損益以最新 K 收盤估算，微台 1 點 = NT$10，未含手續費、期交稅與滑價；時段結束（日盤 13:45、夜盤至次日 05:00）未觸發則以最後收盤估算時間出場。</p>';
+              '<p class="note">判定口徑：進場後逐根 15 分 K 以高低價檢查是否觸及停損/停利（含進場當根，用該根高低價近似進場後走勢）；同一根同時觸及時保守判定先停損，與回測口徑一致。浮動損益以最新 K 收盤估算，微台 1 點 = NT$10，未含手續費、期交稅與滑價；時段結束（日盤 13:45、美股時段至次日 05:00）未觸發則以最後收盤估算時間出場。</p>';
           }
         }
         h += '<ul class="checks">' +
@@ -2306,7 +2305,7 @@
         h += "</section>";
 
         h += "<footer>" +
-          "<p>策略：開盤後兩根 15 分 K 畫區間，之後四根訊號 K 內，第一根收盤突破區間且 EMA20/EMA60、當盤 VWAP 同向者為訊號；下一根開盤進場、停損 1.0×ATR(14)、停利 1.8R、固定 1 口微台。訊號以已收盤 K 棒判定，進行中的 K 棒不觸發。EMA20/EMA60 與 ATR 以台指期日夜盤連續 15 分 K 計算（與夜盤回測定義一致），VWAP 為當盤自開盤累計。進場後逐根追蹤持倉狀態：以每根 15 分 K 高低價判定是否觸及停損/停利（含進場當根），同一根同時觸及時保守判定先停損；時段結束（日盤 13:45、夜盤至次日 05:00）未觸發則以最後收盤估算時間出場。持倉浮動損益為微台約略值（1 點 NT$10），未含成本。</p>" +
+          "<p>策略：開盤後兩根 15 分 K 畫區間，之後四根訊號 K 內，第一根收盤突破區間且 EMA20/EMA60、當盤 VWAP 同向者為訊號；下一根開盤進場、停損 1.0×ATR(14)、停利 1.8R、固定 1 口微台。訊號以已收盤 K 棒判定，進行中的 K 棒不觸發。EMA20/EMA60 與 ATR 以台指期日夜盤連續 15 分 K 計算（日夜連續口徑），VWAP 為當盤自開盤累計。進場後逐根追蹤持倉狀態：以每根 15 分 K 高低價判定是否觸及停損/停利（含進場當根），同一根同時觸及時保守判定先停損；時段結束（日盤 13:45、美股時段至次日 05:00）未觸發則以最後收盤估算時間出場。持倉浮動損益為微台約略值（1 點 NT$10），未含成本。</p>" +
           "<p>公開版行情由你的瀏覽器直接抓鉅亨網公開資料（1 分 K 合成 15 分 K），延遲約 1 分鐘，非逐筆即時，不能用來搶價；來源只提供當盤資料，跨盤歷史靠內建暖機 K 棒（期交所逐筆資料整理，截至 " + SEED_END_LABEL + "）。來源失敗時頁面保留最後成功資料並標示，不會以假資料冒充即時。</p>" +
           "<p>本頁僅供 ORB 策略觀察，不下單、不構成投資建議。</p></footer>";
 
@@ -2417,7 +2416,7 @@
           });
         });
         var srcs=[['forward','前向（含觀察）'],['backtest','回測'],['all','合併']];
-        var sesss=[['all','全部'],['day','日盤'],['night','夜盤'],['us','美股開盤']];
+        var sesss=[['all','全部'],['day','日盤'],['us','美股開盤']]; if(sess==='night')sess='all'; // 夜盤篩選已移除，舊狀態回退全部
         var sessName={day:'日盤',night:'夜盤15:00',us:'美股開盤'};
         var srcName={forward:'登記前向',observed:'未登記觀察',backtest:'回測'};
         function chips(id,items,cur,fn){var el=document.getElementById(id);el.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.className='chip'+(it[0]===cur?' on':'');b.textContent=it[1];b.onclick=function(){fn(it[0]);render();};el.appendChild(b);});}
