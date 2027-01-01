@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 08:48",
+ "updated": "2027-01-01 12:12",
  "basis": "txf",
  "start": "2027-01-01",
  "note": "六種開源策略：一目/NR10進100萬帳本各1%風險並推播；CMO/Keltner/Vortex/Camarilla只並行記錄；SL1ATR/TP1.8R/最長32根，R含成本16點；只紙上不下單。",
@@ -7,8 +7,8 @@
  "strategies": {
   "ichimoku": {
    "label": "一目均衡表",
-   "in_ledger": true,
-   "parallel": false,
+   "in_ledger": false,
+   "parallel": true,
    "tp_r": 1.8,
    "position": null,
    "history": [
@@ -39,8 +39,8 @@
   },
   "nr10": {
    "label": "NR10窄幅突破",
-   "in_ledger": true,
-   "parallel": false,
+   "in_ledger": false,
+   "parallel": true,
    "tp_r": 1.8,
    "position": null,
    "history": [
