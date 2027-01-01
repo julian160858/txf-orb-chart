@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T10:41:04+08:00",
+ "updated": "2027-01-02T01:48:06+08:00",
  "start_date": "2026-12-31",
  "capital": 1000000,
  "equity": 985243,
  "total_pnl": -14757,
- "today_pnl": 34328,
+ "today_pnl": 0,
  "open_positions": [],
  "margin_occupied": 0,
  "available_funds": 985243,
